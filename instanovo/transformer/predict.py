@@ -11,10 +11,12 @@ from instanovo.common import AccelerateDeNovoPredictor, DataProcessor
 from instanovo.constants import MASS_SCALE, MAX_MASS
 from instanovo.inference import (
     BeamSearchDecoder,
+    BeamSearchDecoderFast,
     Decoder,
     GreedyDecoder,
     Knapsack,
     KnapsackBeamSearchDecoder,
+    KnapsackBeamSearchDecoderFast,
 )
 from instanovo.transformer.data import TransformerDataProcessor
 from instanovo.transformer.model import InstaNovo
@@ -77,22 +79,30 @@ class TransformerPredictor(AccelerateDeNovoPredictor):
     def setup_decoder(self) -> Decoder:
         """Setup the decoder."""
         float_dtype = torch.float32 if self.config.get("force_fp32", False) else torch.float64
+        # The fast beam-search decoders keep the result keys of the original ones. They score only
+        # the beams that can still change the result unless `fast_beam_search_compact_forward` is
+        # False, in which case they score every beam at every step like the original decoders.
+        use_fast = self.config.get("use_fast_beam_search", False)
+        fast_options: dict[str, Any] = {"compact_forward": self.config.get("fast_beam_search_compact_forward", True)} if use_fast else {}
+        prefix = "Fast " if use_fast else ""
         if self.config.get("use_knapsack", False):
-            logger.info(f"Using Knapsack Beam Search with {self.num_beams} beam(s)")
+            knapsack_decoder = KnapsackBeamSearchDecoderFast if use_fast else KnapsackBeamSearchDecoder
+            logger.info(f"Using {prefix}Knapsack Beam Search with {self.num_beams} beam(s)")
             knapsack_path = self.config.get("knapsack_path", None)
             if knapsack_path is None or not os.path.exists(knapsack_path):
                 logger.info("Knapsack path missing or not specified, generating...")
                 knapsack = _setup_knapsack(self.model, self.config.get("max_isotope_error", 1))
-                decoder: Decoder = KnapsackBeamSearchDecoder(self.model, knapsack, float_dtype=float_dtype)
+                decoder: Decoder = knapsack_decoder(self.model, knapsack, float_dtype=float_dtype, **fast_options)
                 if knapsack_path is not None:
                     logger.info(f"Saving knapsack to {knapsack_path}")
                     knapsack.save(knapsack_path)
             else:
                 logger.info("Knapsack path found. Loading...")
-                decoder = KnapsackBeamSearchDecoder.from_file(self.model, knapsack_path, float_dtype=float_dtype)
+                decoder = knapsack_decoder.from_file(self.model, knapsack_path, float_dtype=float_dtype, **fast_options)
         elif self.num_beams > 1:
-            logger.info(f"Using Beam Search with {self.num_beams} beam(s)")
-            decoder = BeamSearchDecoder(self.model, float_dtype=float_dtype)
+            beam_decoder = BeamSearchDecoderFast if use_fast else BeamSearchDecoder
+            logger.info(f"Using {prefix}Beam Search with {self.num_beams} beam(s)")
+            decoder = beam_decoder(self.model, float_dtype=float_dtype, **fast_options)
         else:
             logger.info(f"Using Greedy Search with {self.num_beams} beam(s)")
             decoder = GreedyDecoder(
