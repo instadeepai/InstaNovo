@@ -47,11 +47,17 @@ markdown_extensions:
   - tables
   - attr_list
   - md_in_html
+  - admonition
+  - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
   - pymdownx.snippets
   - pymdownx.superfences
+
+# The scripts that generate pages are not pages themselves.
+exclude_docs: |
+  /gen_*.py
 
 plugins:
   - search
@@ -60,11 +66,15 @@ plugins:
   - gen-files:
       scripts:
         - docs/gen_ref_nav.py
+        - docs/gen_config_ref.py
+        - docs/gen_notebooks.py
+        - docs/gen_redirects.py
   - mkdocstrings:
       default_handler: python
       handlers:
         python:
-          paths: [instanovo]
+          # The repository root, so the API pages are rendered from the files being built, not an installed copy.
+          paths: [.]
           options:
             docstring_style: google
             merge_init_into_class: yes
@@ -84,33 +94,50 @@ plugins:
       page_path: development/coverage
       html_report_dir: docs/coverage
 
+# Broken anchors and links to files outside the docs are warnings, so the strict build fails on them.
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
+
 nav:
   - Home: index.md
   - Tutorials:
       - Quick overview: tutorials/getting_started.md
       - Notebook: notebooks/getting_started_with_instanovo.ipynb
-      - InstaNovo-v1.1: notebooks/introducing_the_next_generation_of_InstaNovo_models.ipynb
-      - InstaNovo-P: notebooks/InstaNovo-P.ipynb
+      - InstaNovo v1.3.0: notebooks/introducing_instanovo_v1.3.0.ipynb
+      - InstaNovo v1.1.0: notebooks/introducing_instanovo_v1.1.0.ipynb
+      - InstaNovo-P: notebooks/introducing_instanovo-p.ipynb
   - How-to guides:
       - Predicting: how-to/predicting.md
       - Using Custom Datasets: how-to/using_custom_datasets.md
       - Training: how-to/training.md
+      - Fine-tuning: how-to/fine_tuning.md
+      - Experiment Tracking: how-to/experiment_tracking.md
   - Reference:
       - CLI: reference/cli.md
+      - Configuration: reference/configuration.md
       - Models: reference/models.md
       - Supported Modifications: reference/modifications.md
       - Prediction Output: reference/prediction_output.md
+      - Evaluation Metrics: reference/metrics.md
+      - Residue Matching Tolerance: reference/residue_matching.md
       - API: API/summary.md
   - Explanation:
       - Performance: explanation/performance.md
       - SpectrumDataFrame: explanation/spectrum_data_frame.md
   - Blog:
-      - Introducing the next generation of InstaNovo models: blog/introducing-the-next-generation-of-instanovo-models.md
-      - Introducing InstaNovo-P: blog/introducing-instanovo-p-a-de-novo-sequencing-model-for-phosphoproteomics.md
+      - Introducing InstaNovo v1.3.0: blog/introducing_instanovo_v1.3.0.md
+      - Introducing InstaNovo v1.1.0: blog/introducing_instanovo_v1.1.0.md
+      - Introducing InstaNovo-P: blog/introducing_instanovo-p.md
       - "Winnow: calibrated confidence and FDR control for de novo sequencing": blog/calibrated-confidence-and-fdr-control-for-de-novo-sequencing.md
   - For developers:
     - Set up a development environment: development/setup.md
+    - Extension Types for Mass Spectrometry Data: development/extension_types.md
     - Test Coverage: development/coverage.md
     - Test Report: development/allure.md
+  - Community:
+      - Tools that use InstaNovo: community/tools.md
+      - Applications: community/applications.md
   - How to cite: citation.md
   - License: license.md

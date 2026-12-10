@@ -1,0 +1,17 @@
+# Stage 1 of InstaNovo+ v1.3.0: the settings in instanovoplus.yaml with the v1.3.0 model, data and
+# residues, at 200 diffusion steps. instanovoplus_distill_v1.3.0.yaml is stage 2.
+# `make train_instanovoplus_v1.3.0` runs both.
+#
+# These are the settings of the one-GPU run, with instanovoplus.yaml's warmup_iters of 50,000. On
+# 4 GPUs, divide training_steps and warmup_iters by 4 (625,000 and 12,500) to keep the same number
+# of spectra and schedule shape.
+defaults:
+  - instanovoplus
+  - _self_
+  - override model: instanovoplus_base_v1.3.0
+  - override dataset: v1.3.0
+  - override residues: v1.3.0
+
+run_name: instanovoplus_v1.3.0
+training_steps: 2_500_000
+model_save_folder_path: "checkpoints/instanovoplus-v1.3.0-200-steps"

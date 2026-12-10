@@ -1,0 +1,153 @@
+# Settings shared by the inference configs v1.2.0.yaml (and, through it, v1.3.0.yaml), instanovo_with_refinement.yaml,
+# instanovoplus.yaml, pipeline.yaml and instanovoplus_pipeline.yaml, which list this file first in
+# their defaults and override what differs.
+defaults:
+  - suppression: low_recall
+  # Sets `suppressed_residues` (residues whose log probability is set to -inf) and
+  # `suppress_only_known_residues`, see suppression/*.yaml. Choose another list with e.g.
+  # `suppression=new_in_v1_3_0` or `suppression=none`.
+  - residue_remapping@residue_remapping: v1.3.0
+  # Normalises labels as the v1.3.0 training data was normalised (residue_remapping/v1.3.0.yaml). Each
+  # inference config's own `residue_remapping` adds its spellings on top.
+  - _self_
+
+# Spectra to predict: a file or glob in any format SpectrumDataFrame reads, such as .mgf, .mzml or .parquet.
+# A list of entries, each with a result_name, an input_path and an output_path, predicts and scores each separately.
+data_path:
+instanovo_model: instanovo-v1.2.0 # InstaNovo transformer model: a model id or a path to a *.ckpt file
+instanovo_plus_model: instanovoplus-v1.1.0 # InstaNovo+ model: a model id or a path to a *.ckpt file
+# Further transformer checkpoints (model ids or *.ckpt paths) that predict with instanovo_model as an ensemble.
+# Each decodes every spectrum, and the answer most of them give wins. They must be the same recipe trained with
+# other seeds: the same residues and spectrum processing. Empty predicts with instanovo_model alone.
+ensemble_models: []
+output_path: # CSV file the predictions are written to
+knapsack_path: # Directory the knapsack for use_knapsack is loaded from, or saved to when it doesn't exist
+# CSV the metrics of each data_path entry are appended to, one row per run.
+result_file_path:
+
+# Inference mode
+
+denovo: True # True predicts unannotated spectra, False also scores the predictions against the spectra's annotations.
+max_length: 40 # Longest peptide the decoder predicts. [residues]
+max_charge: 10 # Spectra with a higher precursor charge are skipped. Capped at the model's max_charge.
+# Isotope errors allowed when matching a peptide to its precursor: [low, high] numbers of 13C isotopes
+# the precursor may have been picked at. A single integer n means [0, n].
+isotope_error_range: [0, 2]
+# Decoding ranks sequences whose mass matches the precursor first. A sequence matches when its mass
+# plus water is within this many ppm of the precursor mass, or of a mass up to the top of
+# isotope_error_range 13C isotopes lower. Separate from filter_precursor_ppm.
+precursor_tolerance_ppm: 20
+# Is a residue correct? Relative, so the window suits the residue's mass.
+residue_ind_mass_threshold: 20
+residue_ind_mass_units: ppm # Units of residue_ind_mass_threshold: ppm or da.
+# Are the two sequences still aligned? Absolute: a relative window here rejects no wrong
+# residue, it only stops the walk reaching the right ones after an early error.
+residue_cum_mass_threshold: 0.5
+residue_cum_mass_units: da # Units of residue_cum_mass_threshold: ppm or da.
+subset: 1.0 # Fraction of the dataset to predict, between 0 and 1, useful for debugging.
+centroid_profile_spectra: True # Centroid MS2 spectra that look like profile-mode data.
+num_beams: 1 # Beam size of the transformer's beam search, 1 decodes greedily.
+use_knapsack: False # Decodes with knapsack beam search, which keeps only beams that can still reach the precursor mass.
+save_all_predictions: False # Also writes the decoder's extra outputs, such as every beam, to the output CSV.
+
+# Encoder output saving
+
+save_encoder_outputs: False # Writes the transformer encoder's output for each spectrum to encoder_output_path.
+encoder_output_path: # Parquet file the encoder outputs are written to
+encoder_output_reduction: mean # How each spectrum's encoder output is pooled over its peaks: mean, max or sum.
+
+# Decode incrementally from cached attention keys and values instead of re-running the decoder over
+# the whole prefix every step. Same predictions up to floating-point rounding, several times faster.
+use_kv_cache: True
+
+# Refine mode
+
+# Whether InstaNovo+ refines. Unset, each command decides: `instanovo predict` refines only when given an InstaNovo+
+# model (--instanovo-plus-model or instanovo_plus_model=), and `instanovo diffusion predict` refines the predictions
+# in refinement_path. True or False decides for both.
+refine:
+refinement_path: # CSV of predictions for InstaNovo+ to refine, such as the output of instanovo transformer predict
+prediction_refine_col: predictions_tokenised # Column of refinement_path holding the tokenised predictions to refine.
+prediction_confidence_col: log_probs # Column of refinement_path holding each prediction's log probability, unset treats every one as 0.
+refinement_id_col: spectrum_id # Column of refinement_path that identifies each prediction's spectrum.
+dataset_id_col: spectrum_id # Column of the input data that refinement_id_col matches.
+# True keeps every refined prediction. False keeps a prediction unrefined where only it matches the
+# precursor within filter_precursor_ppm, it is more confident than its refinement, and its confidence is
+# below refine_threshold.
+refine_all: False
+refine_threshold: 0.9 # With refine_all False, only an unrefined prediction with a lower confidence can be kept over its refinement.
+
+# Prediction columns
+
+prediction_tokenised_col: predictions_tokenised # Output column of the predictions as comma-separated tokens.
+prediction_col: predictions # Output column of the predictions as ProForma sequences.
+log_probs_col: log_probs # Output column of each prediction's log probability.
+token_log_probs_col: token_log_probs # Output column of each prediction's per-token log probabilities.
+
+# Run config
+
+num_workers: 4 # DataLoader worker processes, at most one per available CPU. 0 loads data in the main process.
+seed: 42 # Seeds Python, NumPy and torch, so InstaNovo+ samples the same predictions again on the same data, batch size and GPUs. null leaves them unseeded.
+dataloader_start_method: # fork, forkserver or spawn, unset uses fork on Linux and Python's default elsewhere
+batch_size: 128 # Spectra per batch on each process.
+device: auto # auto, cuda, mps or cpu, auto uses CUDA when available, otherwise the CPU
+precision: fp16 # Runs the model in fp16, bf16 (Ampere or newer GPUs) or fp32. Mixed precision needs CUDA, so other devices use fp32.
+# Run on the CPU even when a GPU is available
+force_cpu: False
+mps: False # Apple-silicon GPU through Metal
+force_fp32: False # Decode in float32 rather than float64, MPS has no float64
+timeout: 3600 # Seconds a distributed operation waits before failing [s]
+pin_memory: False # Copies batches into pinned memory for faster transfer to the GPU, ignored on the CPU and MPS.
+prefetch_factor: # Batches each worker loads ahead, unset uses 2.
+
+# MLFlow configuration (evaluation mode only)
+mlflow_enabled: True # Logs evaluation results to MLflow when denovo is False.
+mlflow_tracking_uri: # MLflow server, unset uses a local sqlite:///mlflow.db.
+mlflow_experiment_name: # MLflow experiment, unset uses the current git branch, or run_name outside a git checkout.
+mlflow_workspace: # MLflow workspace, unset uses none. MLFLOW_WORKSPACE in the environment overrides it.
+mlflow_log_system_metrics: True # Logs GPU, CPU and memory usage.
+mlflow_log_evaluations: True # Logs the evaluation results.
+mlflow_eval_log_artifacts: True # Logs diagnostic plots and tables (PR curve, confidence histogram, top errors) with each evaluation.
+
+# Logging
+
+log_interval: 50 # Batches between progress lines in the log.
+
+# Evaluation also reports metrics on only the predictions within this many ppm of the precursor mass.
+# Refinement with refine_all False uses it to tell whether a prediction matches its precursor.
+filter_precursor_ppm: 20
+filter_confidence: 1e-4 # Evaluation also reports metrics on only the predictions with a higher confidence.
+filter_fdr_threshold: [0.01, 0.05] # Evaluation also reports peptide recall at each of these FDRs.
+report_precision_at_coverage: [0.5, 0.9] # Evaluation also reports peptide precision at each of these coverages.
+# Report what the spectra can tell apart (cleavage coverage, recall up to the spectra's ambiguity),
+# matching b and y fragments within this many ppm, null to skip
+fragment_tolerance_ppm: 20
+
+# Maps column names of the input data onto the names InstaNovo reads, for files with other names.
+column_map:
+  "Modified sequence": "modified_sequence"
+  "MS/MS m/z": "precursor_mz"
+  # "m/z": "precursor_mz"
+  "Mass": "precursor_mass"
+  "Charge": "precursor_charge"
+  "Mass values": "mz_array"
+  "Mass spectrum": "mz_array"
+  "Intensity": "intensity_array"
+  "Raw intensity spectrum": "intensity_array"
+
+# Input columns copied to the output CSV, where the input has them.
+index_columns:
+  - "id"
+  - "experiment_name"
+  - "evidence_index"
+  - "scan_number"
+  - "spectrum_id"
+  - "global_index"
+  - "spectrum_index"
+  - "file_index"
+  - "sample"
+  - "file"
+  - "index"
+  - "fileno"
+  - "precursor_mz"
+  - "precursor_charge"

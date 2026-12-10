@@ -1,0 +1,7 @@
+# Prediction with the InstaNovo v1.3.0 checkpoints. Everything not set here is as in v1.2.0.yaml.
+defaults:
+  - v1.2.0
+  - _self_
+
+instanovo_model: instanovo-v1.3.0 # type: model id or path to a *.ckpt file
+instanovo_plus_model: instanovoplus-v1.3.0-alpha # type: model id or path to a *.ckpt file

@@ -2,7 +2,7 @@
 
 This guide is for developers who want to contribute to InstaNovo or set up a development environment.
 
-InstaNovo is built for Python >=3.10, <3.14 and tested on Linux, Windows and macOS.
+InstaNovo is built for Python >=3.11, <3.15 and tested on Linux, Windows and macOS.
 
 ## Setting up with `uv`
 
@@ -25,6 +25,10 @@ This project uses [uv](https://docs.astral.sh/uv/) to manage Python dependencies
     uv sync --extra cu126
     uv run pre-commit install
     ```
+
+    The `cu126` extra runs on drivers 525 and newer and GPUs up to Hopper (H100). For a Blackwell GPU (B200, RTX 50
+    series), use `--extra cu130` instead, which needs driver 580 or newer and doesn't support GPUs older than Turing.
+    The Makefile's targets take the same choice as `make install TORCH_EXTRA=cu130`.
 
     If you are on a CPU-only, or macOS machine:
 
@@ -66,6 +70,8 @@ InstaNovo uses `pytest` for testing.
     ```bash
     uv run instanovo/scripts/get_zenodo_record.py
     ```
+
+    Most tests read the spectra in `example_data/` from Parquet files (`dataset-ms-<split>-0000-0001.parquet`), a few read the `.ipc` copies to keep that format covered. The Parquet files are the `.ipc` ones saved with `SpectrumDataFrame.save`, with the split as the partition.
 
 2.  **Run tests**:
 

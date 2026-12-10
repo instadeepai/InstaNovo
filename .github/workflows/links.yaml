@@ -1,0 +1,87 @@
+name: Links
+
+# Checks the links in every tracked Markdown file and notebook, and the URLs in the Python sources'
+# docstrings and comments, with scripts/check_links.sh. The docs build already checks links between docs
+# pages (mkdocs `--strict`), this also covers files outside `docs/` and external URLs.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Links to files in the repository. Nothing goes over the network, so the result depends only on the
+  # pull request and the check can block a merge.
+  local:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The report goes to this step's log, beside the error, and to the run's summary page.
+      - name: Check links within the repository
+        run: |
+          mkdir -p lychee
+          scripts/check_links.sh --offline --format markdown --output lychee/out.md && code=0 || code=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < lychee/out.md || true
+          exit "$code"
+
+  # Every link, and the anchors of external pages. External sites fail now and then (rate limits,
+  # outages), so this runs weekly rather than on pull requests, and reports broken links in an issue.
+  external:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore the link cache
+        uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}
+          restore-keys: lychee-
+
+      - name: Check every link
+        id: lychee
+        env:
+          # lychee checks github.com links through the API, which a token lets it do without being rate limited.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p lychee
+          scripts/check_links.sh --include-fragments --cache --max-cache-age 1d --format markdown --output lychee/out.md \
+            && code=0 || code=$?
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          # The report goes to this step's log and to the run's summary page.
+          tee -a "$GITHUB_STEP_SUMMARY" < lychee/out.md || true
+
+      # Only the private repository keeps an issue, the public copy reports in the run's summary.
+      - name: Open or update the broken-links issue
+        if: steps.lychee.outputs.exit_code != 0 && github.event.repository.private == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Broken links found by the weekly link check
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          # An issue body holds at most 65,536 characters, a longer report is cut, and the run has all of it.
+          { echo "From [this run]($RUN_URL)."; echo; head -c 60000 lychee/out.md; } > body.md
+          number=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --label documentation --body-file body.md
+          fi
+
+      - name: Fail when a link is broken
+        if: steps.lychee.outputs.exit_code != 0
+        run: exit 1

@@ -1,4 +1,5 @@
 import fnmatch
+from collections.abc import Sequence
 from typing import Any
 
 import numpy as np
@@ -15,9 +16,9 @@ class FinetuneScheduler:
     """Scheduler for unfreezing parameters of a model.
 
     Args:
-        model_state_dict (dict): The state dictionary of the model.
-        config (DictConfig): The configuration for the scheduler.
-        steps_per_epoch (int | None): The number of steps per epoch.
+        model_state_dict: The parameters of the model.
+        config: The configuration for the scheduler.
+        steps_per_epoch: The number of steps per epoch.
     """
 
     def __init__(self, model_state_dict: dict, config: DictConfig, steps_per_epoch: int | None = None):
@@ -25,7 +26,7 @@ class FinetuneScheduler:
         self.config = config
         self.steps_per_epoch = steps_per_epoch
 
-        self.is_verbose = self.config.get("verbose", False)
+        self.is_verbose = self.config["verbose"]
 
         self.schedule = self._get_schedule()
 
@@ -39,9 +40,9 @@ class FinetuneScheduler:
         self.step(0)  # Trigger first unfreeze
 
     def _get_schedule(self) -> list[dict]:
-        unfreeze_format = self.config.get("unfreeze_format", "start_epoch")
+        unfreeze_format = self.config["unfreeze_format"]
 
-        phases = self.config.get("unfreeze_schedule", [])
+        phases = self.config["unfreeze_schedule"]
 
         if len(phases) == 0:
             raise ValueError("No unfreeze_schedule phases specified")
@@ -97,7 +98,7 @@ class FinetuneScheduler:
             num_layers += 1
         logger.info(f"Frozen {num_params:,d} parameters in {num_layers:,d} layers")
 
-    def _unfreeze(self, param_patterns: list[str]) -> None:
+    def _unfreeze(self, param_patterns: Sequence[str]) -> None:
         logger.info(f"Unfreezing parameters: {param_patterns}")
         num_params = 0
         num_layers = 0
@@ -114,7 +115,7 @@ class FinetuneScheduler:
         """Step the unfreezing scheduler.
 
         Args:
-            global_step (int): The global step of the model.
+            global_step: The global step of the model.
         """
         if self.next_phase is None or global_step < self.next_phase["global_step"]:
             return
@@ -132,7 +133,7 @@ class WarmupScheduler(torch.optim.lr_scheduler._LRScheduler):
         self.warmup = warmup
         super().__init__(optimizer)
 
-    def get_lr(self) -> list[float]:
+    def get_lr(self) -> list[float | torch.Tensor]:
         """Get the learning rate at the current step."""
         lr_factor = self.get_lr_factor(epoch=self.last_epoch)
         return [base_lr * lr_factor for base_lr in self.base_lrs]
@@ -148,21 +149,17 @@ class WarmupScheduler(torch.optim.lr_scheduler._LRScheduler):
 class CosineWarmupScheduler(torch.optim.lr_scheduler._LRScheduler):
     """Learning rate scheduler with linear warm up followed by cosine shaped decay.
 
-    Parameters
-    ----------
-    optimizer : torch.optim.Optimizer
-        Optimizer object.
-    warmup : int
-        The number of warm up iterations.
-    max_iters : int
-        The total number of iterations.
+    Args:
+        optimizer: Optimizer object.
+        warmup: The number of warm up iterations.
+        max_iters: The total number of iterations.
     """
 
     def __init__(self, optimizer: torch.optim.Optimizer, warmup: int, max_iters: int):
         self.warmup, self.max_iters = warmup, max_iters
         super().__init__(optimizer)
 
-    def get_lr(self) -> list[float]:
+    def get_lr(self) -> list[float | torch.Tensor]:
         """Get the learning rate at the current step."""
         lr_factor = self.get_lr_factor(epoch=self.last_epoch)
         return [base_lr * lr_factor for base_lr in self.base_lrs]

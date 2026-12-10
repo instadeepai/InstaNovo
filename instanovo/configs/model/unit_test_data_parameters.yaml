@@ -1,0 +1,9 @@
+# The test spectra and peptides, for both unit-test models. The test checkpoints were trained with these.
+
+n_peaks: 11
+min_mz: 1.0
+max_mz: 1000.0
+min_intensity: 0.01
+max_charge: 3
+
+max_length: 6

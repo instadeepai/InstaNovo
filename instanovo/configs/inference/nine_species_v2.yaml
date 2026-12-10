@@ -1,0 +1,24 @@
+# Evaluate a checkpoint on ProteoBench's de novo (DDA-HCD) nine-species v2 ("balanced") set: 779,879 annotated
+# spectra in one public MGF, whose SEQ= lines hold the ground truth. `make download_nine_species_v2` fetches it
+# into $INSTANOVO_DATA_DIR (default ./data).
+#   instanovo predict --config-name nine_species_v2
+defaults:
+  - v1.3.0
+  - _self_
+
+data_path: ${oc.env:INSTANOVO_DATA_DIR,data}/nine_species_v2/nine_species_balanced_De_Novo.mgf
+
+# Score the predictions against the SEQ= annotations
+denovo: False
+
+# SEQ= writes modifications as mass offsets, N-terminal ones before the first residue. Every C is written
+# carbamidomethylated (C+57.021). Carbamylation with loss of ammonia, +43.006-17.027, is read as one token per
+# offset. Merged into the mapping in default.yaml.
+residue_remapping:
+  "M+15.995": "M[UNIMOD:35]" # Oxidation
+  "C+57.021": "C[UNIMOD:4]" # Carbamidomethyl
+  "N+0.984": "N[UNIMOD:7]" # Deamidation
+  "Q+0.984": "Q[UNIMOD:7]" # Deamidation
+  "+42.011": "[UNIMOD:1]" # Acetylation
+  "+43.006": "[UNIMOD:5]" # Carbamylation
+  "-17.027": "[UNIMOD:385]" # Loss of ammonia

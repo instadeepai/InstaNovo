@@ -1,0 +1,19 @@
+# Settings the transformer and InstaNovo+ unit-test training runs share: small batches, a few hundred steps,
+# no accelerator state, no best checkpoint, and MLflow in memory.
+
+# Training parameters
+num_workers: 4
+warmup_iters: 480
+learning_rate: 1e-3
+train_batch_size: 32
+
+# Logging parameters
+validate_before_training: False
+console_logging_steps: 50
+mlflow_tracking_uri: ephemeral
+
+# Checkpointing parameters
+save_accelerator_state: False
+keep_accelerator_every_interval:
+checkpoint_metric:
+checkpoint_metric_mode:

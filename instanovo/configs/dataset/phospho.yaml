@@ -1,10 +1,14 @@
 # Phospho dataset
+# Paths are rooted at INSTANOVO_DATA_ROOT so this file carries no site-specific
+# location. Set it to wherever the corpus lives, it falls back to /data.
 
 defaults:
-  - default
+  - v1.3.0
   - _self_
 
-train_path: /mnt/instanovo-ceph/identity_splits_parquet/phospho/*-train-*.parquet # Unshuffled
-valid_path: /mnt/instanovo-ceph/identity_splits_parquet/validation_subsets/dataset-phospho-valid-0000-0001.parquet
+train_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/phospho/*-train-*.parquet # Unshuffled
+valid_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/validation_subsets/dataset-phospho-valid-0000-0001.parquet
 
-preshuffle_across_shards: True
+# Rewrites the whole corpus to temporary parquet before step 0: minutes to tens of minutes on a
+# large corpus.
+preshuffle_shards: True

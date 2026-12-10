@@ -1,85 +1,41 @@
 defaults:
+  - train_base
   - _self_
-  - model: instanovo_base
-  - dataset: default
-  - residues: default
+  - model: instanovo_base_v1.3.0
+  - dataset: v1.3.0
+  - residues: v1.3.0
 
-run_name: instanovo
+run_name: instanovo # Name of the run in the logs and in MLflow.
+# Free-form descriptive metadata for MLflow filtering/grouping. Use params
+# (mlflow.log_param) for the values that *produce* the run, tags are for
+# labels that describe it (variant, owner, etc).
 tags:
-  - default
-
-# Overwritten when using Aichor
-tb_summarywriter: "./logs/instanovo/instanovo-base"
+  variant: default
 
 # Training parameters
-seed: 101
-warmup_iters: 100_000
-learning_rate: 5e-5 #5e-4 5e-5
-weight_decay: 0.0 #1e-5
-train_batch_size: 128
-grad_accumulation: 1
-gradient_clip_val: 10.0
-predict_batch_size: 128
-lr_scheduler: "cosine"
 
-# Data loading parameters
-num_workers: 8
-pin_memory: False
-prefetch_factor:
-use_shuffle_buffer: True
-shuffle_buffer_size: 100_000
-
-compile_model: True
-force_cpu: False
-fp16: True
-mps: False
-force_fp32: False
+warmup_iters: 100_000 # Steps over which the learning rate rises linearly from zero to learning_rate. [steps]
+n_beams: 1 # Beam size for decoding the validation set, 1 is greedy
 
 # Logging parameters
-# epochs: 10
-training_steps: 2_500_000
-num_sanity_val_steps: 10
-validate_before_training: True
-console_logging_steps: 2000
-tensorboard_logging_steps: 500
-use_neptune: True
 
-enable_verbose_logging: False
-enable_verbose_accelerate: True
-enable_verbose_s3: True
+training_steps: 2_500_000 # Optimizer steps to train for. [steps]
+validate_before_training: True # Runs a full validation, with metrics, before the first training step.
 
-# Training data parameters
-train_subset: 1.0
-valid_subset: 1.0
+mlflow_workspace: instanovo # MLflow workspace (must be lowercase)
 
-# Number of model updates between validations
-validation_interval: 100_000 # roughly half an epoch
-
-# Checkpointing parameters
-# Both model and accelerator level checkpointing
-# Either can save every `checkpoint_interval` or only keep best and latest
-
-# Model level checkpointing
-save_model: True
-# If false, only keep the best checkpoint and latest checkpoint
-# Best checkpoint is the one with the lowest `metric_to_keep_model`
-# If true, save every `checkpoint_interval`
-keep_model_every_interval: False
-# Accelerator level checkpointing
+# Saves the Accelerate state (optimizer, scheduler and random states) with each checkpoint, so that
+# resume_accelerator_state can resume the run.
 save_accelerator_state: True
-# If false, only keep the best checkpoint and latest checkpoint
-# If true, save every `checkpoint_interval`
-keep_accelerator_every_interval: False
-# Other checkpointing parameters
-model_save_folder_path: "checkpoints/instanovo-base"
-# Number of model updates between checkpoints
-checkpoint_interval: 100_000 # roughly half an epoch
-# Metric to keep the best checkpoint, eg
-checkpoint_metric: "valid_loss"
-# Min or max, min means lower is better, max means higher is better
-checkpoint_metric_mode: "min"
+model_save_folder_path: "checkpoints/instanovo-base" # Directory the checkpoints are written to.
+# Keep the best checkpoint by pep_recall_group_mean: peptide recall averaged over the validation groups with
+# each group weighted equally (the pooled recall when there are no groups). Validation loss stops following
+# peptide recall late in training, so v1.3.0 selects on recall.
+checkpoint_metric: "pep_recall_group_mean"
+checkpoint_metric_mode: "max"
 
-# Accelerate checkpoint (resume training)
-resume_accelerator_state:
-# Model checkpoint (fine-tuning)
+# Not in train_base.yaml: a `???` merged over a value keeps the value, so instanovoplus_distill.yaml could
+# not require it.
+
+# Model checkpoint to start from, for fine-tuning, unset trains from scratch.
 resume_checkpoint_path:

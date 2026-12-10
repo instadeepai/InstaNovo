@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #     "python-dotenv",
 # ]
@@ -64,5 +64,5 @@ def set_credentials() -> None:
 
 
 if __name__ == "__main__":
-    # print(to_base64('ext-dtu-denovo-sequencing-gcp-6cfd4324b948.json'))
+    # print(to_base64(<path to the service-account key file>))
     set_credentials()

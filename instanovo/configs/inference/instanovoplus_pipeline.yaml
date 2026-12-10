@@ -1,11 +1,16 @@
+defaults:
+  - base
+  - _self_
+
 # Data paths and output location
 
-data_dir: /mnt/instanovo-ceph/validation
-output_dir: s3://dtu-denovo-s-2e6da747d6d34f62-outputs/evaluation
-instanovo_run_name: instanovo_extended_massivekb_knapsack_8cbd543a
-instanovoplus_run_name: instanovoplus_extended_massivekb_fb7f5eea_new_1_pred
+data_dir: ${oc.env:INSTANOVO_DATA_ROOT,/data}/validation
+output_dir: ${oc.env:INSTANOVO_OUTPUT_ROOT,./outputs}/evaluation # Directory the predictions and results are written to.
+instanovo_run_name: instanovo_extended_massivekb_knapsack_8cbd543a # Run whose transformer predictions are refined.
+instanovoplus_run_name: instanovoplus_extended_massivekb_fb7f5eea_new_1_pred # Name of this run's output directory.
 
-data_path: # type: .mgf, .mzml or any other filetype supported by SpectrumDataFrame
+# Datasets refined one by one, each with a result_name, an input_path, a refinement_path and an output_path.
+data_path:
   # Biological validation datasets
   - result_name: gluc
     input_path: ${data_dir}/biological/annotated/dataset-gluc-*.parquet
@@ -39,103 +44,58 @@ data_path: # type: .mgf, .mzml or any other filetype supported by SpectrumDataFr
     input_path: ${data_dir}/biological/annotated/dataset-woundfluids-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/woundfluids.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/woundfluids.csv
-  # Ninespecies v1
+  # Nine-species v2, ProteoBench's balanced set: the same 779,879 spectra their de novo module scores.
+  # Not validation/ninespecies_v2, which is a different search of the same raw files.
   - result_name: bacillus
-    input_path: ${data_dir}/ninespecies_v1/dataset-bacillus-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-bacillus-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/bacillus.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/bacillus.csv
   - result_name: clambacteria
-    input_path: ${data_dir}/ninespecies_v1/dataset-clambacteria-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-clambacteria-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/clambacteria.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/clambacteria.csv
   - result_name: honeybee
-    input_path: ${data_dir}/ninespecies_v1/dataset-honeybee-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-honeybee-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/honeybee.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/honeybee.csv
   - result_name: human
-    input_path: ${data_dir}/ninespecies_v1/dataset-human-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-human-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/human.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/human.csv
   - result_name: mmazei
-    input_path: ${data_dir}/ninespecies_v1/dataset-mmazei-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-mmazei-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/mmazei.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/mmazei.csv
   - result_name: mouse
-    input_path: ${data_dir}/ninespecies_v1/dataset-mouse-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-mouse-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/mouse.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/mouse.csv
   - result_name: ricebean
-    input_path: ${data_dir}/ninespecies_v1/dataset-ricebean-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-ricebean-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/ricebean.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/ricebean.csv
   - result_name: tomato
-    input_path: ${data_dir}/ninespecies_v1/dataset-tomato-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-tomato-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/tomato.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/tomato.csv
   - result_name: yeast
-    input_path: ${data_dir}/ninespecies_v1/dataset-yeast-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-yeast-*.parquet
     refinement_path: ${output_dir}/${instanovo_run_name}/samples/yeast.csv
     output_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/samples/yeast.csv
 
+# CSV the metrics of each data_path entry are appended to, one row per run.
 result_file_path: ${output_dir}/${instanovo_run_name}/${instanovoplus_run_name}/instanovoplus_results.csv
 
-instanovo_model:
-instanovo_plus_model: s3://dtu-denovo-s-2e6da747d6d34f62-outputs/output/fb7f5eea-beb5-4bfa-8dab-8a8c7162daf3/checkpoints/instanovoplus-base/model_epoch_04_step_556259.ckpt
-
-output_path: # type: .csv
-knapsack_path: # type: directory
-
-# Data type only used if data_path is a directory.
-data_type: # .csv, .mgf, .mzml, .mzxml
+instanovo_model: # InstaNovo transformer model: a model id or a path to a *.ckpt file
 
 # Inference mode
+
 denovo: False
-num_beams: 5 # 1 defaults to greedy search with basic filtering
-max_length: 40
-max_charge: 10 # Must be <= model max charge
-isotope_error_range: [0, 1]
-subset: 1.0 # Subset of dataset to perform inference on, useful for debugging. Represented as a float between 0 and 1.
-use_knapsack: False
-save_beams: True
+num_beams: 5 # 1 decodes greedily
 
-# Refine mode
-refine: True
-refinement_path: # type: .csv
-prediction_refine_col: predictions_tokenised
-prediction_confidence_col: log_probs
-refinement_id_col: "spectrum_id"
-dataset_id_col: "spectrum_id"
-refine_all: False # If True, all predictions will be refined
-refine_threshold: 0.9 # Only predictions with a confidence score less than this will be refined
 
-# Prediction columns
-prediction_tokenised_col: "predictions_tokenised"
-prediction_col: "predictions"
-log_probs_col: "log_probs"
-token_log_probs_col: "token_log_probs"
+# Dataset specific configs
 
-# These two only work in greedy search
-# Residues whose log probability will be set to -inf
-suppressed_residues: ["(+25.98)"] # legacy
-# Stop model from predicting n-terminal modifications anywhere along the sequence
-disable_terminal_residues_anywhere: True
-
-# Run config
-num_workers: 16
-batch_size: 128
-device: cuda
-fp16: True
-
-# Logging
-log_interval: 50
-use_basic_logging: True
-
-# Metrics config, does not affect saved results
-filter_precursor_ppm: 20
-filter_confidence: 1e-4
-filter_fdr_threshold: 0.05
-
-# Dataset specific configs, update everything to use unimod
 residue_remapping:
   "M(ox)": "M[UNIMOD:35]" # Oxidation or Hydroxylation
   "M(+15.99)": "M[UNIMOD:35]"
@@ -153,31 +113,3 @@ residue_remapping:
   "(+42.01)": "[UNIMOD:1]" # Acetylation
   "(+43.01)": "[UNIMOD:5]" # Carbamylation
   "(-17.03)": "[UNIMOD:385]" # Loss of ammonia
-
-column_map:
-  "Modified sequence": "modified_sequence"
-  "MS/MS m/z": "precursor_mz"
-  # "m/z": "precursor_mz"
-  "Mass": "precursor_mass"
-  "Charge": "precursor_charge"
-  "Mass values": "mz_array"
-  "Mass spectrum": "mz_array"
-  "Intensity": "intensity_array"
-  "Raw intensity spectrum": "intensity_array"
-
-# A list of columns that (if found) will be retained in output csv
-index_columns:
-  - "id"
-  - "experiment_name"
-  - "evidence_index"
-  - "scan_number"
-  - "spectrum_id"
-  - "global_index"
-  - "spectrum_index"
-  - "file_index"
-  - "sample"
-  - "file"
-  - "index"
-  - "fileno"
-  - "precursor_mz"
-  - "precursor_charge"

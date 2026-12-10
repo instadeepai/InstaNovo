@@ -1,0 +1,30 @@
+# Link checker settings, read by .github/workflows/links.yaml.
+
+# Status codes that count as working. 429 is a rate limit, not a broken link.
+accept = ["200..=299", "429"]
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+
+# Private, link-local and loopback addresses, such as localhost in examples, aren't reachable from CI.
+exclude_all_private = true
+
+exclude = [
+    # Placeholders and examples rather than links.
+    '^https?://(www\.)?example\.(com|org|net)',
+    # URL templates, filled in by the code that holds them.
+    '%7B[A-Za-z_]+%7D',
+    # An XML namespace in the mzXML writer: an identifier, not a page.
+    '^https?://sashimi\.sourceforge\.net/schema_revision/',
+    # Sites that refuse automated requests (403), though the pages exist.
+    '^https://stackoverflow\.com/',
+    '^https://zenodo\.org/api/records/[0-9]+/files-archive$',
+    # A commented-out badge in the notebooks, whose URLs keep the notebook's JSON escaping when extracted.
+    '^https?://(www\.)?kaggle\.com/',
+    # Written by the docs build, not tracked: the test report, and the API and configuration reference pages.
+    '^file://.*/allure-report/',
+    '^file://.*/docs/API/',
+    '^file://.*/docs/reference/configuration\.md$',
+    # Anchors between docs pages: mkdocs checks them with its own heading slugs, which differ from GitHub's.
+    '^file://.*/docs/.*#',
+]

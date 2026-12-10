@@ -1,0 +1,107 @@
+# Settings shared by the training configs instanovo.yaml, instanovoplus.yaml and
+# instanovoplus_distill.yaml, which list this file first in their defaults and override what differs.
+# It selects no model, dataset or residues, so it is not a training config on its own.
+
+# Training parameters
+
+seed: 101 # Seeds Python, NumPy and torch (plus the process index) and the training shuffle buffer.
+learning_rate: 5e-5 # Peak learning rate of the Adam optimizer, reached after warmup_iters steps.
+weight_decay: 0.0 # Adam weight decay, an L2 penalty on the weights.
+train_batch_size: 128 # Spectra per training batch on each process.
+grad_accumulation: 1 # Batches whose gradients are summed before each optimizer step.
+gradient_clip_val: 10.0 # Gradients are clipped to this norm before each optimizer step.
+predict_batch_size: 128 # Spectra per validation batch on each process.
+# Learning rate schedule: warmup ramps up linearly over warmup_iters steps and then holds the rate,
+# cosine ramps up the same way and then decays it to zero at training_steps.
+lr_scheduler: "cosine"
+
+compile_model: True # Compiles the model with torch.compile before training. Only on CUDA, and needs a C compiler.
+compile_mode: # torch.compile mode, e.g. max-autotune, unset uses torch's default
+device: auto # auto, cuda, mps or cpu, auto uses CUDA when available, otherwise the CPU
+precision: fp16 # Trains in fp16, bf16 (Ampere or newer GPUs) or fp32. Mixed precision needs CUDA, so other devices use fp32.
+# Run on the CPU even when a GPU is available
+force_cpu: False
+mps: False # Apple-silicon GPU through Metal
+timeout: 3600 # Seconds a distributed operation waits before failing [s]
+
+# Data loading parameters
+
+num_workers: 8 # DataLoader worker processes, 0 loads data in the main process.
+dataloader_start_method: # fork, forkserver or spawn, unset uses fork on Linux and Python's default elsewhere
+pin_memory: False # Copies batches into pinned memory for faster transfer to the GPU, ignored on the CPU and MPS.
+prefetch_factor: # Batches each worker loads ahead, unset uses PyTorch's default.
+use_shuffle_buffer: True # Shuffles the streamed training data through a buffer.
+shuffle_buffer_size: 100_000 # Spectra held in the shuffle buffer.
+# Shards feeding the buffer at once, each keeps a decoded Parquet batch in memory per worker
+shuffle_buffer_input_shards: 1
+
+# Logging parameters
+
+num_sanity_val_steps: 10 # Validation batches run before training, without metrics, to catch errors early.
+console_logging_steps: 2000 # Steps between progress lines in the log. [steps]
+metrics_logging_steps: 500 # Steps between training metrics sent to MLflow. [steps]
+validate_before_training: False # Runs a full validation, with metrics, before the first training step.
+
+enable_verbose_logging: False # Logs the trainer's detailed messages.
+enable_verbose_accelerate: True # Logs Accelerate's info messages, False logs only its warnings.
+enable_verbose_s3: True # Logs each S3 upload and download.
+
+# MLFlow configuration
+
+mlflow_enabled: True # Logs the run to MLflow, False turns off all MLflow tracking.
+mlflow_tracking_uri: # MLflow server, unset uses a local sqlite:///mlflow.db.
+mlflow_experiment_name: # MLflow experiment, unset uses the current git branch, or run_name outside a git checkout.
+mlflow_workspace: # MLflow workspace, unset uses none. MLFLOW_WORKSPACE in the environment overrides it.
+mlflow_log_system_metrics: True # Logs GPU, CPU and memory usage.
+mlflow_log_datasets: True # Logs the datasets' metadata.
+mlflow_register_model: False # True registers the model as run_name, a string registers it under that name.
+mlflow_log_checkpoints: True # Logs the model checkpoints as artifacts.
+mlflow_log_evaluations: True # Logs the evaluation results.
+# Logs diagnostic plots and tables (PR curve, confidence histogram, top errors) with each evaluation.
+mlflow_eval_log_artifacts: True
+count_training_residues: True # Counts training spectra per residue, for the recall-against-training plot and the checkpoint.
+
+# Training data parameters
+
+train_subset: 1.0 # Fraction of the training set to train on, between 0 and 1.
+valid_subset: 1.0 # Fraction of the validation set to validate on, between 0 and 1.
+
+# Model updates between validations, a float is a fraction of an epoch. Training also validates at its last step.
+validation_interval: 100_000
+
+# Checkpointing parameters
+
+save_model: True # Not read: checkpoints are always saved.
+# Model updates between checkpoints, a float is a fraction of an epoch. Training also saves at its last step.
+checkpoint_interval: 100_000
+# Metric to keep the best checkpoint by: any overall metric validation logs, without the `eval/` prefix,
+# e.g. valid_loss or pep_recall. Unset keeps no best checkpoint
+checkpoint_metric: "valid_loss"
+# Min or max, min means lower is better, max means higher is better
+checkpoint_metric_mode: "min"
+# Exponential moving average of the weights, e.g. 0.9999, empty turns it off. Training never reads it: every model
+# checkpoint gets a copy with the averaged weights, `<name>_ema.ckpt`, and the accelerator state keeps the average
+# for resuming.
+ema_decay:
+# Training steps between updates of the average
+ema_update_interval: 1
+# Both model and accelerator level checkpointing
+# Either can save every `checkpoint_interval` or only keep best and latest
+
+# Keeps a model checkpoint from every checkpoint_interval. False keeps only model_latest.ckpt and the best,
+# model_best.ckpt.
+keep_model_every_interval: False
+# Saves the Accelerate state (optimizer, scheduler and random states) with each checkpoint, so that
+# resume_accelerator_state can resume the run.
+save_accelerator_state: False
+# Keeps the Accelerate state from every checkpoint_interval. False keeps only the latest and the best.
+keep_accelerator_every_interval: False
+
+# Accelerate state directory to resume an interrupted run from, with its optimizer, scheduler and step.
+# Unset starts a new run.
+resume_accelerator_state:
+# When the checkpoint's residues differ from the configured ones: name keeps each residue's trained rows
+# and starts new residues fresh, random starts every vocabulary row fresh, delete keeps the model's own init.
+residue_conflict_resolution: name
+# Unfreeze parameters in phases while fine-tuning, see FinetuneScheduler, unset trains all of them
+finetune:

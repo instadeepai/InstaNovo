@@ -1,19 +1,24 @@
-import glob
 import importlib.metadata as metadata
+import os
 from pathlib import Path
-from typing import List, Optional
+from typing import Annotated, no_type_check
 
 import typer
 from rich.table import Table
-from typing_extensions import Annotated
 
 from instanovo import __version__
 from instanovo.__init__ import console
-from instanovo.constants import DEFAULT_INFERENCE_CONFIG_NAME, DEFAULT_INFERENCE_CONFIG_PATH
 from instanovo.diffusion.cli import cli as diffusion_cli
 from instanovo.scripts.convert_to_sdf import app as convert_to_sdf_app
 from instanovo.transformer.cli import cli as transformer_cli
-from instanovo.utils.cli_utils import compose_config
+from instanovo.utils.cli_utils import (
+    apply_data_path,
+    apply_instanovo_model,
+    apply_instanovo_plus_model,
+    apply_output_path,
+    compose_inference_config,
+    predict_refines,
+)
 from instanovo.utils.colorlogging import ColorLog
 
 logger = ColorLog(console, __name__).logger
@@ -31,8 +36,21 @@ combined_cli.add_typer(
 )
 combined_cli.add_typer(convert_to_sdf_app)
 
+try:
+    # Not every distribution of this package ships every optional extension,
+    # this module (if present) registers additional subcommands onto
+    # combined_cli as a side effect of being imported.
+    # INSTANOVO_DISABLE_CLI_PLUGINS=1 leaves them out, e.g. for the published CLI screenshots.
+    if os.environ.get("INSTANOVO_DISABLE_CLI_PLUGINS") != "1":
+        import instanovo._cli_plugins  # noqa: F401
+except ModuleNotFoundError:
+    pass
+
 
 @combined_cli.callback(invoke_without_command=True)
+# Typer recognises the context parameter only by its `typer.Context` annotation, but passes a plain
+# `click.Context`, so a runtime type checker would reject the call.
+@no_type_check
 def main(ctx: typer.Context) -> None:
     """Run predictions with InstaNovo and optionally with InstaNovo+.
 
@@ -47,7 +65,7 @@ def main(ctx: typer.Context) -> None:
 @combined_cli.command()
 def predict(
     data_path: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--data-path",
             "-d",
@@ -55,7 +73,7 @@ def predict(
         ),
     ] = None,
     output_path: Annotated[
-        Optional[Path],
+        Path | None,
         typer.Option(
             "--output-path",
             "-o",
@@ -66,163 +84,73 @@ def predict(
         ),
     ] = None,
     instanovo_model: Annotated[
-        Optional[str],
+        list[str] | None,
         typer.Option(
             "--instanovo-model",
             "-i",
-            help=(
-                "Either a model ID or a path to an Instanovo checkpoint file (.ckpt format)"
-                # "Either a model ID (currently supported: "
-                # f"""{", ".join(f"'{model_id}'" for model_id in InstaNovo.get_pretrained())}) """
-                # "or a path to an Instanovo checkpoint file (.ckpt format)."
-            ),
+            help="Either a model ID or a path to an Instanovo checkpoint file (.ckpt format). "
+            "Repeat it to predict with several checkpoints as an ensemble, the first one the primary model.",
         ),
     ] = None,
     instanovo_plus_model: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--instanovo-plus-model",
             "-p",
-            help=(
-                "Either a model ID or a path to an Instanovo+ checkpoint file (.ckpt format)"
-                # "Either a model ID (currently supported: "
-                # f"""{", ".join(f"'{model_id}'" for model_id in InstaNovoPlus.get_pretrained())}) """
-                # "or a path to an Instanovo+ checkpoint file (.ckpt format)"
-            ),
+            help="Either a model ID or a path to an Instanovo+ checkpoint file (.ckpt format)",
         ),
     ] = None,
     denovo: Annotated[
-        Optional[bool],
+        bool | None,
         typer.Option(
             "--denovo/--evaluation",
             help="Do [i]de novo[/i] predictions or evaluate an annotated file with peptide sequences?",
         ),
     ] = None,
     refine: Annotated[
-        Optional[bool],
+        bool | None,
         typer.Option(
             "--with-refinement/--no-refinement",
-            help=("Refine the predictions of the transformer-based InstaNovo model with the diffusion-based InstaNovo+ model?"),
+            help="Refine the transformer's predictions with InstaNovo+. Off unless the config sets refine or an InstaNovo+ model is given.",
         ),
-    ] = True,
+    ] = None,
     config_path: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--config-path",
             "-cp",
-            help="Relative path to config directory.",
+            help="Config directory, absolute or relative to the current directory.",
         ),
     ] = None,
     config_name: Annotated[
-        Optional[str],
+        str | None,
         typer.Option(
             "--config-name",
             "-cn",
             help="The name of the config (usually the file name without the .yaml extension).",
         ),
     ] = None,
-    overrides: Optional[List[str]] = typer.Argument(None, hidden=True),
+    overrides: list[str] | None = typer.Argument(None, hidden=True),
 ) -> None:
     """Run predictions with InstaNovo and optionally refine with InstaNovo+.
 
-    First with the transformer-based InstaNovo model and then optionally refine
-    them with the diffusion based InstaNovo+ model.
+    The transformer-based InstaNovo model predicts. The diffusion-based InstaNovo+ model then refines its
+    predictions with --with-refinement, when the config sets `refine: True`, or when an InstaNovo+ model is
+    given and nothing sets `refine`.
     """
     # Defer imports to improve cli performance
     logger.info("Initializing InstaNovo inference.")
-    from instanovo.diffusion.multinomial_diffusion import InstaNovoPlus
     from instanovo.diffusion.predict import CombinedPredictor
-    from instanovo.transformer.model import InstaNovo
 
-    if config_path is None:
-        config_path = DEFAULT_INFERENCE_CONFIG_PATH
-    if config_name is None:
-        config_name = DEFAULT_INFERENCE_CONFIG_NAME
-
-    config = compose_config(
-        config_path=config_path,
-        config_name=config_name,
-        overrides=overrides,
-    )
-
-    # Check config inputs
-    if data_path is not None:
-        if "*" in data_path or "?" in data_path or "[" in data_path:
-            # Glob notation: path/to/data/*.parquet
-            if not glob.glob(data_path):
-                raise ValueError(f"The data_path '{data_path}' doesn't correspond to any file(s).")
-        config.data_path = str(data_path)
-
-    if not config.get("data_path", None) and data_path is None:
-        raise ValueError(
-            "Expected 'data_path' but found None. Please specify it in the "
-            "`config/inference/<your_config>.yaml` configuration file or with the cli flag "
-            "`--data-path='path/to/data'`. Allows `.mgf`, `.mzml`, `.mzxml`, a directory, or a "
-            "`.parquet` file. Glob notation is supported:  eg.: `--data-path='./experiment/*.mgf'`."
-        )
-
+    config = compose_inference_config(config_path, config_name, overrides)
+    apply_data_path(config, data_path)
     if denovo is not None:
         config.denovo = denovo
-    if refine is not None:
-        config.refine = refine
-
-    if output_path is not None:
-        if output_path.exists():
-            logger.info(f"Output path '{output_path}' already exists and will be overwritten.")
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        config.output_path = str(output_path)
-    if config.output_path and not Path(config.output_path).parent.exists():
-        Path(config.output_path).parent.mkdir(parents=True, exist_ok=True)
-    if config.get("output_path", None) is None and (config.get("denovo", False)):
-        raise ValueError(
-            "Expected 'output_path' but found None in denovo mode. Please specify it "
-            "in the `config/inference/<your_config>.yaml` configuration file or with the cli flag "
-            "`--output-path=path/to/output_file`."
-        )
-
-    if instanovo_model is not None:
-        if Path(instanovo_model).is_file() and Path(instanovo_model).suffix != ".ckpt":
-            raise ValueError(f"Checkpoint file '{instanovo_model}' should end with extension '.ckpt'.")
-        if not Path(instanovo_model).is_file() and not instanovo_model.startswith("s3://") and instanovo_model not in InstaNovo.get_pretrained():
-            raise ValueError(
-                f"InstaNovo model ID '{instanovo_model}' is not supported. "
-                "Currently supported value(s): "
-                f"""{", ".join(f"'{model_id}'" for model_id in InstaNovo.get_pretrained())}"""
-            )
-        config.instanovo_model = instanovo_model
-
-    if not config.get("instanovo_model", None):
-        raise ValueError(
-            "Expected 'instanovo_model' but found None. Please specify it in the "
-            "`config/inference/<your_config>.yaml` configuration file or with the cli flag "
-            "`instanovo predict --instanovo_model=path/to/model.ckpt`."
-        )
-
+    config.refine = predict_refines(config, refine, instanovo_plus_model, overrides)
+    apply_output_path(config, output_path)
+    apply_instanovo_model(config, instanovo_model, command="instanovo predict")
     if config.refine:
-        if instanovo_plus_model is not None:
-            if Path(instanovo_plus_model).is_dir():
-                required_files = ["*.ckpt", "*.yaml", "*.pt"]
-                missing_files = [ext for ext in required_files if not list(Path(instanovo_plus_model).glob(ext))]
-                if missing_files:
-                    raise ValueError(f"The directory '{instanovo_plus_model}' is missing the following required file(s): {', '.join(missing_files)}.")
-            elif (
-                not Path(instanovo_plus_model).is_file()
-                and not instanovo_plus_model.startswith("s3://")
-                and instanovo_plus_model not in InstaNovoPlus.get_pretrained()
-            ):
-                raise ValueError(
-                    f"InstaNovo+ model ID '{instanovo_plus_model}' is not supported. Currently "
-                    "supported value(s): "
-                    f"""{", ".join(f"'{model_id}'" for model_id in InstaNovoPlus.get_pretrained())}"""
-                )
-            config.instanovo_plus_model = instanovo_plus_model
-
-        if config.get("instanovo_plus_model", None) is None:
-            raise ValueError(
-                "Expected 'instanovo_plus_model' when refining, but found None. Please specify it "
-                "in the `config/inference/<your_config>.yaml` configuration file or with the cli "
-                "flag `instanovo predict --instanovo-plus-model=path/to/model_dir`."
-            )
+        apply_instanovo_plus_model(config, instanovo_plus_model, command="instanovo predict", when_refining=True)
 
     predictor = CombinedPredictor(config)
     predictor.predict()

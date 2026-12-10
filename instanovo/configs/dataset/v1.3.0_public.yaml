@@ -1,0 +1,18 @@
+# InstaNovo v1.3.0 training data, read from a local copy of the Hugging Face dataset InstaDeepAI/InstaNovo-data at
+# the tag instanovo-v1.3.0. `make download_v1.3.0_data` downloads its train/ and validation/ folders into
+# $INSTANOVO_DATA_DIR/instanovo_v1.3.0, default ./data/instanovo_v1.3.0. V130_DATA_COMMIT in the Makefile pins the
+# commit behind the tag. train/ holds only the rows v1.3.0 trained on, in the corpus files' order, so no rows are left
+# out. Only the paths differ from dataset/v1.3.0.yaml, a test checks that.
+defaults:
+  - v1.3.0
+  - _self_
+
+train_path: ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/train/part-*.parquet
+valid_path:
+  "acpt": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/acpt.parquet
+  "phospho": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/phospho.parquet
+  "pride": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/pride.parquet
+  "massivekb": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/massivekb.parquet
+  "lcfm": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/lcfm.parquet
+  "modifications": ${oc.env:INSTANOVO_DATA_DIR,data}/instanovo_v1.3.0/validation/modifications.parquet
+exclude_rows_path: null

@@ -1,0 +1,55 @@
+# Settings shared by the training dataset configs v1.2.0.yaml and v1.3.0.yaml, which list this file first in
+# their defaults and set what differs: the training and validation data, the peptide registry and the residue
+# remapping.
+
+# Paths are rooted at INSTANOVO_DATA_ROOT so the configs carry no site-specific location. Set it to wherever
+# the corpus lives, it falls back to /data.
+
+# Format of the dataset paths, `default` reads a directory as SpectrumDataFrame Parquet shards
+source_type: default
+# Perform a preshuffle across shards to ensure shards are homogeneous in lazy mode
+preshuffle_shards: False
+# Checks the data before training: drops rows with unknown residues or out-of-range charges, and
+# applies misplaced_n_terminal_modifications and validate_precursor_mass.
+perform_data_checks: True
+# Labels with an N-terminal modification after the first residue: drop their rows, or raise.
+misplaced_n_terminal_modifications: drop
+# Counts the training rows whose annotation matches the precursor mass within model.precursor_tolerance_ppm.
+# Slow for large datasets
+validate_precursor_mass: False
+# Streams the data from Parquet shards instead of loading it all into memory
+lazy_loading: True
+# Verbose SDF logs when loading the dataset
+verbose_loading: True
+# Max data shard size for lazy loading, may influence shuffling mechanics [spectra]
+max_shard_size: 1_000_000
+# Without a valid_path, the fraction of the training peptides, compared without modifications, held out
+# for validation. The split is written to splits.csv in model_save_folder_path.
+valid_subset_of_train:
+# InstaNovo's peptide registry, which assigns each peptide to train, validation or test: the commit the training
+# data was split with. Training stops if a training peptide is a validation or test peptide in it, compared
+# without modifications and with I as L. An hf://datasets/<repo>[@<revision>]/<file>, s3:// or local path,
+# null, the default, skips the check.
+peptide_registry:
+# Training peptides missing from the registry mean it predates the training data: warn, or error. Defaults to
+# warn, the environment variable INSTANOVO_PEPTIDE_REGISTRY_UNREGISTERED overrides it.
+peptide_registry_unregistered: ${oc.env:INSTANOVO_PEPTIDE_REGISTRY_UNREGISTERED,warn}
+# Training rows to leave out: a Parquet list (columns `corpus_file`, `row`) or a list of them, local, s3:// or a file of
+# a Hugging Face dataset (hf://datasets/<repo_id>[@<revision>]/<file>).
+# `row` is the 0-based position of a row in that training file as stored, so a list fits only the corpus files it
+# was built on. Needs lazy_loading. Each list's path and sha256 are logged with the run. Null leaves out nothing.
+exclude_rows_path:
+# A list that records the training files it was built on is checked against the files in use, and training stops
+# when they differ: the positions would point at other spectra. True warns instead.
+exclude_rows_allow_other_files: False
+# Partition to load when in native mode (unnecessary when using globs or shuffled data)
+train_partition:
+valid_partition: # Partition to load for validation when in native mode, see train_partition.
+
+# Column remapping when loading from non-native parquet, csv, or ipc files: a mapping of the file's column
+# names onto InstaNovo's.
+column_remapping:
+
+# Remap residues from a dataset to the correct format of the model: keys are rewritten to their values, which
+# must be in the residue set
+residue_remapping:

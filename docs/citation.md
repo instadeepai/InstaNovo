@@ -26,46 +26,53 @@ If you use `InstaNovo` or `InstaNovo+` in your research, please cite our publica
 
 ## InstaNovo-P
 
-If you use our `InstaNovo-P` model, finetuned on phosphorylated data, please cite our preprint: [InstaNovo-P: A de novo peptide sequencing model for phosphoproteomics](https://www.biorxiv.org/content/10.1101/2025.05.14.654049v1):
+If you use our `InstaNovo-P` model, finetuned on phosphorylated data, please cite our publication in Nature Communications: [InstaNovo-P: a de novo peptide sequencing model for phosphoproteomics](https://www.nature.com/articles/s41467-026-75138-x):
 
 
 ```bibtex
-@article {Lauridsen_2025_instanovo-p,
-	author = {Lauridsen, Jesper and Ramasamy, Pathmanaban and Catzel, Rachel and Canbay, Vahap
-        and Mabona, Amandla and Eloff, Kevin and Fullwood, Paul and Ferguson, Jennifer and
-        Kirketerp-M{\o}ller, Annekatrine and Goldschmidt, Ida Sofie and Claeys, Tine and van
-        Puyenbroeck, Sam and Lopez Carranza, Nicolas and Schoof, Erwin M. and Martens, Lennart and
-        Van Goey, Jeroen and Francavilla, Chiara and Jenkins, Timothy Patrick and Kalogeropoulos,
-        Konstantinos},
-	title = {InstaNovo-P: A de novo peptide sequencing model for phosphoproteomics},
-	elocation-id = {2025.05.14.654049},
-	year = {2025},
-	doi = {10.1101/2025.05.14.654049},
-	publisher = {Cold Spring Harbor Laboratory},
-	URL = {https://www.biorxiv.org/content/early/2025/05/18/2025.05.14.654049},
-	eprint = {https://www.biorxiv.org/content/early/2025/05/18/2025.05.14.654049.full.pdf},
-	journal = {bioRxiv}
+@article{lauridsen_kalogeropoulos_2026_instanovo-p,
+        title        = {InstaNovo-P: a de novo peptide sequencing model for phosphoproteomics},
+        author       = {Lauridsen, Jesper and Canbay, Vahap and Catzel, Rachel and Ramasamy,
+                        Pathmanaban and Mabona, Amandla and Eloff, Kevin and Fullwood, Paul and
+                        Ferguson, Jennifer and Kirketerp-M{\o}ller, Annekatrine and Goldschmidt, Ida
+                        Sofie and Claeys, Tine and van Puyenbroeck, Sam and Lopez Carranza, Nicolas
+                        and Schoof, Erwin M. and Martens, Lennart and Van Goey, Jeroen and
+                        Francavilla, Chiara and Jenkins, Timothy Patrick and Kalogeropoulos,
+                        Konstantinos},
+        year         = 2026,
+        month        = {Jul},
+        day          = 10,
+        journal      = {Nature Communications},
+        volume       = 17,
+        number       = 1,
+        pages        = 9277,
+        doi          = {10.1038/s41467-026-75138-x},
+        issn         = {2041-1723},
+        url          = {https://doi.org/10.1038/s41467-026-75138-x}
 }
 ```
 
 ## InstaNexus
 
-If you use our generalizable, end-to-end workflow for direct protein sequencing, `InstaNexus`, please cite our preprint: [Generalizable direct protein sequencing with InstaNexus](https://www.biorxiv.org/content/10.1101/2025.07.25.666861v1):
+If you use our generalizable, end-to-end workflow for direct protein sequencing, `InstaNexus`, please cite our publication in Molecular & Cellular Proteomics: [Generalizable direct protein sequencing with InstaNexus](https://doi.org/10.1016/j.mcpro.2026.101547):
 
 ```bibtex
-@article {Reverenna_2025_instanexus,
-	author = {Reverenna, Marco and Wennekers Nielsen, Maike and Wolff, Darian Stephan and Lytra,
-        Elpida and Colaianni, Pasquale D. and Ljungars, Anne and Laustsen, Andreas H. and Schoof,
-        Erwin M. and Van Goey, Jeroen and Jenkins, Timothy P. and Lukassen, Marie V. and Santos,
-        Alberto and Kalogeropoulos, Konstantinos},
-	title = {Generalizable direct protein sequencing with InstaNexus},
-	elocation-id = {2025.07.25.666861},
-	year = {2025},
-	doi = {10.1101/2025.07.25.666861},
-	publisher = {Cold Spring Harbor Laboratory},
-	URL = {https://www.biorxiv.org/content/early/2025/07/31/2025.07.25.666861},
-	eprint = {https://www.biorxiv.org/content/early/2025/07/31/2025.07.25.666861.full.pdf},
-	journal = {bioRxiv}
+@article{reverenna_kalogeropoulos_2026_instanexus,
+        title        = {Generalizable direct protein sequencing with InstaNexus},
+        author       = {Reverenna, Marco and Nielsen, Maike Wennekers and Wolff, Darian Stephan and
+                        Daniel, Jemma and Lytra, Elpida and Thumtecho, Suthimon and Colaianni,
+                        Pasquale D. and Ljungars, Anne and Laustsen, Andreas H. and Schoof, Erwin M.
+                        and Van Goey, Jeroen and Jenkins, Timothy P. and Lukassen, Marie V. and
+                        Santos, Alberto and Kalogeropoulos, Konstantinos},
+        year         = 2026,
+        month        = {Apr},
+        journal      = {Molecular \& Cellular Proteomics},
+        volume       = 25,
+        number       = 4,
+        pages        = 101547,
+        doi          = {10.1016/j.mcpro.2026.101547},
+        issn         = {1535-9476},
+        url          = {https://doi.org/10.1016/j.mcpro.2026.101547}
 }
 ```
 

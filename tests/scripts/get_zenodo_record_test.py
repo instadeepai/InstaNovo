@@ -1,20 +1,33 @@
 import os
+import threading
 import zipfile
+from collections.abc import Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, Mock, patch
 
 import pytest
 import requests
-from rich.progress import Progress
+from rich.progress import Progress, TaskID
 from typer.testing import CliRunner
 
-from instanovo.scripts.get_zenodo_record import RECORD_ID, app, get_zenodo, main, unzip_zenodo
+from instanovo.scripts.get_zenodo_record import (
+    RECORD_ID,
+    RETRY_STATUSES,
+    _session_with_retries,
+    app,
+    get_zenodo,
+    main,
+    unzip_zenodo,
+)
 
 
 @pytest.fixture
 def mock_response() -> Mock:
     """Create a mock response for requests.get."""
     mock = Mock()
+    mock.status_code = 200  # Mock successful status code
     mock.headers.get.return_value = "1024"  # Mock content length
     # Create sample data to simulate chunks
     mock.iter_content.return_value = [b"test data" * 100]
@@ -43,10 +56,10 @@ class TestZenodoDownload:
         zenodo_url: str = f"https://zenodo.org/records/{RECORD_ID}/files/test.zip"
         zip_path: str = str(tmp_path / "test.zip")
         progress: MagicMock = MagicMock(spec=Progress)
-        task_id: int = 1
+        task_id = TaskID(1)
 
-        # Mock requests.get
-        with patch("requests.get", return_value=mock_response):
+        # Mock the session's get -- the download now goes through a retrying session, not requests.get
+        with patch("requests.Session.get", return_value=mock_response):
             # Execute
             get_zenodo(zenodo_url, zip_path, progress, task_id)
 
@@ -63,10 +76,10 @@ class TestZenodoDownload:
         zenodo_url: str = f"https://zenodo.org/records/{RECORD_ID}/files/test.zip"
         zip_path: str = "test.zip"
         progress: MagicMock = MagicMock(spec=Progress)
-        task_id: int = 1
+        task_id = TaskID(1)
 
-        # Mock requests.get to raise an exception
-        with patch("requests.get", side_effect=requests.RequestException("Network error")):
+        # Mock the session's get to raise an exception
+        with patch("requests.Session.get", side_effect=requests.RequestException("Network error")):
             # Execute and assert
             with pytest.raises(requests.RequestException):
                 get_zenodo(zenodo_url, zip_path, progress, task_id)
@@ -101,6 +114,94 @@ class TestZenodoDownload:
         # Execute and assert
         with pytest.raises(zipfile.BadZipFile):
             unzip_zenodo(zip_path, extract_path)
+
+
+class _FlakyZenodoHandler(BaseHTTPRequestHandler):
+    """Answers `failures` requests with a 504, then serves the payload.
+
+    A real socket, not a mock: the retry lives inside urllib3, below `Session.get`.
+    """
+
+    failures = 0
+    attempts = 0
+    payload = b"zip-bytes" * 32
+
+    def do_GET(self) -> None:  # noqa: N802 -- name fixed by BaseHTTPRequestHandler
+        """Fail for the first `failures` attempts, then return the payload."""
+        type(self).attempts += 1
+        if type(self).attempts <= type(self).failures:
+            self.send_error(504, "Gateway Timeout")
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(type(self).payload)))
+        self.end_headers()
+        self.wfile.write(type(self).payload)
+
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A002 -- name fixed by BaseHTTPRequestHandler
+        """Silence the default stderr request log so it does not pollute pytest output."""
+
+
+@pytest.fixture
+def flaky_server() -> Iterator[tuple[str, type[_FlakyZenodoHandler]]]:
+    """Serve `_FlakyZenodoHandler` on a loopback port, yielding its URL and the handler class.
+
+    The handler's counters are class-level, so reset them here to avoid leaking between tests.
+    """
+    _FlakyZenodoHandler.attempts = 0
+    _FlakyZenodoHandler.failures = 0
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _FlakyZenodoHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    # server_address[0] is typed as possibly bytes, so the URL uses the literal host.
+    port = int(server.server_address[1])
+    try:
+        yield f"http://127.0.0.1:{port}/instanovo_test_resources.zip", _FlakyZenodoHandler
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+class TestZenodoDownloadRetries:
+    """The download must survive Zenodo's transient 5xx responses."""
+
+    def test_transient_gateway_errors_are_retried_until_the_download_succeeds(
+        self, flaky_server: tuple[str, type[_FlakyZenodoHandler]], tmp_path: Any
+    ) -> None:
+        """Two 504s then a 200: the record still lands, intact, without the caller noticing."""
+        url, handler = flaky_server
+        handler.failures = 2
+        zip_path = str(tmp_path / "record.zip")
+
+        # backoff_factor=0: same retry path, no sleeps.
+        get_zenodo(url, zip_path, MagicMock(spec=Progress), TaskID(1), session=_session_with_retries(backoff_factor=0))
+
+        assert handler.attempts == 3, "expected the two 504s to be retried, then the 200 served"
+        assert Path(zip_path).read_bytes() == handler.payload, "retried download must still be byte-exact"
+
+    def test_exhausted_budget_still_reports_the_final_status_code(self, flaky_server: tuple[str, type[_FlakyZenodoHandler]], tmp_path: Any) -> None:
+        """A server that never recovers fails naming 504, not a urllib3 MaxRetryError."""
+        url, handler = flaky_server
+        handler.failures = 1_000
+
+        with pytest.raises(requests.RequestException, match="504"):
+            get_zenodo(
+                url, str(tmp_path / "record.zip"), MagicMock(spec=Progress), TaskID(1), session=_session_with_retries(max_retries=2, backoff_factor=0)
+            )
+
+        assert handler.attempts == 3, "expected the initial attempt plus max_retries=2"
+
+    def test_the_status_codes_worth_retrying_are_covered(self) -> None:
+        """504 is the one observed in CI, the rest are the other transient gateway answers."""
+        assert set(RETRY_STATUSES) >= {429, 500, 502, 503, 504}
+
+    def test_a_timeout_is_always_passed(self, mock_response: Mock, tmp_path: Any) -> None:
+        """Without a timeout a hung gateway blocks the build forever instead of failing over."""
+        with patch("requests.Session.get", return_value=mock_response) as mock_get:
+            get_zenodo("https://zenodo.example/record.zip", str(tmp_path / "record.zip"), MagicMock(spec=Progress), TaskID(1))
+
+        assert mock_get.call_args.kwargs.get("timeout") is not None
 
 
 class TestMainCommand:

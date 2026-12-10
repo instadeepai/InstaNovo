@@ -6,10 +6,12 @@ import pickle
 from dataclasses import dataclass
 
 import numpy as np
+import torch
 
 from instanovo.__init__ import console
 from instanovo.constants import CARBON_MASS_DELTA
 from instanovo.types import KnapsackChart, MassArray
+from instanovo.types.sequences import Token
 from instanovo.utils.colorlogging import ColorLog
 
 logger = ColorLog(console, __name__).logger
@@ -20,30 +22,30 @@ class Knapsack:
     """A class that precomputes and stores a knapsack chart.
 
     Args:
-        max_mass (float):
+        max_mass:
             The maximum mass up to which the chart is
             calculated.
 
-        mass_scale (int):
+        mass_scale:
             The scale in Daltons at which masses are
             calculated and rounded off. For example,
             a scale of 10000 would represent masses
             at a scale of 1e4 Da.
 
-        residues (list[str]):
+        residues:
             The list of residues that are considered
             in knapsack decoding. The order of this
             list is the inverse of `residue_indices`.
 
-        residue_indices (dict[str, int]):
+        residue_indices:
             A mapping from residues as strings
             to indices in the knapsack chart.
             This is the inverse of `residues`.
 
-        masses (numpy.ndarray[number of masses]):
+        masses:
             The set of realisable masses in ascending order.
 
-        chart (numpy.ndarray[number of masses, number of residues]):
+        chart:
             The chart of realisable masses and residues that
             can lead to these masses.
             `chart[mass, residue]` is `True` if and only if
@@ -54,7 +56,7 @@ class Knapsack:
     max_mass: float
     mass_scale: int
     max_isotope: int
-    residues: list[str]
+    residues: list[Token]
     residue_indices: dict[str, int]
     masses: MassArray
     chart: KnapsackChart
@@ -63,7 +65,7 @@ class Knapsack:
         """Save the knapsack file to a directory.
 
         Args:
-            path (str):
+            path:
                 The path to the directory.
 
         Raises:
@@ -93,41 +95,60 @@ class Knapsack:
         max_mass: float,
         mass_scale: int,
         max_isotope: int = 2,
-    ) -> "Knapsack":
-        """Construct a knapsack chart using depth-first search.
+        device: str | torch.device | None = None,
+    ) -> Knapsack:
+        """Construct a knapsack chart as a closure over a boolean mass array.
 
-        Previous construction algorithms have used dynamic
-        programming, but its space and time complexity
-        scale linearly with mass resolution since every
-        `possible` mass is iterated over rather than only the
-        `feasible` masses.
+        The realisable masses are the seeds -- each positive residue mass, shifted by
+        every negative residue mass (and 0) and by 0 to `max_isotope` 13C spacings --
+        closed under adding any positive residue mass up to `max_mass`. The closure is
+        computed a step at a time: each step adds every residue mass to the masses
+        the previous step reached, as one shifted OR per residue over the whole mass
+        axis, until a step reaches nothing new. The number of steps is the number of
+        residues in the longest peptide that fits, so the work is a few hundred
+        vectorised passes rather than one Python iteration per realisable mass and
+        residue.
 
-        Graph search algorithms only
-        iterate over `feasible` masses which become a
-        smaller and smaller share of possible masses as the
-        mass resolution increases. This leads to dramatic
-        performance improvements.
+        `chart[m, r]` is set when `m - mass(r)` is realisable, and for the seeds of `r`.
+        Columns of negative-mass residues are set everywhere.
 
-        This implementation uses depth-first search since
-        its agenda is a stack which can be implemented
-        using python lists whose operations have amortized
-        constant time complexity.
+        Seeds outside `[0, max_mass]` are skipped. A seed below zero is a residue
+        lighter than the negative mass it is shifted by, such as a light N-terminal
+        modification followed by a negative one. The decoder never reads a negative
+        remaining mass from the chart, so no sequence it can complete passes through
+        such a seed, and the chart covers non-negative masses only.
 
         Args:
-            residue_masses (dict[str, float]):
+            residue_masses:
                 A mapping from considered residues
                 to their masses.
 
-            max_mass (float):
+            residue_indices:
+                A mapping from residues to their columns in the chart.
+
+            max_mass:
                 The maximum mass up to which the chart is
                 calculated.
 
-            mass_scale (int):
+            mass_scale:
                 The scale in Daltons at which masses are
                 calculated and rounded off. For example,
                 a scale of 10000 would represent masses
                 at a scale of 1e4 Da.
+
+            max_isotope:
+                The number of 13C spacings a seed may be shifted by.
+
+            device:
+                Where to compute the closure, the GPU when there is one by default.
+                The chart is returned on the CPU either way.
+
+        Returns:
+            The knapsack.
         """
+        if device is None:
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+
         # Convert the maximum mass to units of the mass scale
         scaled_max_mass = round(max_mass * mass_scale)
 
@@ -143,40 +164,45 @@ class Knapsack:
             if abs(mass) > 0:
                 scaled_residue_masses[residue] = round(mass * mass_scale)
 
-        # Initialize the search agenda
-        mass_dim = round(max_mass * mass_scale) + 1
+        mass_dim = scaled_max_mass + 1
         residue_dim = max(residue_indices.values()) + 1
-        chart = np.full((mass_dim, residue_dim), False)
+        chart = torch.zeros((mass_dim, residue_dim), dtype=torch.bool, device=device)
+
         logger.info("Initializing chart.")
-        agenda, visited = [], set()
+        seeds = []
         for residue, mass in scaled_residue_masses.items():
             if mass < 0:
                 chart[:, residue_indices[residue]] = True
                 continue
             for negative_mass in negative_residue_masses:
                 for isotope in range(0, max_isotope + 1, 1):
-                    offset = round((CARBON_MASS_DELTA * isotope + negative_mass) * mass_scale)
-                    agenda.append(mass + offset)
-                    chart[mass + offset, residue_indices[residue]] = True
+                    seed = mass + round((CARBON_MASS_DELTA * isotope + negative_mass) * mass_scale)
+                    if not 0 <= seed <= scaled_max_mass:
+                        continue
+                    chart[seed, residue_indices[residue]] = True
+                    seeds.append(seed)
 
-        # Perform depth-first search
         logger.info("Performing search.")
-        while agenda:
-            current_mass = agenda.pop()
+        # Realisable masses: index i is mass i.
+        reached = torch.zeros(mass_dim, dtype=torch.bool, device=device)
+        if seeds:
+            reached[torch.tensor(seeds, device=device)] = True
+        positive_masses = sorted({mass for mass in scaled_residue_masses.values() if mass > 0})
+        frontier = reached.clone()
+        while frontier.any():
+            grown = torch.zeros_like(reached)
+            for mass in positive_masses:
+                grown[mass:] |= frontier[:-mass]
+            frontier = grown & ~reached
+            reached |= frontier
 
-            if current_mass in visited:
+        for residue, mass in scaled_residue_masses.items():
+            if not 0 < mass <= scaled_max_mass:
                 continue
+            # chart[c + mass] for every realisable c with c + mass <= max_mass.
+            chart[mass:, residue_indices[residue]] |= reached[: mass_dim - mass]
 
-            for residue, mass in scaled_residue_masses.items():
-                if mass < 0:
-                    continue
-                next_mass = current_mass + mass
-                if next_mass <= scaled_max_mass:
-                    agenda.append(next_mass)
-                    chart[next_mass, residue_indices[residue]] = True
-            visited.add(current_mass)
-
-        masses = np.array(sorted(visited))
+        masses = torch.nonzero(reached).flatten().cpu().numpy()
         return cls(
             max_mass=max_mass,
             mass_scale=mass_scale,
@@ -184,19 +210,19 @@ class Knapsack:
             residues=residues,
             residue_indices=residue_indices,
             masses=masses,
-            chart=chart,
+            chart=chart.cpu().numpy(),
         )
 
     @classmethod
-    def from_file(cls, path: str) -> "Knapsack":
+    def from_file(cls, path: str) -> Knapsack:
         """Load a knapsack saved to a directory.
 
         Args:
-            path (str):
+            path:
                 The path to the directory.
 
         Returns:
-            _type_: _description_
+            The knapsack saved there.
         """
         max_mass, mass_scale, max_isotope, residues, residue_indices = pickle.load(open(os.path.join(path, "parameters.pkl"), "rb"))
         masses = np.load(os.path.join(path, "masses.npy"))
@@ -211,22 +237,21 @@ class Knapsack:
             chart=chart,
         )
 
-    def get_feasible_masses(self, target_mass: float, tolerance: float) -> list[int]:
+    def get_feasible_masses(self, target_mass: float, tolerance_da: float) -> list[int]:
         """Find a set of feasible masses for a given target mass and tolerance using binary search.
 
         Args:
-            target_mass (float):
+            target_mass:
                 The masses to be decoded in Daltons.
 
-            tolerance (float):
+            tolerance_da:
                 The mass tolerance in Daltons.
 
         Returns:
-            list[int]:
-                A list of feasible masses.
+            A list of feasible masses.
         """
-        scaled_min_mass = round(self.mass_scale * (target_mass - tolerance))
-        scaled_max_mass = round(self.mass_scale * (target_mass + tolerance))
+        scaled_min_mass = round(self.mass_scale * (target_mass - tolerance_da))
+        scaled_max_mass = round(self.mass_scale * (target_mass + tolerance_da))
 
         left_endpoint = bisect.bisect_right(self.masses, scaled_min_mass)
         right_endpoint = bisect.bisect_left(self.masses, scaled_max_mass)

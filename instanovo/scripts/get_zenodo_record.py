@@ -1,9 +1,10 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #     "requests",
 #     "typer",
 #     "rich",
+#     "urllib3",
 # ]
 # ///
 
@@ -15,6 +16,7 @@ import zipfile
 
 import requests
 import typer
+from requests.adapters import HTTPAdapter
 from rich.console import Console
 from rich.progress import (
     BarColumn,
@@ -24,18 +26,78 @@ from rich.progress import (
     TimeRemainingColumn,
     TransferSpeedColumn,
 )
+from urllib3.util.retry import Retry
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 
-RECORD_ID = "17816199"
+RECORD_ID = "25012920"
+
+# Zenodo's gateway intermittently answers 5xx, retry rather than fail the caller.
+RETRY_STATUSES = (429, 500, 502, 503, 504)
+MAX_RETRIES = 5
+# Sleeps 0 + 2 + 4 + 8 + 16 = ~30s across the five attempts.
+BACKOFF_FACTOR = 2.0
+# (connect, read) -- without a timeout a hung gateway never fails over to a retry.
+TIMEOUTS = (10, 60)
 
 
-def get_zenodo(zenodo_url: str, zip_path: str, progress: Progress, task_id: TaskID) -> None:
-    """Fetches specified zenodo record."""
+def _session_with_retries(max_retries: int = MAX_RETRIES, backoff_factor: float = BACKOFF_FACTOR) -> requests.Session:
+    """Build a requests session that retries transient upstream failures.
+
+    `raise_on_status=False` leaves the status check to the caller, so an exhausted budget still
+    reports the final status code. Only failures up to the response headers are retried -- a
+    connection dropped mid-body is not, since urllib3 cannot rewind a streamed download.
+
+    Args:
+        max_retries: Attempts to make after the initial request, per failure class.
+        backoff_factor: Multiplier for the exponential sleep between attempts. Pass 0 to disable.
+
+    Returns:
+        A session with the retry policy mounted for both http and https.
+    """
+    retry = Retry(
+        total=max_retries,
+        connect=max_retries,
+        read=max_retries,
+        status=max_retries,
+        status_forcelist=RETRY_STATUSES,
+        allowed_methods=frozenset({"GET"}),
+        backoff_factor=backoff_factor,
+        respect_retry_after_header=True,
+        raise_on_status=False,
+    )
+    session = requests.Session()
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+
+def get_zenodo(
+    zenodo_url: str,
+    zip_path: str,
+    progress: Progress,
+    task_id: TaskID,
+    session: requests.Session | None = None,
+) -> None:
+    """Fetches specified zenodo record.
+
+    Args:
+        zenodo_url: URL of the record archive to download.
+        zip_path: Path the archive is written to.
+        progress: Rich progress instance driving the download bar.
+        task_id: Progress task to update.
+        session: Session to download with. Defaults to one that retries transient failures,
+            pass your own to control the retry policy.
+    """
     try:
-        response = requests.get(zenodo_url, stream=True)
+        headers = {"User-Agent": "instanovo (github.com/instadeepai/InstaNovo)"}
+        http = session or _session_with_retries()
+        response = http.get(zenodo_url, stream=True, headers=headers, timeout=TIMEOUTS)
+        if response.status_code != 200:
+            raise requests.RequestException(f"Failed to download the Zenodo record: {response.status_code}")
         total_size = int(response.headers.get("content-length", 0))
         progress.update(task_id, total=total_size)
 
@@ -84,7 +146,7 @@ def main(
     """Downloads and extracts the zenodo record used for unit and integration tests."""
     if os.path.exists(f"{extract_path}") and os.listdir(f"{extract_path}"):
         if os.path.exists(f"{extract_path}/record_id.txt"):
-            with open(f"{extract_path}/record_id.txt", "r") as f:
+            with open(f"{extract_path}/record_id.txt") as f:
                 record_id = f.read().strip()
             if record_id == RECORD_ID:
                 typer.echo(f"Record is up to date, skipping download and extraction. Path '{extract_path}' already exists and is non-empty.")

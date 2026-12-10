@@ -1,0 +1,26 @@
+# The spectra and peptides the models take, and how their predictions are matched to the labels: the transformer
+# and InstaNovo+ inherit the same settings, so both see the same peaks and precursors and are scored alike.
+# min_intensity is set per release, in each release's base config.
+
+n_peaks: 200 # Most intense peaks kept from each spectrum.
+min_mz: 50.0 # Peaks below this m/z are removed. [m/z]
+max_mz: 2500.0 # Peaks above this m/z are removed. [m/z]
+remove_precursor_tol_da: 2.0 # Peaks within this distance of the precursor m/z are removed.
+max_charge: 10 # Highest precursor charge the model embeds, training drops spectra with a higher charge.
+# Validation decoding, and the dataset's validate_precursor_mass check, match a peptide to its precursor within
+# this tolerance.
+precursor_tolerance_ppm: 50
+# Isotope errors allowed when matching a peptide to its precursor: [low, high] numbers of 13C isotopes. A single
+# integer n means [0, n].
+isotope_error_range: [0, 1]
+# Is a residue correct? Relative, so the window suits the residue's mass.
+residue_ind_mass_threshold: 20
+residue_ind_mass_units: ppm # Units of residue_ind_mass_threshold: ppm or da.
+# Are the two sequences still aligned? Absolute: a relative window here rejects no wrong
+# residue, it only stops the walk reaching the right ones after an early error.
+residue_cum_mass_threshold: 0.5
+residue_cum_mass_units: da # Units of residue_cum_mass_threshold: ppm or da.
+
+# Longest peptide the model predicts: the transformer decodes at most this many residues during validation, and
+# InstaNovo+ pads every peptide to this length. [residues]
+max_length: 40

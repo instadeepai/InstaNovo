@@ -2,7 +2,7 @@ default_stages: [pre-commit]
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
     hooks:
       - id: debug-statements # Check for debugger imports
       - id: requirements-txt-fixer # Order requirements alphabetically
@@ -35,7 +35,7 @@ repos:
           )
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v4.2.0
+    rev: 81d3af62ea96a1f69f0cfa8745f253d3c4740896  # frozen: v4.5.0
     hooks:
       - id: conventional-pre-commit
         stages:
@@ -63,7 +63,7 @@ repos:
   #           - --py38-plus
 
   - repo: https://github.com/pycqa/pydocstyle
-    rev: 6.3.0
+    rev: 07f6707e2c5612960347f7c00125620457f490a7  # frozen: 6.3.0
     hooks:
       - id: pydocstyle
         additional_dependencies: ["toml"]
@@ -71,8 +71,14 @@ repos:
           - --convention=google
           - --add-ignore=D100,D104,D105,D107,D417
 
+  # Checks docstring arguments against the signature, settings in [tool.pydoclint] in pyproject.toml.
+  - repo: https://github.com/jsh9/pydoclint
+    rev: 23559aa13b43576987f1bcdf28c533f74fd30c56  # frozen: 0.12.0
+    hooks:
+      - id: pydoclint
+
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.1
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
     hooks:
       - id: codespell
         name: codespell
@@ -86,45 +92,50 @@ repos:
           ^(docs/.venv|dist|build)/
 
   - repo: https://github.com/kynan/nbstripout
-    rev: 0.8.1
+    rev: da2cc151867afb69f79efbc67ef466593635acf5  # frozen: 0.9.2
     hooks:
       - id: nbstripout
-        exclude: ^notebooks/introducing_the_next_generation_of_InstaNovo_models\.ipynb$
+        exclude: ^notebooks/introducing_instanovo_v1\.1\.0\.ipynb$
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.13.0
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10  # frozen: v0.17.6
     hooks:
       # Run the linter.
-      - id: ruff
+      - id: ruff-check
         args:
           [
             "--select",
-            "A,B,C,D,E,F,G,I,N,T,W",
+            "A,ANN,B,C,D,E,F,G,I,N,T,UP,W,ERA001,FIX002",
             "--fix",
             "--ignore",
-            "B008,C901,D100,D103,D104,D105,D107,D417,F722,G004,N812",
+            "ANN401,UP037,B008,C901,D100,D103,D104,D105,D107,D417,F722,G004,N812",
           ]
-        types_or: [python, pyi]
+        types_or: [python, pyi, jupyter]
       # Run the formatter.
       - id: ruff-format
-        types_or: [python, pyi]
+        types_or: [python, pyi, jupyter]
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: "v1.17.1"
+  - repo: local
     hooks:
-      - id: mypy
-        additional_dependencies: [types-requests, types-PyYAML, types-tqdm] # TODO: pandas-stubs
-        args:
-          [
-            --ignore-missing-imports,
-            "--exclude=(notebooks|tests)",
-            --disable-error-code,
-            "name-defined",
-          ]
+      # ty resolves imports from the project environment, so it runs from there rather than from a
+      # hook environment of its own: the active virtual environment if one is set, else .venv.
+      # It checks against that environment's Python, whose third-party stubs (numpy's among them)
+      # differ by version, instead of the requires-python minimum ty assumes by default.
+      - id: ty
+        name: ty
+        entry: >-
+          uv run --frozen --no-sync --active python -c "import subprocess, sys;
+          sys.exit(subprocess.call(['ty', 'check', '--python-version', '%d.%d' % sys.version_info[:2]]))"
+        language: system
+        types_or: [python, pyi, jupyter]
+        # A change to one file can cause errors in files that import it, so ty checks the whole project.
+        pass_filenames: false
+        always_run: true
+        require_serial: true
 
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
-    rev: 0.8.17
+    rev: a4082238db3c89d91d857df2399780762c2cdf73  # frozen: 0.13.13
     hooks:
       # Update the uv lockfile
       - id: uv-lock

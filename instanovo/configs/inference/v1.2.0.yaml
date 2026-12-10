@@ -1,0 +1,32 @@
+# Prediction with the InstaNovo v1.2.0 checkpoints, and the settings later versions inherit.
+defaults:
+  - base
+  - _self_
+
+# Inference mode
+
+num_beams: 5 # Beam size of the transformer's beam search, 1 decodes greedily.
+save_all_predictions: True # Also writes the decoder's extra outputs, such as every beam, to the output CSV.
+
+# Maps residue spellings in the input data onto the model's residues.
+residue_remapping:
+  "M(ox)": "M[UNIMOD:35]" # Oxidation or Hydroxylation
+  "M(+15.99)": "M[UNIMOD:35]"
+  "S(p)": "S[UNIMOD:21]" # Phosphorylation
+  "T(p)": "T[UNIMOD:21]"
+  "Y(p)": "Y[UNIMOD:21]"
+  "S(+79.97)": "S[UNIMOD:21]"
+  "T(+79.97)": "T[UNIMOD:21]"
+  "Y(+79.97)": "Y[UNIMOD:21]"
+  "Q(+0.98)": "Q[UNIMOD:7]" # Deamidation
+  "N(+0.98)": "N[UNIMOD:7]"
+  "Q(+.98)": "Q[UNIMOD:7]"
+  "N(+.98)": "N[UNIMOD:7]"
+  "C(+57.02)": "C[UNIMOD:4]" # Carboxyamidomethylation
+  "(+42.01)": "[UNIMOD:1]" # Acetylation
+  "(+43.01)": "[UNIMOD:5]" # Carbamylation
+  "(-17.03)": "[UNIMOD:385]" # Loss of ammonia
+
+# Maps column names of the input data onto the names InstaNovo reads, for files with other names.
+column_map:
+  "Scan number": "scan_number"

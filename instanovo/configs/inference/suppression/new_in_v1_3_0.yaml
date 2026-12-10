@@ -1,0 +1,110 @@
+# @package _global_
+# (+25.98), and every residue added in v1.3.0, so that only the 30 residues of v1.2.0
+# (residues/v1.2.0.yaml) can be predicted.
+# Written for the v1.3.0 vocabulary: residues a checkpoint doesn't have are skipped, without a warning.
+
+suppress_only_known_residues: true
+suppressed_residues:
+  - "(+25.98)"
+
+  # Selenocysteine, the 21st amino acid
+  - "U"
+
+  # N-terminal modifications
+  - "[UNIMOD:4]" # Iodoacetamide derivative (Carbamidomethyl)
+  - "[UNIMOD:5][UNIMOD:385]" # Carbamylation + Loss of ammonia
+  - "[UNIMOD:6]" # Iodoacetic acid derivative (Carboxymethyl)
+  - "[UNIMOD:122]" # Formylation
+  - "[UNIMOD:141]" # amidination of lysines or N-terminal amines with methyl acetimidate
+  - "[UNIMOD:214]" # Representative mass and accurate mass for 116 & 117 (iTRAQ4plex)
+  - "[UNIMOD:254]" # Acetaldehyde +26 (Delta:H(2)C(2))
+  - "[UNIMOD:256]" # Propionaldehyde +40 (Delta:H(4)C(3))
+  - "[UNIMOD:403]" # lactic acid from N-term Ser
+  - "[UNIMOD:737]" # Sixplex Tandem Mass Tag® (TMT6plex)
+  - "[UNIMOD:1009]" # formaldehyde adduct (Thiazolidine)
+  - "[UNIMOD:2016]" # TMTpro 16plex Tandem Mass Tag
+
+  # Serine
+  - "S[UNIMOD:5]" # Carbamylation
+  - "S[UNIMOD:122]" # Formylation
+  - "S[UNIMOD:385]" # Loss of ammonia
+  - "S[UNIMOD:737]" # Sixplex Tandem Mass Tag® (TMT6plex)
+
+  # Proline
+  - "P[UNIMOD:35]" # Oxidation or Hydroxylation
+
+  # Threonine
+  - "T[UNIMOD:23]" # Dehydration
+  - "T[UNIMOD:385]" # Loss of ammonia
+
+  # Cysteine
+  - "C[UNIMOD:26]" # S-carbamoylmethylcysteine cyclization (N-terminus) (Pyro-carbamidomethyl)
+  - "C[UNIMOD:55]" # glutathione disulfide
+  - "C[UNIMOD:303]" # Cysteine mercaptoethanol (DeStreak)
+  - "C[UNIMOD:312]" # Cysteinylation
+  - "C[UNIMOD:368]" # Dehydroalanine (from Cysteine)
+  - "C[UNIMOD:382]" # pyruvic acid from N-term cys
+  - "C[UNIMOD:893]" # Carbamidomethylated DTT modification of cysteine
+
+  # Asparagine
+  - "N[UNIMOD:43]" # N-Acetylhexosamine (HexNAc)
+  - "N[UNIMOD:170]" # glycosylated asparagine 18O labeling (Delta:H(-1)N(-1)18O(1))
+  - "N[UNIMOD:385]" # Loss of ammonia
+
+  # Aspartic acid
+  - "D[UNIMOD:23]" # Dehydration
+  - "D[UNIMOD:1870]" # Replacement of 3 protons by iron
+
+  # Glutamine
+  - "Q[UNIMOD:28]" # Pyro-glu from Q
+
+  # Lysine
+  - "K[UNIMOD:1]" # Acetylation
+  - "K[UNIMOD:3]" # Biotinylation
+  - "K[UNIMOD:5]" # Carbamylation
+  - "K[UNIMOD:34]" # Methylation
+  - "K[UNIMOD:36]" # di-Methylation
+  - "K[UNIMOD:37]" # tri-Methylation
+  - "K[UNIMOD:58]" # Propionate labeling reagent light form (N-term & K)
+  - "K[UNIMOD:64]" # Succinic anhydride labeling reagent light form (N-term & K)
+  - "K[UNIMOD:121]" # ubiquitinylation residue (GG)
+  - "K[UNIMOD:122]" # Formylation
+  - "K[UNIMOD:214]" # Representative mass and accurate mass for 116 & 117 (iTRAQ4plex)
+  - "K[UNIMOD:259]" # 13C(6) 15N(2) Silac label
+  - "K[UNIMOD:481]" # 4,4,5,5-D4 Lysine
+  - "K[UNIMOD:737]" # Sixplex Tandem Mass Tag® (TMT6plex)
+  - "K[UNIMOD:747]" # Malonylation
+  - "K[UNIMOD:1289]" # Butyryl
+  - "K[UNIMOD:1363]" # Crotonylation
+  - "K[UNIMOD:2016]" # TMTpro 16plex Tandem Mass Tag
+
+  # Glutamic acid
+  - "E[UNIMOD:4]" # Iodoacetamide derivative (Carbamidomethyl)
+  - "E[UNIMOD:27]" # Pyro-glu from E
+  - "E[UNIMOD:34]" # Methylation
+  - "E[UNIMOD:299]" # Carboxylation
+  - "E[UNIMOD:1870]" # Replacement of 3 protons by iron
+
+  # Methionine
+  - "M[UNIMOD:4]" # Iodoacetamide derivative (Carbamidomethyl)
+  - "M[UNIMOD:5]" # Carbamylation
+  - "M[UNIMOD:766]" # Removal of initiator methionine from protein N-terminus, then acetylation of the new N-terminus
+
+  # Histidine
+  - "H[UNIMOD:4]" # Iodoacetamide derivative (Carbamidomethyl)
+
+  # Arginine
+  - "R[UNIMOD:7]" # Deamidation
+  - "R[UNIMOD:34]" # Methylation
+  - "R[UNIMOD:36]" # di-Methylation
+  - "R[UNIMOD:188]" # 13C(6) Silac label
+  - "R[UNIMOD:267]" # 13C(6) 15N(4) Silac label
+
+  # Tyrosine
+  - "Y[UNIMOD:35]" # Oxidation or Hydroxylation
+  - "Y[UNIMOD:275]" # nitrosylation
+
+  # Tryptophan
+  - "W[UNIMOD:35]" # Oxidation or Hydroxylation
+  - "W[UNIMOD:351]" # tryptophan oxidation to kynurenin
+  - "W[UNIMOD:425]" # dihydroxy (Dioxidation)

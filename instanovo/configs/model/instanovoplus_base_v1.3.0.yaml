@@ -1,0 +1,7 @@
+# InstaNovo+ v1.3.0. It keeps the same peaks as the v1.3.0 transformer: min_intensity is a fraction of the
+# strongest peak, and 0.01 drops many peaks of a spectrum whose intensities are normalised.
+defaults:
+  - instanovoplus_base
+  - _self_
+
+min_intensity: 1e-6 # Peaks below this fraction of the most intense peak are removed.

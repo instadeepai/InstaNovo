@@ -12,7 +12,9 @@ from instanovo.scripts.set_gcp_credentials import (
 )
 
 
-@patch("builtins.open", new_callable=mock_open)
+# Patch open only where set_credentials calls it, so files other threads write during the test
+# (e.g. a background MLflow run left by an earlier test) are not counted.
+@patch("instanovo.scripts.set_gcp_credentials.open", new_callable=mock_open, create=True)
 def test_set_credentials(mock_file: Any) -> None:
     """Tests setting of GCP credentials."""
     with patch.dict(os.environ, {}, clear=True):

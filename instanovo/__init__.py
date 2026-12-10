@@ -6,11 +6,15 @@ import sys
 
 from rich.console import Console
 
-__version__ = "1.2.2"
+# Registers InstaNovo's Polars extension types, so any Parquet file written with them reads back with those types
+# (and without Polars' unregistered-type warning) as soon as anything from instanovo has been imported.
+import instanovo.types.polars  # noqa: F401, E402
+
+__version__ = "1.3.0"
 
 # Respect memory limits when running in a container
-# The resource module is Unix-specific. We guard this with sys.platform
-# so mypy ignores this block when type checking on Windows.
+# The resource module is Unix-specific, so the sys.platform guard also tells type checkers
+# to skip this block when checking for Windows.
 if sys.platform != "win32":
     try:
         import resource
@@ -54,7 +58,7 @@ def get_rank() -> int | None:
     """Get the current process rank in distributed training.
 
     Returns:
-        int | None: The process rank if in distributed training, None otherwise
+        The process rank if in distributed training, None otherwise
     """
     return _rank
 
@@ -63,7 +67,7 @@ def set_rank(rank: int | None) -> None:
     """Set the current process rank for distributed training.
 
     Args:
-        rank (int | None): The process rank to set, or None for non-distributed training
+        rank: The process rank to set, or None for non-distributed training
 
     Raises:
         RuntimeError: If the rank has already been set

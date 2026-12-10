@@ -2,11 +2,58 @@ from __future__ import annotations
 
 import re
 from abc import ABCMeta, abstractmethod
-from typing import Any
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, cast
 
 import torch
 from datasets import Dataset
 from torch import nn
+
+from instanovo.constants import ANNOTATED_COLUMN
+from instanovo.types import PrecursorCharge
+from instanovo.types.batch import Batch
+
+if TYPE_CHECKING:
+    from instanovo.utils.residues import ResidueSet
+
+
+class SupportedResiduesFilter:
+    """Keep rows whose residues are all supported.
+
+    A class rather than a lambda, so that a filtered dataset can be pickled to DataLoader workers
+    started with `forkserver`, the default on Linux from Python 3.14.
+    """
+
+    def __init__(self, residue_set: ResidueSet, supported_residues: set[str]) -> None:
+        self.residue_set = residue_set
+        self.supported_residues = supported_residues
+
+    def __call__(self, row: dict[str, Any]) -> bool:
+        """Return True if every residue in the row's sequence is supported."""
+        return all(residue in self.supported_residues for residue in set(self.residue_set.tokenize(row[ANNOTATED_COLUMN])))
+
+
+class ExcludedSequencesFilter:
+    """Keep rows whose sequence is not in `excluded`. Picklable, like `SupportedResiduesFilter`."""
+
+    def __init__(self, excluded: set[str]) -> None:
+        self.excluded = excluded
+
+    def __call__(self, row: dict[str, Any]) -> bool:
+        """Return True if the row's sequence is not excluded."""
+        return row[ANNOTATED_COLUMN] not in self.excluded
+
+
+class ChargeRangeFilter:
+    """Keep rows with a precursor charge in `(0, max_charge]`. Picklable, like `SupportedResiduesFilter`."""
+
+    def __init__(self, max_charge: int) -> None:
+        self.max_charge = max_charge
+
+    def __call__(self, row: dict[str, Any]) -> bool:
+        """Return True if the row has a precursor charge in (0, max_charge]."""
+        charge = row[PrecursorCharge.COLUMN_NAME]
+        return charge is not None and 0 < charge <= self.max_charge
 
 
 class DataProcessor(metaclass=ABCMeta):
@@ -30,7 +77,7 @@ class DataProcessor(metaclass=ABCMeta):
         These columns are kept after processing a dataset.
 
         Returns:
-            list[str]: The metadata columns.
+            The metadata columns.
         """
         return self._metadata_columns
 
@@ -49,31 +96,31 @@ class DataProcessor(metaclass=ABCMeta):
         These are the columns that will be returned by the `process_row` method.
 
         Returns:
-            list[str]: The expected columns.
+            The expected columns.
         """
         ...
 
     @abstractmethod
-    def process_row(self, row: dict[str, Any]) -> dict[str, Any]:
+    def process_row(self, row: Mapping[str, Any]) -> dict[str, Any]:
         """Process a single row of data.
 
         Args:
-            row (dict[str, Any]): The row of data to process in dict format.
+            row: The row of data to process.
 
         Returns:
-            dict[str, Any]: The processed row with resulting columns.
+            The processed row with resulting columns.
         """
         ...
 
     @abstractmethod
-    def _collate_batch(self, batch: list[dict[str, Any]]) -> dict[str, Any]:
+    def _collate_batch(self, batch: list[dict[str, Any]]) -> Batch:
         """Logic for collating a batch.
 
         Args:
-            batch (list[dict[str, Any]]): The batch to collate.
+            batch: The batch to collate.
 
         Returns:
-            dict[str, Any]: The collated batch.
+            The collated batch.
         """
         ...
 
@@ -83,38 +130,36 @@ class DataProcessor(metaclass=ABCMeta):
         The resulting dataset has the columns expected by the `collate_fn` method.
 
         Args:
-            dataset (Dataset): The dataset to process.
-            return_format (str | None): The format to return the dataset in.
+            dataset: The dataset to process.
+            return_format: The format to return the dataset in.
                 Default is "torch".
 
         Returns:
-            Dataset: The processed dataset.
+            The processed dataset.
         """
         dataset = dataset.map(self.process_row)
         dataset.set_format(type=return_format, columns=self.get_expected_columns())
         return dataset
 
-    def collate_fn(self, batch: list[dict[str, Any]]) -> dict[str, Any]:
+    def collate_fn(self, batch: list[dict[str, Any]]) -> Batch:
         """Collate a batch.
 
         Metadata columns are added after collation.
 
         Args:
-            batch (list[dict[str, Any]]): The batch to collate.
+            batch: The batch to collate.
 
         Returns:
-            dict[str, Any]: The collated batch with metadata.
+            The collated batch with metadata.
         """
-        return_batch: dict[str, Any] = self._collate_batch(batch)
+        return_batch = self._collate_batch(batch)
 
-        # Add metadata
-        metadata = {}
+        # Add metadata. Its columns are named at runtime, so the batch is written as a plain dict.
+        columns = cast(dict[str, Any], return_batch)
         for col in self.metadata_columns:
-            if col in return_batch:
+            if col in columns:
                 continue
-            metadata[col] = [row[col] if col in row else None for row in batch]
-
-        return_batch.update(metadata)
+            columns[col] = [row[col] if col in row else None for row in batch]
 
         return return_batch
 
@@ -125,7 +170,7 @@ class DataProcessor(metaclass=ABCMeta):
         both data and metadata columns.
 
         Returns:
-            list[str]: The expected columns.
+            The expected columns.
         """
         return self._get_expected_columns() + list(self.metadata_columns)
 
@@ -133,24 +178,24 @@ class DataProcessor(metaclass=ABCMeta):
         """Add expected metadata columns.
 
         Args:
-            columns (list[str] | set[str]): The columns to add.
+            columns: The columns to add.
         """
         self._metadata_columns.update(set(columns))
 
     @staticmethod
     def _pad_and_mask(
-        tensor_list: list[torch.tensor] | tuple[torch.tensor],
-    ) -> tuple[torch.tensor, torch.tensor]:
+        tensor_list: list[torch.Tensor] | tuple[torch.Tensor, ...],
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         """Pad and mask a list of tensors.
 
         Args:
-            tensor_list (list[torch.tensor] | tuple[torch.tensor]): The list of tensors to pad and mask.
+            tensor_list: The list of tensors to pad and mask.
 
         Returns:
-            tuple[torch.tensor, torch.tensor]: The padded and masked tensors.
+            The padded and masked tensors.
         """
         ll = torch.tensor([y.shape[0] for y in tensor_list], dtype=torch.long)
-        padded_tensor = nn.utils.rnn.pad_sequence(tensor_list, batch_first=True)
+        padded_tensor = nn.utils.rnn.pad_sequence(list(tensor_list), batch_first=True)
         attention_mask = torch.arange(padded_tensor.shape[1], dtype=torch.long)[None, :] >= ll[:, None]
         return padded_tensor, attention_mask
 
@@ -159,17 +204,15 @@ class DataProcessor(metaclass=ABCMeta):
         """Remove modifications and optionally replace Isoleucine with Leucine.
 
         Args:
-            peptide (str): The peptide to remove modifications from.
-            replace_isoleucine_with_leucine (bool): Whether to replace Isoleucine with Leucine.
+            peptide: The peptide to remove modifications from.
+            replace_isoleucine_with_leucine: Whether to replace Isoleucine with Leucine.
 
         Returns:
-            str: The peptide with modifications removed.
+            The peptide with modifications removed.
         """
-        # remove [UNIMOD as it will be picked up by the regex
-        peptide = peptide.replace("UNIMOD", "")
-        # use regex to extract only A-Z
-        peptide = re.findall(r"[A-Z]", peptide)
-        # replace I with L
+        # Drop bracketed modifications first: names such as [Acetyl] or [GLY:123] contain capitals.
+        peptide = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", peptide)
+        residues: list[str] = re.findall(r"[A-Z]", peptide)
         if replace_isoleucine_with_leucine:
-            peptide = ["L" if aa == "I" else aa for aa in peptide]
-        return "".join(peptide)
+            residues = ["L" if aa == "I" else aa for aa in residues]
+        return "".join(residues)

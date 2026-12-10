@@ -1,0 +1,84 @@
+name: Latest dependencies
+
+# `pip install instanovo` takes the newest version of every dependency that pyproject.toml allows,
+# not the versions uv.lock pins. CI installs from the lock, so a dependency release can break a fresh
+# install without any CI run noticing. This workflow upgrades the lock to the newest allowed
+# versions, installs from it, and runs the command line and the test suite.
+on:
+  # Dependencies are released whether or not anything here changes.
+  schedule:
+    - cron: "0 5 * * 1" # Mondays, 05:00 UTC
+  workflow_dispatch:
+  # PRs that change the dependencies or the command line.
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - pyproject.toml
+      - uv.lock
+      - instanovo/cli.py
+      - instanovo/**/cli.py
+      - instanovo/utils/cli_utils.py
+      - .github/workflows/latest-dependencies.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  latest_dependencies:
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest and newest supported Python, which can resolve to different versions.
+        python-version: ["3.11", "3.13"]
+    runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-8-highmem' || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    container:
+      image: python:${{ matrix.python-version }}-slim-trixie
+    env:
+      # `uv run` would otherwise re-sync without `--extra cpu` and swap in PyPI's CUDA build of torch.
+      UV_NO_SYNC: "1"
+    steps:
+      # The packages Dockerfile.ci installs that the tests use.
+      - name: Install system packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git make openjdk-21-jre-headless
+          rm -rf /var/lib/apt/lists/*
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - run: git config --system --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.5"
+
+      # Prints an "Updated <package> v<locked> -> v<newest>" line for every dependency that moved.
+      - name: Upgrade the lock to the newest allowed versions
+        run: uv lock --upgrade
+
+      - name: Install from the upgraded lock
+        run: uv sync --locked --extra cpu --all-groups
+
+      - name: Installed versions
+        run: uv pip list
+
+      - name: Command line
+        run: |
+          set -e
+          uv run instanovo --help
+          uv run instanovo version
+          for command in "predict" "transformer" "transformer predict" "transformer train" \
+                         "diffusion" "diffusion predict" "diffusion train" "convert"; do
+            echo "::group::instanovo $command --help"
+            uv run instanovo $command --help
+            echo "::endgroup::"
+          done
+
+      - name: Tests
+        run: |
+          uv run python -m instanovo.scripts.get_zenodo_record
+          uv run pytest -q --random-order -p no:cacheprovider

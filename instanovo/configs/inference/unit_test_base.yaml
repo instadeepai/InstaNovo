@@ -1,0 +1,9 @@
+# Settings the inference unit tests share: the small test spectra, scored against their labels, with MLflow in
+# memory.
+max_length: 6
+max_charge: 3
+denovo: False
+
+num_workers: 4
+batch_size: 32
+mlflow_tracking_uri: ephemeral

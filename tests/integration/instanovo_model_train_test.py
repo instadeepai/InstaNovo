@@ -13,9 +13,6 @@ from omegaconf import DictConfig
 
 from instanovo.__init__ import console
 from instanovo.transformer.predict import TransformerPredictor
-
-# from instanovo.transformer.predict import get_preds
-# from instanovo.transformer.train import train
 from instanovo.transformer.train import TransformerTrainer
 from instanovo.utils.colorlogging import ColorLog
 from instanovo.utils.device_handler import check_device
@@ -33,11 +30,11 @@ def test_train_model(
     tmp_path: Path,
     instanovo_config: DictConfig,
     instanovo_inference_config: DictConfig,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test training an InstaNovo model and doing inference end-to-end."""
-    # Monkey patch _aichor_enabled to always return False in tests
-    # to prevent PermissionErrors when trying to write to s3 bucket
-    S3FileHandler._aichor_enabled = lambda: False  # type: ignore[method-assign]
+    # Keep checkpoints local: writing to the s3 bucket raises PermissionError in tests.
+    monkeypatch.setattr(S3FileHandler, "_aichor_enabled", staticmethod(lambda: False))
 
     assert instanovo_config.residues.residues == {
         "A": 10.5,

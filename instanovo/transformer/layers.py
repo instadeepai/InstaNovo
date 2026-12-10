@@ -7,11 +7,13 @@ import torch
 from jaxtyping import Float
 from torch import Tensor, nn
 
-from instanovo.types import Spectrum, SpectrumEmbedding
+from instanovo.types import PeptideEmbedding, Spectrum, SpectrumEmbedding
 
 
 class PositionalEncoding(nn.Module):
     """Standard sinusoidal positional encoding."""
+
+    pe: Tensor
 
     def __init__(self, d_model: int, dropout: float = 0.1, max_len: int = 5000):
         super().__init__()
@@ -24,11 +26,14 @@ class PositionalEncoding(nn.Module):
         pe[0, :, 1::2] = torch.cos(position * div_term)
         self.register_buffer("pe", pe)
 
-    def forward(self, x: Float[Tensor, "token batch embedding"]) -> Float[Tensor, "token batch embedding"]:
+    def forward(self, x: Float[PeptideEmbedding, " batch"]) -> Float[PeptideEmbedding, " batch"]:
         """Positional encoding forward pass.
 
-        Arguments:
-            x: Tensor, shape ``[seq_len, batch_size, embedding_dim]``
+        Args:
+            x: The embeddings, batch-first.
+
+        Returns:
+            The embeddings with the positional encoding added, after dropout.
         """
         x = x + self.pe[:, : x.size(1)]
         return self.dropout(x)
@@ -36,6 +41,8 @@ class PositionalEncoding(nn.Module):
 
 class MultiScalePeakEmbedding(nn.Module):
     """Multi-scale sinusoidal embedding based on Voronov et. al."""
+
+    freqs: Tensor
 
     def __init__(self, h_size: int, dropout: float = 0, float_dtype: torch.dtype | str = torch.float64) -> None:
         super().__init__()
@@ -69,33 +76,11 @@ class MultiScalePeakEmbedding(nn.Module):
         mz_values, intensities = spectra[:, :, [0]], spectra[:, :, [1]]
         x = self.encode_mass(mz_values)
         x = self.mlp(x)
-        x = torch.cat([x, intensities], axis=2)
+        x = torch.cat([x, intensities], dim=2)
         return self.head(x)
 
-    def encode_mass(self, x: Float[Tensor, " batch"]) -> Float[Tensor, "batch embedding"]:
+    def encode_mass(self, x: Float[Tensor, "batch position 1"]) -> Float[Tensor, "batch position embedding"]:
         """Encode mz."""
         x = self.freqs[None, None, :] * x
-        x = torch.cat([torch.sin(x), torch.cos(x)], axis=2)
+        x = torch.cat([torch.sin(x), torch.cos(x)], dim=2)
         return x.float()
-
-
-class ConvPeakEmbedding(nn.Module):
-    """Convolutional peak embedding."""
-
-    def __init__(self, h_size: int, dropout: float = 0) -> None:
-        super().__init__()
-        self.h_size = h_size
-
-        self.conv = nn.Sequential(
-            nn.Conv1d(1, h_size // 4, kernel_size=40_000, stride=100, padding=40_000 // 2 - 1),
-            nn.ReLU(),
-            nn.Dropout(),
-            nn.Conv1d(h_size // 4, h_size, kernel_size=5, stride=1, padding=1),
-            nn.ReLU(),
-            nn.Dropout(),
-        )
-
-    def forward(self, x: Tensor) -> Tensor:
-        """Conv peak embedding."""
-        x = x.unsqueeze(1)
-        return self.conv(x).transpose(-1, -2)

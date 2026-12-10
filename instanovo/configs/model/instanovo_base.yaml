@@ -1,23 +1,20 @@
+# InstaNovo transformer: the architecture and spectrum preprocessing every release shares. Each release's
+# instanovo_base_v<version>.yaml inherits it and sets only what differs.
+# The output head and residue embedding are sized from the residue set, not from this file.
+defaults:
+  - data_parameters
+  - _self_
+
 # Model parameters
-dim_model: 768
-n_head: 16
-dim_feedforward: 1024
-encoder_layers: 9
-decoder_layers: 9
-dropout: 0.1
+
+dim_model: 768 # Width of the encoder and decoder.
+n_head: 16 # Attention heads per layer.
+dim_feedforward: 1024 # Width of each layer's feed-forward block.
+encoder_layers: 9 # Transformer layers of the spectrum encoder.
+decoder_layers: 9 # Transformer layers of the peptide decoder.
+dropout: 0.1 # Dropout probability in every layer.
+# Runs attention without padding masks, padding spectra with a learned embedding, so PyTorch can use
+# flash attention. Turns off dropout in the transformer layers.
 use_flash_attention: False
-conv_peak_encoder: False
 
-# Model data parameters
-n_peaks: 200 # 150
-min_mz: 50.0
-max_mz: 2500.0
-min_intensity: 0.01
-remove_precursor_tol: 2.0
-max_charge: 10
-precursor_mass_tol: 50 # ppm
-isotope_error_range: [0, 1]
-
-max_length: 40
-
-peak_embedding_dtype: float64 # Set to float32 for MPS
+peak_embedding_dtype: float64 # Float type of the peak m/z embedding, MPS runs use float32 regardless.

@@ -1,10 +1,15 @@
+defaults:
+  - base
+  - _self_
+
 # Data paths and output location
 
-data_dir: /mnt/instanovo-ceph/validation
-output_dir: s3://dtu-denovo-s-2e6da747d6d34f62-outputs/evaluation
-run_name: instanovo_contrastive_15523064
+data_dir: ${oc.env:INSTANOVO_DATA_ROOT,/data}/validation # Directory the data_path entries are read from.
+output_dir: ${oc.env:INSTANOVO_OUTPUT_ROOT,./outputs}/evaluation # Directory the predictions and results are written to.
+run_name: instanovo_contrastive_15523064 # Name of the run in the results file and in MLflow.
 
-data_path: # type: .mgf, .mzml or any other filetype supported by SpectrumDataFrame
+# Datasets evaluated one by one, each with a result_name, an input_path and an output_path.
+data_path:
   # Biological validation datasets
   - result_name: gluc
     input_path: ${data_dir}/biological/annotated/dataset-gluc-*.parquet
@@ -30,79 +35,48 @@ data_path: # type: .mgf, .mzml or any other filetype supported by SpectrumDataFr
   - result_name: wound_fluids
     input_path: ${data_dir}/biological/annotated/dataset-woundfluids-*.parquet
     output_path: ${output_dir}/${run_name}/samples/woundfluids.csv
-  # Ninespecies v1
+  # Nine-species v2, ProteoBench's balanced set: the same 779,879 spectra their de novo module scores.
+  # Not validation/ninespecies_v2, which is a different search of the same raw files.
   - result_name: bacillus
-    input_path: ${data_dir}/ninespecies_v1/dataset-bacillus-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-bacillus-*.parquet
     output_path: ${output_dir}/${run_name}/samples/bacillus.csv
   - result_name: clambacteria
-    input_path: ${data_dir}/ninespecies_v1/dataset-clambacteria-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-clambacteria-*.parquet
     output_path: ${output_dir}/${run_name}/samples/clambacteria.csv
   - result_name: honeybee
-    input_path: ${data_dir}/ninespecies_v1/dataset-honeybee-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-honeybee-*.parquet
     output_path: ${output_dir}/${run_name}/samples/honeybee.csv
   - result_name: human
-    input_path: ${data_dir}/ninespecies_v1/dataset-human-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-human-*.parquet
     output_path: ${output_dir}/${run_name}/samples/human.csv
   - result_name: mmazei
-    input_path: ${data_dir}/ninespecies_v1/dataset-mmazei-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-mmazei-*.parquet
     output_path: ${output_dir}/${run_name}/samples/mmazei.csv
   - result_name: mouse
-    input_path: ${data_dir}/ninespecies_v1/dataset-mouse-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-mouse-*.parquet
     output_path: ${output_dir}/${run_name}/samples/mouse.csv
   - result_name: ricebean
-    input_path: ${data_dir}/ninespecies_v1/dataset-ricebean-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-ricebean-*.parquet
     output_path: ${output_dir}/${run_name}/samples/ricebean.csv
   - result_name: tomato
-    input_path: ${data_dir}/ninespecies_v1/dataset-tomato-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-tomato-*.parquet
     output_path: ${output_dir}/${run_name}/samples/tomato.csv
   - result_name: yeast
-    input_path: ${data_dir}/ninespecies_v1/dataset-yeast-*.parquet
+    input_path: ${data_dir}/ninespecies_v2_proteobench/dataset-yeast-*.parquet
     output_path: ${output_dir}/${run_name}/samples/yeast.csv
 
+# CSV the metrics of each data_path entry are appended to, one row per run.
 result_file_path: ${output_dir}/instanovo_results.csv
 
-instanovo_model: instanovo-v1.2.0 # type: model id or path to a *.ckpt file
-instanovo_plus_model: # type: model id or path to a directory with *.ckpt, *.yaml and *.pt files
-instanovo_preds_path: # type: .csv
-output_path: # type: .csv
-knapsack_path: # type: directory
-
-# Data type only used if data_path is a directory.
-data_type: # .csv, .mgf, .mzml, .mzxml
+instanovo_plus_model: # InstaNovo+ model: a model id or a path to a *.ckpt file
 
 # Inference mode
+
 denovo: False
-refine: False
-num_beams: 1 # 1 defaults to greedy search with basic filtering
-max_length: 40
-max_charge: 10 # Must be <= model max charge
-isotope_error_range: [0, 1]
-use_knapsack: False
-save_beams: True
-subset: 1.0 # Subset of dataset to perform inference on, useful for debugging. Represented as a float between 0 and 1.
+refine: False # Refines predictions with InstaNovo+.
 
-# These two only work in greedy search
-# Residues whose log probability will be set to -inf
-suppressed_residues: ["(+25.98)"] # legacy
-# Stop model from predicting n-terminal modifications anywhere along the sequence
-disable_terminal_residues_anywhere: True
+# Dataset specific configs
 
-# Run config
-num_workers: 16
-batch_size: 128
-device: cuda
-fp16: True
-
-# Logging
-log_interval: 50
-use_basic_logging: True
-
-# Metrics config, does not affect saved results
-filter_precursor_ppm: 20
-filter_confidence: 1e-4
-filter_fdr_threshold: 0.05
-
-# Dataset specific configs, update everything to use unimod
 residue_remapping:
   "M(ox)": "M[UNIMOD:35]" # Oxidation or Hydroxylation
   "M(+15.99)": "M[UNIMOD:35]"
@@ -120,31 +94,3 @@ residue_remapping:
   "(+42.01)": "[UNIMOD:1]" # Acetylation
   "(+43.01)": "[UNIMOD:5]" # Carbamylation
   "(-17.03)": "[UNIMOD:385]" # Loss of ammonia
-
-column_map:
-  "Modified sequence": "modified_sequence"
-  "MS/MS m/z": "precursor_mz"
-  # "m/z": "precursor_mz"
-  "Mass": "precursor_mass"
-  "Charge": "precursor_charge"
-  "Mass values": "mz_array"
-  "Mass spectrum": "mz_array"
-  "Intensity": "intensity_array"
-  "Raw intensity spectrum": "intensity_array"
-
-# A list of columns that (if found) will be retained in output csv
-index_columns:
-  - "id"
-  - "experiment_name"
-  - "evidence_index"
-  - "scan_number"
-  - "spectrum_id"
-  - "global_index"
-  - "spectrum_index"
-  - "file_index"
-  - "sample"
-  - "file"
-  - "index"
-  - "fileno"
-  - "precursor_mz"
-  - "precursor_charge"

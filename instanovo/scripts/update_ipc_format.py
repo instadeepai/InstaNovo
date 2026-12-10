@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #     "polars",
 # ]
@@ -17,7 +17,7 @@ from instanovo.utils.colorlogging import ColorLog
 logger = ColorLog(console, __name__).logger
 
 
-def update_ipc(source: Path, target: Path) -> pl.DataFrame:
+def update_ipc(source: Path, target: Path) -> None:
     """Update .ipc file to new schema format."""
     if not source.suffix.lower().endswith("ipc"):
         raise ValueError("Incorrect file type - .ipc file required.")

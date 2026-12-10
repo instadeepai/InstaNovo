@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 from enum import Enum
-
-import polars as pl
+from pathlib import Path
+from typing import Final
 
 # CLI constants
 
-DEFAULT_TRAIN_CONFIG_PATH = "../configs"
-DEFAULT_INFERENCE_CONFIG_PATH = "../configs/inference"
-DEFAULT_INFERENCE_CONFIG_NAME = "default"
+# The packaged configs, as absolute paths so that the current directory doesn't change which configs they name.
+DEFAULT_TRAIN_CONFIG_PATH = str(Path(__file__).resolve().parent / "configs")
+DEFAULT_INFERENCE_CONFIG_PATH = str(Path(__file__).resolve().parent / "configs" / "inference")
+# The latest released version's inference config (inference/v<version>.yaml).
+DEFAULT_INFERENCE_CONFIG_NAME = "v1.3.0"
 
 # Logging
 
@@ -25,9 +27,6 @@ MASS_SCALE = 10000
 MAX_MASS = 4000.0
 
 MAX_SEQUENCE_LENGTH = 200
-
-# Buffer size for shuffling the training dataset
-SHUFFLE_BUFFER_SIZE = 100_000
 
 
 class PrecursorDimension(Enum):
@@ -46,47 +45,22 @@ class SpecialTokens(Enum):
     SOS_TOKEN = "[SOS]"  # Start of sequence
 
 
-PRECURSOR_DIM = 3
-
-DIFFUSION_BASE_STEPS = 20
+# InstaNovo+'s refinement schedule, in steps of a 20-step model. `DiffusionDecoder` scales it to the model's
+# `time_steps`, so a model with another step count starts refinement at the same share of its noise schedule.
+DIFFUSION_SCHEDULE_STEPS = 20
 DIFFUSION_START_STEP = 15
 DIFFUSION_EVAL_STEPS = (3, 8, 13, 18)
 
 
 # Data handler constants
 
-
-class MSColumns(Enum):
-    """Columns names used by SpectrumDataFrame."""
-
-    MZ_ARRAY = "mz_array"
-    INTENSITY_ARRAY = "intensity_array"
-    PRECURSOR_MZ = "precursor_mz"
-    PRECURSOR_CHARGE = "precursor_charge"
-    PRECURSOR_MASS = "precursor_mass"
-    RETENTION_TIME = "retention_time"
-
-
 ANNOTATED_COLUMN = "sequence"
 
-MS_TYPES: dict[MSColumns, pl.DataType] = {
-    MSColumns.MZ_ARRAY: pl.List(pl.Float64),
-    MSColumns.INTENSITY_ARRAY: pl.List(pl.Float64),
-    MSColumns.PRECURSOR_MZ: pl.Float64,
-    MSColumns.PRECURSOR_CHARGE: pl.Int64,
-    MSColumns.PRECURSOR_MASS: pl.Float64,
-    MSColumns.RETENTION_TIME: pl.Float64,
-}
-
-DATASETS_COLUMNS = [
-    MSColumns.MZ_ARRAY.value,
-    MSColumns.INTENSITY_ARRAY.value,
-    MSColumns.PRECURSOR_MZ.value,
-    MSColumns.PRECURSOR_CHARGE.value,
-    MSColumns.PRECURSOR_MASS.value,
-]
-
 ANNOTATION_ERROR = "Attempting to load annotated dataset, but some or all sequence annotations are missing."
+
+# Text that tools write for a missing value when they convert it to a string, e.g. pandas
+# `astype(str)` turns None into "None", NaN into "nan" and pd.NA into "<NA>".
+MISSING_ANNOTATION_PLACEHOLDERS = ("None", "nan", "NaN", "<NA>", "null")
 
 LEGACY_PTM_TO_UNIMOD: dict[str, str] = {
     "M(ox)": "M[UNIMOD:35]",
@@ -107,6 +81,16 @@ LEGACY_PTM_TO_UNIMOD: dict[str, str] = {
     "(-17.03)": "[UNIMOD:385]",
 }
 
+# Model config keys that older checkpoints store under a previous name, mapped to the current names.
+# InstaNovo+'s `layers` maps to both of its depths: a checkpoint without `encoder_layers` used it for both.
+LEGACY_MODEL_CONFIG_KEYS: dict[str, tuple[str, ...]] = {
+    "precursor_mass_tol": ("precursor_tolerance_ppm",),
+    "remove_precursor_tol": ("remove_precursor_tol_da",),
+    "dim": ("dim_model",),
+    "nheads": ("n_head",),
+    "layers": ("decoder_layers", "encoder_layers"),
+}
+
 # Required output columns
 PREDICTION_COLUMNS = [
     "prediction_id",
@@ -117,5 +101,5 @@ PREDICTION_COLUMNS = [
     "group",
 ]
 
-REFINEMENT_COLUMN = "input_predictions"
-REFINEMENT_PROBABILITY_COLUMN = "input_log_probabilities"
+REFINEMENT_COLUMN: Final = "input_predictions"
+REFINEMENT_PROBABILITY_COLUMN: Final = "input_log_probabilities"

@@ -1,0 +1,12 @@
+# Recipe of the InstaNovo v1.1.0 and v1.2.0 transformer checkpoints: the settings in instanovo.yaml
+# with the v1.2.0 model, data and residues. Both checkpoints come from one run of it: v1.1.0 is
+# step 1,600,000 and v1.2.0 step 2,399,999. `make train_instanovo_v1.2.0` runs it.
+defaults:
+  - instanovo
+  - _self_
+  - override model: instanovo_base_v1.2.0
+  - override dataset: v1.2.0
+  - override residues: v1.2.0
+
+run_name: instanovo_v1.2.0
+model_save_folder_path: "checkpoints/instanovo-v1.2.0"

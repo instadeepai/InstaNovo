@@ -1,64 +1,67 @@
-# general params
-vocab_size: 35 # Extended massivekb dataset
+# InstaNovo+: the architecture and spectrum preprocessing every release shares. Each release's
+# instanovoplus_base_v<version>.yaml inherits it and sets only what differs.
+# Stage 1 trains it on the 200-step noise schedule below, instanovoplus_distill.yaml then fine-tunes it on
+# 20 steps. The output head and residue embedding are sized from the residue set, not from this file.
+defaults:
+  - data_parameters
+  - _self_
 
-layers: 12
-dim: 768
-nheads: 8
-dropout: 0.1
-attention_type: "wavlm" # either 'normal' or 'wavlm'
+# Model parameters
+
+encoder_layers: 12 # Layers of the spectrum encoder.
+decoder_layers: 12 # Layers of the peptide decoder.
+dim_model: 768 # Width of the encoder and decoder.
+n_head: 8 # Attention heads per layer.
+dropout: 0.1 # Dropout probability in every layer.
+attention_type: "wavlm" # Decoder self-attention: wavlm adds a relative position bias, normal does not.
 
 # Diffusion parameters
-time_steps: 200
 
-# waveform encoder
-wav_encoder: "wavlm" # only 'wavlm' currently supported
+time_steps: 200 # Steps of the noise schedule, and so the denoising steps of each prediction.
 
-# wavlm attention parameters
-wavlm_num_bucket: 140
-wavlm_max_dist: 280
+# Waveform encoder
 
-dim_feedforward: 1024
-max_charge: 10
+wav_encoder: "wavlm" # Encoder of the underlying TransFusion model, only wavlm is supported.
 
-# timestep embedding params
-t_emb_dim: 768
-t_emb_max_period: 10000
+# WavLM attention parameters
 
-# conditioning params
-cond_emb_dim: 768
-drop_cond_prob: 0.1 # for classifier free guidance (same as original paper)
+wavlm_num_bucket: 140 # Buckets of the relative position bias.
+wavlm_max_dist: 280 # Largest relative distance the position bias tells apart.
 
-# For 12 layers: fix([0, 3, 6, 9]) | For 24 layers: fix([0, 4, 8, 12, 16, 20])
+dim_feedforward: 1024 # Width of each layer's feed-forward block.
+
+# Timestep embedding parameters
+
+t_emb_dim: 768 # Width of the diffusion timestep embedding.
+t_emb_max_period: 10000 # Longest period of the sinusoidal timestep embedding.
+
+# Conditioning parameters
+
+cond_emb_dim: 768 # Width of the spectrum embedding the decoder attends to.
+# Probability of training a step without the spectrum, for classifier-free guidance (same as the original paper).
+drop_cond_prob: 0.1
+
+# Decoder layers that cross-attend to the spectrum, counted from 0: [0, 3, 6, 9] for 12 layers,
+# [0, 4, 8, 12, 16, 20] for 24.
 cond_cross_attn_layers:
   - 0
   - 3
   - 6
   - 9
 
-# relative positional encoding params
-conv_pos: 256 # typically 128, here 256
-conv_pos_groups: 32 # typically 16, here 32
+# Relative positional encoding parameters
 
-diffusion_type: multinomial # only 'multinomial' supported
-diffusion_s: 0.008
+conv_pos: 256 # Kernel size of the convolutional relative position encoding, typically 128, here 256
+conv_pos_groups: 32 # Groups of the convolutional relative position encoding, typically 16, here 32
 
-# transformer positional encoding
-# either 'relative' or 'absolute', our models use relative
-# to allow arbitrary lengths at inference time.
+diffusion_type: multinomial # Diffusion process over the residue tokens, only multinomial is supported.
+
+# Positional encoding of the peptide: relative or absolute. The released models use relative, which allows
+# any length at inference time.
 pos_encoding: relative
 
+# Runs encoder attention without padding masks, so PyTorch can use flash attention. Turns off dropout in
+# the encoder layers.
 use_flash_attention: False
-conv_peak_encoder: False
 
-# Model data parameters
-n_peaks: 200
-min_mz: 50.0
-max_mz: 2500.0
-min_intensity: 0.01
-remove_precursor_tol: 2.0
-precursor_mass_tol: 50 # ppm
-isotope_error_range: [0, 1]
-
-max_length: 40
-
-peak_embedding_dtype: float64 # Set to float32 for MPS
+peak_embedding_dtype: float64 # Float type of the peak m/z embedding, MPS runs use float32 regardless.
