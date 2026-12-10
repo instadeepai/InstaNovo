@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from omegaconf import DictConfig
+from omegaconf import DictConfig, OmegaConf
 
 from instanovo.__init__ import console
 from instanovo.utils.colorlogging import ColorLog
@@ -137,6 +137,19 @@ def get_device_config_updates(device: str) -> dict[str, Any]:
     return config_updates
 
 
+def _force_fp32(config: DictConfig) -> None:
+    """Set ``force_fp32``, which makes inference decode in float32.
+
+    Only inference reads it. A training config has no such key and, composed by Hydra, takes no new
+    keys, so a closed config without it is left as it is.
+
+    Args:
+        config: The configuration object to update.
+    """
+    if "force_fp32" in config or not OmegaConf.is_struct(config):
+        config["force_fp32"] = True
+
+
 def apply_device_config(config: DictConfig, device: str | None = None) -> str:
     """Apply device-specific configuration to the provided config.
 
@@ -157,6 +170,8 @@ def apply_device_config(config: DictConfig, device: str | None = None) -> str:
             if "model" in config:
                 for model_key, model_value in value.items():
                     config["model"][model_key] = model_value
+        elif key == "force_fp32":
+            _force_fp32(config)
         else:
             config[key] = value
 
@@ -214,7 +229,7 @@ def validate_and_configure_device(config: DictConfig) -> None:
             config["mps"] = False
         else:
             logger.info("MPS is set to True, forcing fp32. Note that performance on MPS may differ to performance on CUDA.")
-            config["force_fp32"] = True  # Force fp32 if using mps
+            _force_fp32(config)
 
     elif not config["force_cpu"] and not capabilities["cuda"]:
         logger.warning("CUDA is not available, setting force_cpu to True.")

@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 import torch
-from omegaconf import DictConfig
+from omegaconf import DictConfig, OmegaConf
 
 from instanovo.utils import device_handler
 from instanovo.utils.device_handler import (
@@ -523,3 +523,23 @@ class TestApplyRequestedDevice:
         """A misspelt device fails."""
         with pytest.raises(ValueError, match="device must be one of"):
             apply_requested_device(DictConfig({"device": "gpu"}))
+
+
+@pytest.mark.parametrize("config_fixture", ["instanovo_config", "instanovoplus_config"])
+def test_mps_for_training_adds_no_force_fp32(config_fixture: str, request: pytest.FixtureRequest) -> None:
+    """Selecting MPS for training works, although a training config has no `force_fp32`.
+
+    Only inference reads `force_fp32`. A training config composed by Hydra takes no new keys, so
+    setting it stopped training on Apple silicon with `Key 'force_fp32' is not in struct`.
+    """
+    config = request.getfixturevalue(config_fixture)
+    assert OmegaConf.is_struct(config)
+    assert "force_fp32" not in config
+
+    apply_device_config(config, "mps")
+    assert config["mps"]
+
+    with patch.object(device_handler, "get_device_capabilities", return_value={"cuda": False, "mps": True}):
+        validate_and_configure_device(config)
+    assert config["mps"]
+    assert "force_fp32" not in config
