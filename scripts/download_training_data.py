@@ -4,7 +4,7 @@ Pass ``--commit`` with the commit the release was published at. The download the
 points to now, and warns if the tag has moved.
 
 ``--include`` picks the files, as patterns of repository paths. The default, ``train/*`` and ``validation/*``, is what
-``dataset=v1.3.0_public`` reads, about 260 GB for v1.3.0. The space needed is worked out first. Files already present at
+``dataset=v1.3.0_public`` reads, about 280 GB for v1.3.0. The space needed is worked out first. Files already present at
 their full size are skipped and don't count towards it. The script stops before downloading anything when the free
 space on the target disk, less ``--reserve-gb``, is smaller than that.
 

@@ -60,13 +60,14 @@ Pass the release tag as `revision`, so your code keeps reading the same files af
 from datasets import load_dataset
 
 REPO, RELEASE = "InstaDeepAI/InstaNovo-data", "instanovo-v$release"
-train = load_dataset(REPO, split="train", revision=RELEASE)
+train = load_dataset(REPO, split="train", revision=RELEASE, streaming=True)
 validation = load_dataset(REPO, "validation", split="validation", revision=RELEASE)
 test = load_dataset(REPO, "test", split="test", revision=RELEASE)
 helaqc = test.filter(lambda row: row["set"] == "bio_helaqc")
 ```
 
-The training split is about 260 GB. Add `streaming=True` to read it without downloading it first.
+The training split is about 280 GB. With `streaming=True`, `load_dataset` reads its rows as you iterate instead of
+downloading it first. Leave `streaming=True` out only to download all of it.
 
 Each config has one split, and `default` holds `train` alone. `load_dataset(REPO, split="test")` fails with an unknown
 split error. Use the `test` config instead, as above, which doesn't download the training split.

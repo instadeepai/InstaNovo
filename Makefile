@@ -188,7 +188,7 @@ export INSTANOVO_DATA_DIR ?= data
 # tag is ever moved.
 V130_DATA_COMMIT ?= c0f12a4305fed80c3052a76a5c47e35ef6f40091
 
-## Download the v1.3.0 training and validation data from Hugging Face (about 260 GB), for dataset=v1.3.0_public
+## Download the v1.3.0 training and validation data from Hugging Face (about 280 GB), for dataset=v1.3.0_public
 # Prints the space it needs first, and stops without downloading when the disk lacks it (plus 20 GB kept free).
 download_v1.3.0_data:
 	uv run python -m scripts.download_training_data --revision instanovo-v1.3.0 --commit $(V130_DATA_COMMIT) \

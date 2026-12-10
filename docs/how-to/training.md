@@ -311,13 +311,15 @@ The `v1.3.0` dataset config reads InstaDeepAI's internal storage. The same data 
 | `test/` | the eight v1.3.0 test sets, the eight biological benchmark sets and nine-species v2 |
 | `peptide_registry.parquet` | the [peptide registry](#checking-against-instanovos-validation-and-test-peptides) the data was split with |
 
-Each split is its own config, so loading one downloads only that split:
+Each split is its own config, so loading one downloads only that split. `train` is about 280 GB, `test` 3.6 GB and
+`validation` 0.3 GB. With `streaming=True`, `load_dataset` reads the rows as you iterate instead of downloading the
+split first, which is the way to look at `train`:
 
-<!-- skip: next "downloads the training, validation and test sets from Hugging Face" -->
+<!-- skip: next "reads from Hugging Face" -->
 ```python
 from datasets import load_dataset
 
-train = load_dataset("InstaDeepAI/InstaNovo-data", split="train", revision="instanovo-v1.3.0")
+train = load_dataset("InstaDeepAI/InstaNovo-data", split="train", revision="instanovo-v1.3.0", streaming=True)
 validation = load_dataset("InstaDeepAI/InstaNovo-data", "validation", split="validation", revision="instanovo-v1.3.0")
 test = load_dataset("InstaDeepAI/InstaNovo-data", "test", split="test", revision="instanovo-v1.3.0")
 ```
@@ -329,7 +331,7 @@ cleaning rules that removed it (`removed_by`).
 To train, download the data, then select the `v1.3.0_public` dataset config, which reads the downloaded files:
 
 ```bash
-make download_v1.3.0_data                     # about 260 GB, into ./data; set INSTANOVO_DATA_DIR to put it elsewhere
+make download_v1.3.0_data                     # about 280 GB, into ./data; set INSTANOVO_DATA_DIR to put it elsewhere
 make train_instanovo_v1.3.0 ARGS="dataset=v1.3.0_public"
 make train_instanovoplus_v1.3.0 ARGS="dataset=v1.3.0_public"
 ```

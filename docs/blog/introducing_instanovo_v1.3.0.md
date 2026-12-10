@@ -93,13 +93,15 @@ data, the cleaning and the splits in detail, and the training guide shows how to
 
 The training, validation and test data are on Hugging Face, in
 [`InstaDeepAI/InstaNovo-data`](https://huggingface.co/datasets/InstaDeepAI/InstaNovo-data/tree/instanovo-v1.3.0)
-under the tag `instanovo-v1.3.0`:
+under the tag `instanovo-v1.3.0`. The training split is about 280 GB, so this reads it as a stream, a row at a time,
+without downloading it first:
 
-<!-- skip: next "downloads the training set from Hugging Face" -->
+<!-- skip: next "reads from Hugging Face" -->
 ```python
 from datasets import load_dataset
 
-train = load_dataset("InstaDeepAI/InstaNovo-data", split="train", revision="instanovo-v1.3.0")
+train = load_dataset("InstaDeepAI/InstaNovo-data", split="train", revision="instanovo-v1.3.0", streaming=True)
+print(next(iter(train))["sequence"])
 ```
 
 ## Benchmarks
