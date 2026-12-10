@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import signal
+import sys
 import threading
 from types import SimpleNamespace
 from typing import Any, cast
@@ -25,6 +26,10 @@ class StatusTracker:
     def close(self, status: str = "FINISHED") -> None:
         """Keep the status."""
         self.statuses.append(status)
+
+
+# On Windows, os.kill ends the process it is given instead of delivering a signal, so it would end pytest itself.
+SENDS_SIGTERM = pytest.mark.skipif(sys.platform == "win32", reason="os.kill ends the process on Windows instead of signalling it")
 
 
 @pytest.mark.parametrize(
@@ -49,6 +54,7 @@ def test_termination_signal_exits_like_a_process_the_signal_killed() -> None:
     assert not isinstance(error, Exception)
 
 
+@SENDS_SIGTERM
 def test_sigterm_raises_inside_the_block_and_the_handler_is_restored() -> None:
     """SIGTERM raises TerminationSignal inside the block, and the handler from before is back afterwards."""
     before = signal.getsignal(signal.SIGTERM)
@@ -104,6 +110,7 @@ def test_training_that_raises_ends_its_run_failed() -> None:
     assert trainer.tracker.statuses == ["FAILED"]
 
 
+@SENDS_SIGTERM
 def test_training_stopped_by_sigterm_ends_its_run_killed() -> None:
     """SIGTERM during training, as when a scheduler cancels the job, closes the run as KILLED and exits with 143."""
     trainer = _trainer(_terminate)
@@ -121,6 +128,7 @@ def test_prediction_returns_its_result_and_ends_its_run_finished() -> None:
     assert predictor.tracker.statuses == ["FINISHED"]
 
 
+@SENDS_SIGTERM
 def test_prediction_stopped_by_sigterm_ends_its_run_killed() -> None:
     """SIGTERM during prediction closes the run as KILLED."""
     predictor = _predictor(_terminate)

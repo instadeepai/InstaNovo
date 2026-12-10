@@ -45,6 +45,20 @@ def pytest_sessionstart(session: pytest.Session) -> None:
         raise pytest.UsageError("INSTANOVO_REQUIRE_CUDA=1, but torch.cuda.is_available() is False.")
 
 
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Skip the data pipeline's tests on Windows.
+
+    The pipeline runs on Linux against S3, so it builds and compares paths as POSIX strings, such as
+    ``f"{directory}/train_0.parquet"``. On Windows those strings do not match the paths the tests write.
+    """
+    if sys.platform != "win32":
+        return
+    skip = pytest.mark.skip(reason="the data pipeline runs on Linux and treats paths as POSIX strings")
+    for item in items:
+        if item.path.name.startswith("data_pipeline_"):
+            item.add_marker(skip)
+
+
 def reset_seed(seed: int = 42) -> None:
     """Function to reset seeds."""
     torch.manual_seed(seed)
