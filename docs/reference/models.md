@@ -365,7 +365,7 @@ between species.
 The [peptide registry](#data-splits) makes the nine-species v2 number reproducible from public data, the
 snippet below finds the same 23 peptides in `train`:
 
-<!-- skip: next "the registry is on Hugging Face from the v1.3.0 release" -->
+<!-- skip: next "downloads the peptide registry from Hugging Face and the ground truth from ProteoBench" -->
 ```python
 import polars as pl
 from huggingface_hub import hf_hub_download

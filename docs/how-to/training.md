@@ -313,7 +313,7 @@ The `v1.3.0` dataset config reads InstaDeepAI's internal storage. The same data 
 
 Each split is its own config, so loading one downloads only that split:
 
-<!-- skip: next "the dataset is on Hugging Face from the v1.3.0 release" -->
+<!-- skip: next "downloads the training, validation and test sets from Hugging Face" -->
 ```python
 from datasets import load_dataset
 

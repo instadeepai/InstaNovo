@@ -95,6 +95,7 @@ The training, validation and test data are on Hugging Face, in
 [`InstaDeepAI/InstaNovo-data`](https://huggingface.co/datasets/InstaDeepAI/InstaNovo-data/tree/instanovo-v1.3.0)
 under the tag `instanovo-v1.3.0`:
 
+<!-- skip: next "downloads the training set from Hugging Face" -->
 ```python
 from datasets import load_dataset
 
