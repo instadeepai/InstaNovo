@@ -583,10 +583,29 @@ jobs:
           uv run pre-commit install
           uv run pre-commit run --all-files -c .pre-commit-config.yaml
 
+      # The test resources are a Zenodo record of about 275 MB. The script skips the download when
+      # tests/instanovo_test_resources holds the record it names, so restoring that folder from the cache
+      # avoids it. The key changes with the script, and so with its record ID. The folder is saved before
+      # the tests run, so nothing they write into it is cached.
+      - name: Restore the test resources
+        id: test-resources
+        uses: actions/cache/restore@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: test-resources-${{ runner.os }}-${{ hashFiles('instanovo/scripts/get_zenodo_record.py') }}
+
+      - name: Download the test resources
+        run: uv run python -m instanovo.scripts.get_zenodo_record
+
+      - name: Save the test resources
+        if: steps.test-resources.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: ${{ steps.test-resources.outputs.cache-primary-key }}
+
       - name: Test with pytest
-        run: |
-          uv run python -m instanovo.scripts.get_zenodo_record
-          uv run pytest -v --random-order
+        run: uv run pytest -v --random-order
         shell: pwsh
 
       - name: Test notebooks (Python 3.13 only)
@@ -640,10 +659,29 @@ jobs:
           uv run pre-commit install
           uv run pre-commit run --all-files -c .pre-commit-config.yaml
 
+      # The test resources are a Zenodo record of about 275 MB. The script skips the download when
+      # tests/instanovo_test_resources holds the record it names, so restoring that folder from the cache
+      # avoids it. The key changes with the script, and so with its record ID. The folder is saved before
+      # the tests run, so nothing they write into it is cached.
+      - name: Restore the test resources
+        id: test-resources
+        uses: actions/cache/restore@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: test-resources-${{ runner.os }}-${{ hashFiles('instanovo/scripts/get_zenodo_record.py') }}
+
+      - name: Download the test resources
+        run: uv run python -m instanovo.scripts.get_zenodo_record
+
+      - name: Save the test resources
+        if: steps.test-resources.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: ${{ steps.test-resources.outputs.cache-primary-key }}
+
       - name: Test with pytest
-        run: |
-          uv run python -m instanovo.scripts.get_zenodo_record
-          uv run pytest -v --random-order
+        run: uv run pytest -v --random-order
 
       - name: Test notebooks (Python 3.13 only)
         if: matrix.python-version == '3.13'
