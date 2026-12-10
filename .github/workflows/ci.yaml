@@ -151,9 +151,11 @@ jobs:
           cache-to: type=registry,ref=ghcr.io/instadeepai/instanovo/ci-py${{ matrix.python-version }}/cache${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }},mode=max
 
   # Job 2: Run linting on Linux (in parallel)
+  # `!cancelled()` lets this job run after the skipped docker build of the other repository, and still lets a
+  # newer push to the PR cancel it. `always()` would keep it running after the run is cancelled.
   linux_lint:
     if: |
-      always() &&
+      !cancelled() &&
       (needs.docker_build_private.result == 'success' || needs.docker_build_public.result == 'success')
     needs: [docker_build_private, docker_build_public]
     strategy:
@@ -183,7 +185,7 @@ jobs:
   # Job 3: Run main tests on Linux (in parallel)
   linux_test:
     if: |
-      always() &&
+      !cancelled() &&
       (needs.docker_build_private.result == 'success' || needs.docker_build_public.result == 'success')
     needs: [docker_build_private, docker_build_public]
     strategy:
@@ -256,7 +258,7 @@ jobs:
   docs:
     needs: linux_test
     # Check for linux_test success to ignore upstream skipped jobs
-    if: always() && needs.linux_test.result == 'success'
+    if: ${{ !cancelled() && needs.linux_test.result == 'success' }}
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-4' || 'ubuntu-latest' }}
     permissions:
       contents: write  # Required for committing badges and checking out code
