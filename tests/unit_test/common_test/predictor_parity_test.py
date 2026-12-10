@@ -12,7 +12,7 @@ from __future__ import annotations
 import copy
 import json
 import math
-from collections.abc import Generator, Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -20,10 +20,11 @@ from unittest.mock import patch
 
 import polars as pl
 import pytest
-from accelerate.state import AcceleratorState
 from omegaconf import DictConfig, OmegaConf
 from polars.testing import assert_frame_equal
 
+import instanovo.utils.extra_evaluations as extra_evaluations
+import instanovo.utils.sequence_evaluations as sequence_evaluations
 from instanovo.common.predictor import AccelerateDeNovoPredictor
 from instanovo.diffusion.predict import DiffusionPredictor
 from instanovo.transformer.predict import TransformerPredictor
@@ -31,11 +32,15 @@ from instanovo.utils.metrics import Metrics
 
 
 @pytest.fixture(autouse=True)
-def _fresh_accelerator_state() -> Iterator[None]:
-    """Each predictor builds its own Accelerator, state left by another test would make that fail."""
-    AcceleratorState._reset_state(reset_partial_state=True)
-    yield
-    AcceleratorState._reset_state(reset_partial_state=True)
+def _built_in_evaluations_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The fixtures hold the columns of the built-in evaluations. An evaluation plugin, where one is installed, would add its own."""
+    built_in = {
+        name: evaluation
+        for name, evaluation in extra_evaluations.registered_evaluations().items()
+        if evaluation.__module__ == sequence_evaluations.__name__
+    }
+    monkeypatch.setattr(extra_evaluations, "_EVALUATIONS", built_in)
+    monkeypatch.setattr(extra_evaluations, "_plugins_loaded", True)
 
 
 FIXTURES = Path(__file__).parent / "predictor_parity"

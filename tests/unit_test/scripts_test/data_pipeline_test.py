@@ -319,9 +319,13 @@ def test_storage_round_trip(tmp_path: Path) -> None:
     assert storage.join("s3://bucket/a/", "b", "/c") == "s3://bucket/a/b/c"
 
 
+V1_3_0_BUILD = REPO / "scripts/data_pipeline/v1.3.0.yaml"
+
+
+@pytest.mark.skipif(not V1_3_0_BUILD.exists(), reason="the v1.3.0 build config is not published")
 def test_the_v1_3_0_build_pins_the_repository_files_as_they_are() -> None:
     """Every input the v1.3.0 build reads from this repository matches its pin, so an edit to one fails here, not on AIchor."""
-    config = yaml.safe_load((REPO / "scripts/data_pipeline/v1.3.0.yaml").read_text())
+    config = yaml.safe_load(V1_3_0_BUILD.read_text())
     pinned = {name: spec for name, spec in config["inputs"].items() if spec.get("root") == "repo"}
     assert pinned
     for name, spec in pinned.items():

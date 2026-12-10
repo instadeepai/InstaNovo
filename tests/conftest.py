@@ -12,6 +12,7 @@ import polars as pl
 import pytest
 import torch
 import yaml
+from accelerate.state import AcceleratorState
 from hydra import compose, initialize
 from jaxtyping import install_import_hook
 from omegaconf import DictConfig
@@ -82,6 +83,18 @@ def _end_active_mlflow_runs() -> Any:
 
     while active_run() is not None:
         end_run()
+
+
+@pytest.fixture(autouse=True)
+def _fresh_accelerator_state() -> Iterator[None]:
+    """Each test starts without accelerate's process-wide state.
+
+    An Accelerator keeps its device choice for the whole process. On Apple silicon one test can
+    train on MPS and the next ask for the CPU, which accelerate refuses while the old state is set.
+    """
+    AcceleratorState._reset_state(reset_partial_state=True)
+    yield
+    AcceleratorState._reset_state(reset_partial_state=True)
 
 
 @pytest.fixture(scope="session")

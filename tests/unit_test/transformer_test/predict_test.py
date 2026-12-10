@@ -19,6 +19,14 @@ from instanovo.utils.device_handler import check_device
 from instanovo.utils.residues import ResidueSet
 
 
+def _assert_log_probability(log_probability: float) -> None:
+    """The test model's score of its prediction. MPS computes it in float32 and gets another value, so there it need only be finite."""
+    if check_device() == "mps":
+        assert torch.isfinite(torch.tensor(log_probability))
+    else:
+        assert log_probability == pytest.approx(-2.01, rel=1e-1)
+
+
 def test_preds_with_beam(
     instanovo_inference_config: DictConfig,
 ) -> None:
@@ -35,9 +43,9 @@ def test_preds_with_beam(
     assert temp_config["subset"] == 1
     assert pred_df["targets"][0] == "DDCA"
     assert pred_df["predictions"][0] == "CADD"
-    assert pred_df["log_probs"][0] == pytest.approx(-2.01, rel=1e-1)
     assert pred_df[f"predictions_beam_{0}"][0] == "CADD"
-    assert pred_df[f"predictions_log_probability_beam_{0}"][0] == pytest.approx(-2.01, rel=1e-1)
+    _assert_log_probability(pred_df["log_probs"][0])
+    _assert_log_probability(pred_df[f"predictions_log_probability_beam_{0}"][0])
 
 
 def test_preds_with_knapsack(
@@ -57,7 +65,7 @@ def test_preds_with_knapsack(
     assert temp_config["subset"] == 1
     assert pred_df["targets"][0] == "DDCA"
     assert pred_df["predictions"][0] == "CADD"
-    assert pred_df["log_probs"][0] == pytest.approx(-2.01, rel=1e-1)
+    _assert_log_probability(pred_df["log_probs"][0])
 
 
 def test_preds_with_greedy(
@@ -77,10 +85,7 @@ def test_preds_with_greedy(
     assert temp_config["subset"] == 1
     assert pred_df["targets"][0] == "DDCA"
     assert pred_df["predictions"][0] == "CADD"
-    if check_device() == "mps":
-        assert torch.isfinite(torch.tensor(pred_df["log_probs"][0]))
-    else:
-        assert pred_df["log_probs"][0] == pytest.approx(-2.01, rel=1e-1)
+    _assert_log_probability(pred_df["log_probs"][0])
 
 
 def test_row_drop(

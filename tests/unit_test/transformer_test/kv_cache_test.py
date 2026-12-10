@@ -160,9 +160,11 @@ def test_flash_attention_models_have_no_cache() -> None:
 
 def _decode_both(decoder_class: Any, model: Any, *args: Any, **kwargs: Any) -> tuple[dict[str, Any], dict[str, Any]]:
     spectra, precursors = kwargs.pop("inputs")
+    # MPS has no float64, the decoders' default.
+    float_dtype = torch.float32 if spectra.device.type == "mps" else torch.float64
     results = []
     for use_kv_cache in (False, True):
-        decoder = decoder_class(model, *args, use_kv_cache=use_kv_cache)
+        decoder = decoder_class(model, *args, float_dtype=float_dtype, use_kv_cache=use_kv_cache)
         results.append(decoder.decode(spectra=spectra, precursors=precursors, **kwargs))
     return results[0], results[1]
 
