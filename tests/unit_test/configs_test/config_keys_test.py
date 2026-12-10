@@ -40,14 +40,14 @@ INTERPOLATION = re.compile(r"\$\{([A-Za-z_][\w.]*)\}")
 
 
 def _sources() -> dict[Path, str]:
-    return {path: path.read_text() for path in PACKAGE_DIR.rglob("*.py")}
+    return {path: path.read_text(encoding="utf-8") for path in PACKAGE_DIR.rglob("*.py")}
 
 
 def _sources_reading_configs() -> str:
     """The package sources, and those of the libraries that read InstaNovo's configs."""
     spec = importlib.util.find_spec("transfusion")
     assert spec is not None and spec.submodule_search_locations, "transfusion is a dependency of InstaNovo+"
-    library = [path.read_text() for location in spec.submodule_search_locations for path in Path(location).rglob("*.py")]
+    library = [path.read_text(encoding="utf-8") for location in spec.submodule_search_locations for path in Path(location).rglob("*.py")]
     return "\n".join([*_sources().values(), *library])
 
 
@@ -74,7 +74,7 @@ def _declared_keys() -> dict[str, set[str]]:
     """Map each config key to the config files that declare it."""
     declared: dict[str, set[str]] = {}
     for path in _config_files():
-        for key in _keys(yaml.safe_load(path.read_text()) or {}):
+        for key in _keys(yaml.safe_load(path.read_text(encoding="utf-8")) or {}):
             declared.setdefault(key, set()).add(str(path.relative_to(CONFIG_DIR)))
     return declared
 
@@ -91,7 +91,7 @@ def _read_by_name(key: str) -> re.Pattern[str]:
 
 def _unread_keys() -> dict[str, set[str]]:
     source = _sources_reading_configs()
-    interpolated = {match.split(".")[0] for path in _config_files() for match in INTERPOLATION.findall(path.read_text())}
+    interpolated = {match.split(".")[0] for path in _config_files() for match in INTERPOLATION.findall(path.read_text(encoding="utf-8"))}
     return {key: files for key, files in _declared_keys().items() if key not in interpolated and not _read_by_name(key).search(source)}
 
 

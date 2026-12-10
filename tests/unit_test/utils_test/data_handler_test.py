@@ -1,3 +1,4 @@
+import os
 import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
@@ -145,7 +146,7 @@ def test_lazy_parquet(dir_paths: tuple[str, str]) -> None:
 
         assert sdf._is_native
         assert sdf._temp_directory is None
-        assert sdf._file_paths == [parquet_path]
+        assert [os.path.normpath(path) for path in sdf._file_paths] == [os.path.normpath(parquet_path)]
         assert len(sdf) == 1937
 
     assert isinstance(sdf.executor, ThreadPoolExecutor)

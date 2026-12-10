@@ -45,7 +45,7 @@ def _pages() -> list[Path]:
 @pytest.mark.parametrize("path", _pages(), ids=lambda path: str(path.relative_to(ROOT)))
 def test_documentation_downloads_are_skipped(path: Path) -> None:
     """Every code block that downloads data is skipped."""
-    lines = unskipped_downloads(path.read_text())
+    lines = unskipped_downloads(path.read_text(encoding="utf-8"))
     assert not lines, f"code blocks starting at lines {lines} download data, put a skip comment before each"
 
 
@@ -81,9 +81,9 @@ def training_split_downloads(text: str) -> list[str]:
 def _example_code(path: Path) -> str:
     """The code a reader can copy: a notebook's code cells, or a Markdown page's ```python blocks."""
     if path.suffix == ".ipynb":
-        cells = json.loads(path.read_text())["cells"]
+        cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
         return "\n".join("".join(cell["source"]) for cell in cells if cell["cell_type"] == "code")
-    return "\n".join(block.group(1) for block in BLOCK.finditer(path.read_text()))
+    return "\n".join(block.group(1) for block in BLOCK.finditer(path.read_text(encoding="utf-8")))
 
 
 def _examples() -> list[Path]:

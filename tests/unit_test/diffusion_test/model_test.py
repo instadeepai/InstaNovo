@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 from typing import cast
 
@@ -76,6 +77,7 @@ def test_save_refuses_to_overwrite_unless_asked(instanovoplus_model: tuple[Insta
     assert_same_model(loaded, config, model)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="AIchor runs on Linux, and the S3 keys are built with the local path separator")
 def test_save_uploads_under_aichor(
     instanovoplus_model: tuple[InstaNovoPlus, DictConfig, DiffusionDecoder], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

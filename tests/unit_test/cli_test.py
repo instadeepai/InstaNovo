@@ -39,8 +39,7 @@ def test_transformer_predict(tmp_dir: Path, dir_paths: tuple[str, str], instanov
     check_device(config=temp_config)
     with open(tmp_dir / "temp_config.yaml", "w") as f:
         OmegaConf.save(temp_config, f)
-    # Hydra takes a config directory relative to the module that composes the config.
-    config_dir = os.path.relpath(tmp_dir, Path(cli_utils.__file__).parent)
+    config_dir = str(tmp_dir)
 
     for input_file, output_file in zip(input_files, output_files, strict=False):
         result: Result = runner.invoke(

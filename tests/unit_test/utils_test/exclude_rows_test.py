@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from pathlib import Path
 from typing import Any, cast
 
@@ -173,6 +174,8 @@ def test_streamed_dataset_leaves_out_the_excluded_rows_through_shuffle_and_worke
     stream = sdf.to_dataset(force_unified_schema=True).shuffle(seed=0, buffer_size=2, max_buffer_input_shards=2)
 
     # forkserver, the default from Python 3.14, pickles what each worker runs: the stream and the collate function.
-    loader = DataLoader(cast(IterableDataset, stream), batch_size=None, num_workers=2, collate_fn=_one_row, multiprocessing_context="forkserver")
+    # Windows has only spawn, which pickles them too.
+    context = "spawn" if sys.platform == "win32" else "forkserver"
+    loader = DataLoader(cast(IterableDataset, stream), batch_size=None, num_workers=2, collate_fn=_one_row, multiprocessing_context=context)
 
     assert sorted(row["sequence"] for row in loader) == ["CCCK", "EEEK", "FFFK"]
