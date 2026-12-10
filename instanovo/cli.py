@@ -1,5 +1,6 @@
-import importlib.metadata as metadata
+import importlib
 import os
+from importlib import metadata
 from pathlib import Path
 from typing import Annotated, no_type_check
 
@@ -37,12 +38,13 @@ combined_cli.add_typer(
 combined_cli.add_typer(convert_to_sdf_app)
 
 try:
-    # Not every distribution of this package ships every optional extension,
-    # this module (if present) registers additional subcommands onto
-    # combined_cli as a side effect of being imported.
+    # Not every distribution of this package ships every optional extension.
+    # This module, if present, registers additional subcommands onto combined_cli
+    # when it is imported. It is imported by name, so a type checker run on a
+    # distribution without it has no import statement to resolve.
     # INSTANOVO_DISABLE_CLI_PLUGINS=1 leaves them out, e.g. for the published CLI screenshots.
     if os.environ.get("INSTANOVO_DISABLE_CLI_PLUGINS") != "1":
-        import instanovo._cli_plugins  # noqa: F401
+        importlib.import_module("instanovo._cli_plugins")
 except ModuleNotFoundError:
     pass
 
