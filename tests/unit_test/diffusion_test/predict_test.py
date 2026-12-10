@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 from types import SimpleNamespace
 from typing import cast
 from unittest.mock import MagicMock, patch
@@ -153,3 +154,16 @@ def test_refined_confidence_is_the_transformers_score_of_the_reported_sequence()
     scored = predictor.transformer_model.score_sequences.call_args
     assert scored.args[0] == ["PEPK", "GK"]
     assert scored.kwargs["spectra"].shape[0] == 2
+
+
+def test_refinement_runs_instanovoplus_in_eval_mode(instanovo_inference_config: DictConfig, instanovoplus_checkpoint: str) -> None:
+    """Refinement runs InstaNovo+ in eval mode, with dropout off."""
+    config = copy.deepcopy(instanovo_inference_config)
+    config.refine = True
+    config.instanovo_plus_model = instanovoplus_checkpoint
+    # Nothing here calls predict(), which is what closes the MLflow run, so do not start one.
+    config.mlflow_enabled = False
+
+    predictor = CombinedPredictor(config)
+
+    assert [name for name, module in predictor.diffusion_model.named_modules() if module.training] == []

@@ -349,6 +349,8 @@ class CombinedPredictor(TransformerPredictor, DiffusionPredictionMixin[InstaNovo
             return self.transformer_model, transformer_model_config
 
         self.diffusion_model, diffusion_model_config = self.diffusion_load_model()
+        # Refinement is inference, so dropout is off.
+        self.diffusion_model.eval()
 
         self.diffusion_residue_set = self.diffusion_model.residue_set
 

@@ -210,6 +210,7 @@ The transformer is retrained on a cleaned corpus and ships with two more seeds t
 - `SpectrumDataFrame.sample_subset` on Parquet-backed data draws each file's rows from one seeded generator. Files of the same size used to get the same rows, `seed=0` was ignored, and NumPy's global random state was reseeded.
 - `instanovo transformer predict` creates the directory of an `output_path` set in the config, as the other predict commands do.
 - InstaNovo+ scales its refinement schedule to the model's diffusion time steps. Refinement started at step 15 and scored sequences at steps 3, 8, 13 and 18 whatever `time_steps` the model had, so a 200-step model refined from step 15 of 200 and barely changed the transformer's prediction. A 200-step model now starts at step 150 and scores at steps 30, 80, 130 and 180. 20-step models, every released one included, decode as before. `DiffusionDecoder.decode` refuses a `start_step` or `eval_steps` outside the model's schedule.
+- `instanovo predict --with-refinement` runs InstaNovo+ in eval mode. It refined with the model's dropout on, which added noise to every refinement, and on Apple silicon it stopped with `scaled_dot_product_attention for MPS does not support dropout`.
 
 ### Security
 
