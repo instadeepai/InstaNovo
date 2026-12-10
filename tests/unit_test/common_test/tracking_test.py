@@ -676,6 +676,31 @@ class TestEphemeralTrackingURI:
         assert not os.path.isdir(tmp_path)
         assert tracker._ephemeral_tracking_dir is None
 
+    @pytest.mark.skipif(not os.path.isdir("/proc/self/fd"), reason="lists the open files through /proc")
+    def test_close_closes_the_ephemeral_database(self) -> None:
+        """Closing the tracker closes MLflow's connections to its temporary database.
+
+        Windows can't delete an open file, so an open connection stopped every run there at
+        `close` with `PermissionError: [WinError 32]`.
+        """
+        tracker = MLFlowTracker(run_name="test", tracking_uri="ephemeral")
+        assert tracker._ephemeral_tracking_dir is not None
+        directory = tracker._ephemeral_tracking_dir.name
+        tracker.log_scalar("loss", 1.0, 0)
+
+        tracker.close()
+
+        def open_files() -> list[str]:
+            files = []
+            for fd in os.listdir("/proc/self/fd"):
+                try:
+                    files.append(os.readlink(f"/proc/self/fd/{fd}"))
+                except OSError:
+                    continue
+            return files
+
+        assert [path for path in open_files() if path.startswith(directory)] == []
+
 
 class TestLogModel:
     """Tests for ``log_model`` model-registry integration."""

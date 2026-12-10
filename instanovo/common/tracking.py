@@ -453,6 +453,25 @@ def raise_on_sigterm() -> Generator[None]:
         signal.signal(signal.SIGTERM, previous)
 
 
+def _close_mlflow_database(uri: str) -> None:
+    """Close the connections MLflow keeps open to the database at ``uri``.
+
+    MLflow's tracking and model registry stores each keep one SQLAlchemy engine per database for the
+    life of the process. The engine's pooled connections hold a SQLite file open, and Windows can't
+    delete an open file.
+
+    Args:
+        uri: The tracking URI, such as ``sqlite:///path/to/mlflow.db``.
+    """
+    from mlflow.store.model_registry.sqlalchemy_store import SqlAlchemyStore as RegistryStore
+    from mlflow.store.tracking.sqlalchemy_store import SqlAlchemyStore as TrackingStore
+
+    for store in (TrackingStore, RegistryStore):
+        engine = getattr(store, "_engine_map", {}).pop(uri, None)
+        if engine is not None:
+            engine.dispose()
+
+
 class MLFlowTracker:
     """MLFlow experiment tracker.
 
@@ -525,8 +544,11 @@ class MLFlowTracker:
         # Configure tracking URI
         effective_uri = tracking_uri or os.environ.get("MLFLOW_TRACKING_URI")
         if isinstance(effective_uri, str) and effective_uri.strip().lower() == "ephemeral":
-            self._ephemeral_tracking_dir = tempfile.TemporaryDirectory(prefix="instanovo-mlflow-")
+            # If a file is still open, Windows refuses to delete it. Leaving the directory behind
+            # then is better than failing a run that has finished.
+            self._ephemeral_tracking_dir = tempfile.TemporaryDirectory(prefix="instanovo-mlflow-", ignore_cleanup_errors=True)
             effective_uri = f"sqlite:///{self._ephemeral_tracking_dir.name}/mlflow.db"
+            self._ephemeral_tracking_uri = effective_uri
             logger.info(f"MLFlow tracking URI set to ephemeral local store: {effective_uri}")
 
         if not effective_uri:
@@ -1170,6 +1192,7 @@ class MLFlowTracker:
             raise ValueError(f"MLflow run status must be one of {RUN_STATUSES}, got {status!r}")
         self._mlflow.end_run(status=status)
         if self._ephemeral_tracking_dir is not None:
+            _close_mlflow_database(self._ephemeral_tracking_uri)
             self._ephemeral_tracking_dir.cleanup()
             self._ephemeral_tracking_dir = None
         logger.info(f"MLFlow run ended: {self.run_id} ({status})")
