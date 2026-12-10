@@ -81,7 +81,26 @@ jobs:
             echo "::endgroup::"
           done
 
+      # The test resources are a Zenodo record of about 275 MB. The script skips the download when
+      # tests/instanovo_test_resources holds the record it names, so restoring that folder from the cache
+      # avoids it. The key changes with the script, and so with its record ID. The folder is saved before
+      # the tests run, so nothing they write into it is cached.
+      - name: Restore the test resources
+        id: test-resources
+        uses: actions/cache/restore@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: test-resources-${{ runner.os }}-${{ hashFiles('instanovo/scripts/get_zenodo_record.py') }}
+
+      - name: Download the test resources
+        run: uv run python -m instanovo.scripts.get_zenodo_record
+
+      - name: Save the test resources
+        if: steps.test-resources.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: tests/instanovo_test_resources
+          key: ${{ steps.test-resources.outputs.cache-primary-key }}
+
       - name: Tests
-        run: |
-          uv run python -m instanovo.scripts.get_zenodo_record
-          uv run pytest -q --random-order -p no:cacheprovider
+        run: uv run pytest -q --random-order -p no:cacheprovider
