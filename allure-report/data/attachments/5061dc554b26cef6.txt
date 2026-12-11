@@ -1,0 +1,1 @@
+INFO     instanovo.utils.s3:s3.py:94 Downloading bucket/source.txt to /tmp/tmpz9pjw9oy/source.txt

@@ -1,1 +1,0 @@
-INFO     instanovo.utils.s3:s3.py:94 Uploading /tmp/tmpt1izqm0o/model.ckpt to bucket/run/model.ckpt

@@ -1,4 +1,0 @@
-INFO     instanovo.common.trainer:trainer.py:1580 Downloading checkpoint files from s3://bucket/run/accelerator_state/latest to /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state
-INFO     instanovo.common.trainer:trainer.py:1584 Found 3 files
-INFO     instanovo.common.trainer:trainer.py:1594 Received checkpoint path: /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state
-INFO     instanovo.common.trainer:trainer.py:1604 Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state

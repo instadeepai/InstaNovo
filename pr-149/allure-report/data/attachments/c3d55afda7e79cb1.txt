@@ -1,1 +1,0 @@
-[12/11/26 19:11:22] INFO     Zip file at url https://zenodo.org/records/25012920/files/test.zip downloaded to /tmp/pytest-of-root/pytest-0/test_get_zenodo_success0/test.zip.  

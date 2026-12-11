@@ -1,0 +1,4 @@
+INFO     instanovo.utils.file_downloader:file_downloader.py:63 Downloading model model-v1 from https://example.com/model.ckpt
+WARNING  instanovo.utils.file_downloader:file_downloader.py:135 Downloading model model-v1 got 503 Error; retrying in 2s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:135 Downloading model model-v1 got 503 Error; retrying in 4s
+INFO     instanovo.utils.file_downloader:file_downloader.py:104 Cached model model-v1 at /tmp/pytest-of-root/pytest-0/test_transient_errors_are_retr1/model.ckpt

@@ -1,1 +1,0 @@
-WARNING  instanovo.utils.data_handler:data_handler.py:694 Unknown filetype of /tmp/pytest-of-root/pytest-0/test_custom_load_fn_returning_0/skipped.bin. Skipping.

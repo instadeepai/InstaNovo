@@ -1,0 +1,5 @@
+[12/11/26 20:11:49] WARNING  Scan number column not found. Identifying spectra by their position in the file.                                                                  
+                    WARNING  2 of 4 spectra have no precursor charge and will be skipped. InstaNovo needs the charge of each precursor, which data-dependent acquisition (DDA) 
+                             records. Data-independent acquisition (DIA) data has none and is not supported. See                                                               
+                             https://instadeepai.github.io/InstaNovo/how-to/using_custom_datasets/#what-each-spectrum-needs                                                    
+                    WARNING  1 of 4 spectra have a precursor charge outside 1 to 10 and will be skipped.                                                                       

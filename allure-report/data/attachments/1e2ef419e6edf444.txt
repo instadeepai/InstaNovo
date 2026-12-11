@@ -1,3 +1,0 @@
-[12/11/26 10:21:45] WARNING  Prediction [UNIMOD:1] has N-terminal modification tokens but no residue; reporting it as no prediction.                                           
-                    WARNING  Prediction [UNIMOD:5][UNIMOD:385] has N-terminal modification tokens but no residue; reporting it as no prediction.                               
-                    WARNING  Prediction [UNIMOD:1] has N-terminal modification tokens but no residue; reporting it as no prediction.                                           

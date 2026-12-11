@@ -1,5 +1,0 @@
-[12/11/26 09:44:51] INFO     83 targets scored, 0 skipped for tokens outside the vocabulary                                                                                    
-                    INFO     3 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_recall_decides_with_enoug0/out.yaml; per-residue report:                       
-                             /tmp/pytest-of-root/pytest-0/test_recall_decides_with_enoug0/eval_per_residue.csv                                                                 
-                    INFO     newly suppressed: ['Q[UNIMOD:7]']                                                                                                                 
-                    INFO     no longer suppressed: ['C[UNIMOD:4]']                                                                                                             

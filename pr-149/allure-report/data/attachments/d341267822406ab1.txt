@@ -1,2 +1,0 @@
-[12/11/26 18:43:55] WARNING  1 rows have a different value in 'Scan number' than in 'scan_number'. These rows keep 'scan_number'.                                              
-                    INFO     Column 'Scan number' maps onto the existing column 'scan_number', so it fills that column's missing values.                                       

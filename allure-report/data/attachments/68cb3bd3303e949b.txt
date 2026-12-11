@@ -1,0 +1,1 @@
+[12/11/26 20:13:29] INFO     Uploading /tmp/tmpkvt9o891/model.ckpt to bucket/run/model.ckpt                                                                                    

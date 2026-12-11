@@ -1,0 +1,313 @@
+INFO     instanovo.utils.device_handler:device_handler.py:272 Mixed precision: no
+INFO     instanovo.common.predictor:predictor.py:578 Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]
+INFO     instanovo.common.predictor:predictor.py:579 Torch version: 2.14.1+cpu
+INFO     instanovo.common.predictor:predictor.py:580 CUDA version: None
+INFO     instanovo.common.predictor:predictor.py:581 Predicting with 1 devices
+INFO     instanovo.common.predictor:predictor.py:582 Per-device batch size: 32
+INFO     instanovo.common.predictor:predictor.py:584 Using device: cpu
+INFO     instanovo.common.predictor:predictor.py:204 Seeded with 42
+INFO     instanovo.common.predictor:predictor.py:207 Config:
+suppress_only_known_residues: true
+suppressed_residues:
+- (+25.98)
+- E[UNIMOD:299]
+- N[UNIMOD:170]
+- R[UNIMOD:188]
+- S[UNIMOD:5]
+- U
+- Y[UNIMOD:275]
+- '[UNIMOD:403]'
+residue_remapping:
+  R(+28.0313): R[UNIMOD:36]
+  K(+28.0313): K[UNIMOD:36]
+  K(+14.01565): K[UNIMOD:34]
+  R(+14.01565): R[UNIMOD:34]
+  K(+42.010565): K[UNIMOD:1]
+  K(+42.04695): K[UNIMOD:37]
+  T(+79.966331): T[UNIMOD:21]
+  H(+79.966331): H[UNIMOD:21]
+  D(+79.966331): D[UNIMOD:21]
+  K(+144.102063): K[UNIMOD:214]
+  (+43.005814): '[UNIMOD:5]'
+  E(-18.010565): E[UNIMOD:27]
+  K(+100.016044): K[UNIMOD:64]
+  K(+27.994915): K[UNIMOD:122]
+  K(+86.000394): K[UNIMOD:747]
+  Y(+28.990164): Y[UNIMOD:275]
+  K(+68.026215): K[UNIMOD:1363]
+  (+57.021464): '[UNIMOD:4]'
+  Q(-17.026549): Q[UNIMOD:28]
+  (+44.017274): '[UNIMOD:1372]'
+  C(-33.987721): C[UNIMOD:368]
+  C(+209.018035): C[UNIMOD:893]
+  (+58.005479): '[UNIMOD:6]'
+  K(+43.005814): K[UNIMOD:5]
+  C(+75.998285): C[UNIMOD:303]
+  Y(+15.994915): Y[UNIMOD:35]
+  S(-15.994915): S[UNIMOD:447]
+  W(+31.989829): W[UNIMOD:425]
+  (+12.0): '[UNIMOD:1009]'
+  (+40.0313): '[UNIMOD:256]'
+  (+42.010565): '[UNIMOD:1]'
+  S(+44.008456): S[UNIMOD:327]
+  N(-17.026549): N[UNIMOD:385]
+  H(+57.021464): H[UNIMOD:4]
+  N(+2.988261): N[UNIMOD:170]
+  E(+52.911464): E[UNIMOD:1870]
+  M(+57.021464): M[UNIMOD:4]
+  E(+43.989829): E[UNIMOD:299]
+  (+27.994915): '[UNIMOD:122]'
+  (+41.026549): '[UNIMOD:141]'
+  C(+39.994915): C[UNIMOD:26]
+  (+59.036279): '[UNIMOD:59]'
+  C(-33.003705): C[UNIMOD:382]
+  K(+43.989829): K[UNIMOD:299]
+  (+58.041865): '[UNIMOD:1312]'
+  D(+52.911464): D[UNIMOD:1870]
+  C(+210.00205): C[UNIMOD:894]
+  E(+14.01565): E[UNIMOD:34]
+  D(-18.010565): D[UNIMOD:23]
+  E(+53.919289): E[UNIMOD:952]
+  C(+58.005479): C[UNIMOD:6]
+  (+26.01565): '[UNIMOD:254]'
+  R(+0.984016): R[UNIMOD:7]
+  W(+15.994915): W[UNIMOD:35]
+  E(+15.010899): E[UNIMOD:1385]
+  S(+27.994915): S[UNIMOD:122]
+  D(+53.919289): D[UNIMOD:952]
+  D(-15.994915): D[UNIMOD:447]
+  D(+43.989829): D[UNIMOD:299]
+  W(+3.994915): W[UNIMOD:351]
+  T(-15.994915): T[UNIMOD:447]
+  E(+57.021464): E[UNIMOD:4]
+  P(+18.010565): P[UNIMOD:1922]
+  S(+42.010565): S[UNIMOD:1]
+  S(-15.010899): S[UNIMOD:403]
+  A(+42.04695): A[UNIMOD:37]
+  M(-89.02992): M[UNIMOD:766]
+  S(-17.026549): S[UNIMOD:385]
+  T(-17.026549): T[UNIMOD:385]
+  S(+59.019355): S[UNIMOD:472]
+  (-15.010899): '[UNIMOD:403]'
+  P(+31.989829): P[UNIMOD:425]
+  L(+31.989829): L[UNIMOD:425]
+  Y(+44.985078): Y[UNIMOD:354]
+  T(+59.019355): T[UNIMOD:472]
+  E(+23.958063): E[UNIMOD:1910]
+  C(+305.068156): C[UNIMOD:55]
+  D(+23.958063): D[UNIMOD:1910]
+  T(-18.010565): T[UNIMOD:23]
+  S(+43.005814): S[UNIMOD:5]
+  C(+58.041865): C[UNIMOD:1312]
+  P(+15.994915): P[UNIMOD:35]
+  F(+15.994915): F[UNIMOD:35]
+  D(+57.021464): D[UNIMOD:4]
+  E(-0.979006): E[UNIMOD:1827]
+  E(+21.981943): E[UNIMOD:30]
+  M(+43.005814): M[UNIMOD:5]
+  S(+79.966331): S[UNIMOD:21]
+  H(+58.041865): H[UNIMOD:1312]
+  N(+203.079373): N[UNIMOD:43]
+  C(+119.004099): C[UNIMOD:312]
+  K(+56.026215): K[UNIMOD:58]
+  K(+226.077598): K[UNIMOD:3]
+  Y(+79.966331): Y[UNIMOD:21]
+  M(ox): M[UNIMOD:35]
+  M(+15.99): M[UNIMOD:35]
+  S(p): S[UNIMOD:21]
+  T(p): T[UNIMOD:21]
+  Y(p): Y[UNIMOD:21]
+  S(+79.97): S[UNIMOD:21]
+  T(+79.97): T[UNIMOD:21]
+  Y(+79.97): Y[UNIMOD:21]
+  Q(+0.98): Q[UNIMOD:7]
+  N(+0.98): N[UNIMOD:7]
+  Q(+.98): Q[UNIMOD:7]
+  N(+.98): N[UNIMOD:7]
+  C(+57.02): C[UNIMOD:4]
+  (+42.01): '[UNIMOD:1]'
+  (+43.01): '[UNIMOD:5]'
+  (-17.03): '[UNIMOD:385]'
+data_path: tests/instanovo_test_resources/example_data/test_sample.mgf
+instanovo_model: tests/instanovo_test_resources/model.ckpt
+instanovo_plus_model: tests/instanovo_test_resources/instanovoplus/model_latest.ckpt
+ensemble_models: []
+output_path: /tmp/pytest-of-root/pytest-0/test_preds_with_beam0/test_sample_preds.csv
+knapsack_path: /__w/InstaNovo/InstaNovo/tests/instanovo_test_resources/example_knapsack
+result_file_path: null
+denovo: false
+max_length: 6
+max_charge: 3
+isotope_error_range:
+- 0
+- 2
+precursor_tolerance_ppm: 20
+residue_ind_mass_threshold: 20
+residue_ind_mass_units: ppm
+residue_cum_mass_threshold: 0.5
+residue_cum_mass_units: da
+subset: 1
+centroid_profile_spectra: true
+num_beams: 5
+use_knapsack: false
+save_all_predictions: true
+save_encoder_outputs: false
+encoder_output_path: null
+encoder_output_reduction: mean
+use_kv_cache: true
+refine: null
+refinement_path: null
+prediction_refine_col: predictions_tokenised
+prediction_confidence_col: log_probs
+refinement_id_col: spectrum_id
+dataset_id_col: spectrum_id
+refine_all: false
+refine_threshold: 0.9
+prediction_tokenised_col: predictions_tokenised
+prediction_col: predictions
+log_probs_col: log_probs
+token_log_probs_col: token_log_probs
+num_workers: 4
+seed: 42
+dataloader_start_method: null
+batch_size: 32
+device: auto
+precision: fp16
+force_cpu: true
+mps: false
+force_fp32: false
+timeout: 3600
+pin_memory: false
+prefetch_factor: null
+mlflow_enabled: true
+mlflow_tracking_uri: ephemeral
+mlflow_experiment_name: null
+mlflow_workspace: null
+mlflow_log_system_metrics: true
+mlflow_log_evaluations: true
+mlflow_eval_log_artifacts: true
+log_interval: 50
+filter_precursor_ppm: 20
+filter_confidence: 0.0001
+filter_fdr_threshold:
+- 0.01
+- 0.05
+report_precision_at_coverage:
+- 0.5
+- 0.9
+fragment_tolerance_ppm: 20
+column_map:
+  Modified sequence: modified_sequence
+  MS/MS m/z: precursor_mz
+  Mass: precursor_mass
+  Charge: precursor_charge
+  Mass values: mz_array
+  Mass spectrum: mz_array
+  Intensity: intensity_array
+  Raw intensity spectrum: intensity_array
+  Scan number: scan_number
+index_columns:
+- id
+- experiment_name
+- evidence_index
+- scan_number
+- spectrum_id
+- global_index
+- spectrum_index
+- file_index
+- sample
+- file
+- index
+- fileno
+- precursor_mz
+- precursor_charge
+
+INFO     instanovo.common.tracking:tracking.py:552 MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-ek2k7str/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:561 MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-ek2k7str/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:581 MLFlow workspace set to instanovo
+INFO     mlflow.store.db.utils:utils.py:88 Creating initial MLflow database tables...
+INFO     mlflow.store.db.utils:utils.py:295 Updating database tables
+INFO     instanovo.common.tracking:tracking.py:596 MLFlow system metrics logging enabled
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:215 Skip logging GPU metrics. Set logger level to DEBUG for more details.
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:114 Started monitoring system metrics.
+INFO     instanovo.common.tracking:tracking.py:625 MLFlow run started: instanovo_predict_26_12_11_20_47 (ID: 9911c05b16734c89a44f8d947ffdeaec)
+INFO     instanovo.common.predictor:predictor.py:230 Loading model...
+INFO     instanovo.transformer.predict:predict.py:79 Loading InstaNovo model tests/instanovo_test_resources/model.ckpt
+INFO     instanovo.common.predictor:predictor.py:234 Model loaded.
+INFO     instanovo.common.predictor:predictor.py:238 Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}
+INFO     instanovo.common.predictor:predictor.py:242 Loading dataset...
+INFO     instanovo.common.predictor:predictor.py:400 Loading data from tests/instanovo_test_resources/example_data/test_sample.mgf
+INFO     instanovo.common.predictor:predictor.py:245 Data loaded: 1 test samples.
+INFO     instanovo.common.predictor:predictor.py:255 Data loader built.
+INFO     instanovo.common.predictor:predictor.py:544 Sample batch:
+INFO     instanovo.common.predictor:predictor.py:553  - spectra: torch.float32, torch.Size([1, 3, 2])
+INFO     instanovo.common.predictor:predictor.py:553  - precursors: torch.float32, torch.Size([1, 3])
+INFO     instanovo.common.predictor:predictor.py:553  - spectra_mask: torch.bool, torch.Size([1, 3])
+INFO     instanovo.common.predictor:predictor.py:553  - peptides: torch.int64, torch.Size([1, 5])
+INFO     instanovo.common.predictor:predictor.py:553  - peptides_mask: torch.bool, torch.Size([1, 5])
+INFO     instanovo.common.predictor:predictor.py:553  - prediction_id: <class 'list'>, 1
+INFO     instanovo.common.predictor:predictor.py:553  - group: <class 'list'>, 1
+INFO     instanovo.common.predictor:predictor.py:260 Initializing decoder.
+INFO     instanovo.transformer.predict:predict.py:168 Using Beam Search with 5 beam(s)
+INFO     instanovo.common.predictor:predictor.py:263 Initializing metrics.
+INFO     instanovo.common.predictor:predictor.py:272 Total batches: 1
+INFO     instanovo.common.predictor:predictor.py:635 Predicting...
+INFO     instanovo.common.predictor:predictor.py:640 Batch 0 shape: 1
+INFO     instanovo.common.predictor:predictor.py:675 [Batch 00001/00001] [00:00:00/00:00:00] 0.38 s/step: 
+INFO     instanovo.common.predictor:predictor.py:681 Time taken for tests/instanovo_test_resources/example_data/test_sample.mgf is 0.4 seconds
+INFO     instanovo.common.predictor:predictor.py:683 Prediction complete.
+INFO     instanovo.common.predictor:predictor.py:702 Calculating metrics...
+INFO     instanovo.common.predictor:predictor.py:960 What the spectra can tell apart:
+INFO     instanovo.common.predictor:predictor.py:962   cleavage_coverage           0.66667
+INFO     instanovo.common.predictor:predictor.py:962   fully_determined_rate       0.00000
+INFO     instanovo.common.predictor:predictor.py:962   pep_recall_up_to_ambiguity  0.00000
+INFO     instanovo.common.predictor:predictor.py:1038 Performance:
+INFO     instanovo.common.predictor:predictor.py:1039   aa_er       1.00000
+INFO     instanovo.common.predictor:predictor.py:1040   aa_prec     0.00000
+INFO     instanovo.common.predictor:predictor.py:1041   aa_recall   0.00000
+INFO     instanovo.common.predictor:predictor.py:1042   pep_prec    0.00000
+INFO     instanovo.common.predictor:predictor.py:1043   pep_recall  0.00000
+INFO     instanovo.common.predictor:predictor.py:1044   pep_precision_recall_auc  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_precision_coverage_auc  nan
+INFO     instanovo.common.predictor:predictor.py:1046   aa_precision_coverage_auc  nan
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.50_coverage  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.90_coverage  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   no_prediction_rate  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   precursor_match_rate  1.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_recall_top_1  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_recall_top_3  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_recall_top_5  0.00000
+INFO     instanovo.common.tracking:tracking.py:970 MLFlow evaluation logged for dataset 'predict_evaluation' (1 rows)
+INFO     instanovo.common.predictor:predictor.py:1093 Performance at 1.0% FDR:
+INFO     instanovo.common.predictor:predictor.py:1094   aa_prec     nan
+INFO     instanovo.common.predictor:predictor.py:1095   aa_recall   0.00000
+INFO     instanovo.common.predictor:predictor.py:1096   pep_prec    nan
+INFO     instanovo.common.predictor:predictor.py:1097   pep_recall  0.00000
+INFO     instanovo.common.predictor:predictor.py:1098   confidence  0.13447
+INFO     instanovo.common.predictor:predictor.py:1093 Performance at 5.0% FDR:
+INFO     instanovo.common.predictor:predictor.py:1094   aa_prec     nan
+INFO     instanovo.common.predictor:predictor.py:1095   aa_recall   0.00000
+INFO     instanovo.common.predictor:predictor.py:1096   pep_prec    nan
+INFO     instanovo.common.predictor:predictor.py:1097   pep_recall  0.00000
+INFO     instanovo.common.predictor:predictor.py:1098   confidence  0.13447
+INFO     instanovo.common.predictor:predictor.py:1105 Performance with filtering at 20 ppm delta mass:
+INFO     instanovo.common.predictor:predictor.py:1109   aa_prec     0.00000
+INFO     instanovo.common.predictor:predictor.py:1110   aa_recall   0.00000
+INFO     instanovo.common.predictor:predictor.py:1111   pep_prec    0.00000
+INFO     instanovo.common.predictor:predictor.py:1112   pep_recall  0.00000
+INFO     instanovo.common.predictor:predictor.py:1113 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1115 Metrics calculated on a small number of samples (1), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1122 Performance with filtering confidence < 0.0001
+INFO     instanovo.common.predictor:predictor.py:1126   aa_prec     0.00000
+INFO     instanovo.common.predictor:predictor.py:1127   aa_recall   0.00000
+INFO     instanovo.common.predictor:predictor.py:1128   pep_prec    0.00000
+INFO     instanovo.common.predictor:predictor.py:1129   pep_recall  0.00000
+INFO     instanovo.common.predictor:predictor.py:1130 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1132 Metrics calculated on a small number of samples (1), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1215   ece         0.13447
+INFO     instanovo.common.predictor:predictor.py:1351 Saving precision-coverage curves to /tmp/pytest-of-root/pytest-0/test_preds_with_beam0/test_sample_preds_precision_coverage.csv.
+INFO     instanovo.common.predictor:predictor.py:1364 Saving predictions to /tmp/pytest-of-root/pytest-0/test_preds_with_beam0/test_sample_preds.csv.
+INFO     instanovo.common.predictor:predictor.py:1366 Predictions saved to /tmp/pytest-of-root/pytest-0/test_preds_with_beam0/test_sample_preds.csv
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:191 Stopping system metrics monitoring...
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:197 Successfully terminated system metrics monitoring!
+INFO     instanovo.common.tracking:tracking.py:1198 MLFlow run ended: 9911c05b16734c89a44f8d947ffdeaec (FINISHED)

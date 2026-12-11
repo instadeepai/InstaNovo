@@ -1,3 +1,0 @@
-INFO     instanovo.utils.pretrained:pretrained.py:96 Loading model model-v9 (remote)
-INFO     instanovo.utils.pretrained:pretrained.py:91 Model model-v9 already cached at /tmp/pytest-of-root/pytest-0/test_a_cached_checkpoint_is_lo0/model-v9.ckpt
-INFO     instanovo.utils.pretrained:pretrained.py:96 Loading model model-v9 (remote)
