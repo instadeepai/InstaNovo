@@ -83,6 +83,18 @@ split error. Use the `test` config instead, as above, which doesn't download the
 To train InstaNovo on these files, see the InstaNovo documentation's training guide. The validation and test files can
 also be read one at a time, for example `test/bio_helaqc.parquet`.
 
+## Releases
+
+Each InstaNovo release has a tag, and `main` holds the latest release. A released tag is never moved: a correction gets
+a new tag. Pin a tag, or the commit it points to, to read the same files later.
+
+| Tag | Commit | InstaNovo release |
+|---|---|---|
+| `instanovo-v1.3.0` | `c0f12a4305fed80c3052a76a5c47e35ef6f40091` | 1.3.0, December 2026 |
+
+InstaNovo 1.3.0 reads this commit itself: `dataset/v1.3.0.yaml` pins the peptide registry to it, and
+`make download_v1.3.0_data` downloads the training and validation sets from it.
+
 ## Columns
 
 Every file except the registry has the same 36 columns. The first 30 are the training corpus's columns. They include the
