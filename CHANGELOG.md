@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- pandas is no longer a direct dependency. `MLFlowTracker.log_mlflow_evaluation` and `MLFlowTracker.log_evaluation_dataset` take a polars DataFrame and convert it to pandas only for MLflow, and the trainer writes `splits.csv` with polars. pandas stays installed, since MLflow requires it.
+
 ## [1.3.0] - 2026-12-10
 
 The transformer is retrained on a cleaned corpus and ships with two more seeds that predict as an ensemble, and an alpha InstaNovo+ checkpoint ships beside it. Check these changes before upgrading from 1.2. Each is described in full below.

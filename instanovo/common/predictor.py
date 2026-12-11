@@ -1056,7 +1056,6 @@ class AccelerateDeNovoPredictor(Generic[ModelT], metaclass=ABCMeta):
             self._log_finite_scalars(coverage_aucs | run_scalars, "predict")
 
             if self.config["mlflow_log_evaluations"]:
-                # MLflow evaluation logging takes pandas.
                 eval_df = pl.DataFrame(
                     {
                         "target": targets,
@@ -1066,7 +1065,7 @@ class AccelerateDeNovoPredictor(Generic[ModelT], metaclass=ABCMeta):
                     }
                 )
                 self.tracker.log_mlflow_evaluation(
-                    data=eval_df.to_pandas(),
+                    data=eval_df,
                     dataset_name=str(self.config.get("run_name", "predict_evaluation")),
                     context="predict_evaluation",
                     targets_col="target",
@@ -1194,7 +1193,7 @@ class AccelerateDeNovoPredictor(Generic[ModelT], metaclass=ABCMeta):
                         }
                     )
                     self.tracker.log_mlflow_evaluation(
-                        data=group_eval_df.to_pandas(),
+                        data=group_eval_df,
                         dataset_name=f"{group}_predict_evaluation",
                         context=f"predict_evaluation_{group}",
                         targets_col="target",

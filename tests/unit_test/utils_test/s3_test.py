@@ -3,6 +3,7 @@ import tempfile
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+import polars as pl
 import pytest
 from s3fs.core import S3FileSystem
 
@@ -199,6 +200,18 @@ def test_upload_to_s3_wrapper_saves_a_local_path_in_place(local_handler: Any, tm
 
     assert result == "done"
     assert target.exists()
+
+
+@pytest.mark.parametrize("target", ["s3://bucket/run/splits.csv", "local"])
+def test_upload_to_s3_wrapper_takes_polars_write_csv(s3_handler: Any, tmp_path: Any, target: str) -> None:
+    """A polars frame's `write_csv` is a save function, as the trainer uses it for `splits.csv`."""
+    splits = pl.DataFrame({"sequence": ["PEPTIDE", "ACDEK"], "split": ["train", "valid"]})
+    path = str(tmp_path / "run" / "splits.csv") if target == "local" else target
+
+    s3_handler.upload_to_s3_wrapper(splits.write_csv, path)
+
+    written = path if target == "local" else os.path.join(s3_handler.temp_dir.name, "splits.csv")
+    assert pl.read_csv(written).equals(splits)
 
 
 def test_listdir(s3_handler: Any) -> None:

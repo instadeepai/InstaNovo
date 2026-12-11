@@ -50,11 +50,10 @@ import warnings
 from collections.abc import Collection, Generator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 from urllib.parse import urlsplit, urlunsplit
 
 import numpy as np
-import pandas as pd
 import polars as pl
 import torch.nn as nn
 from omegaconf import DictConfig
@@ -195,12 +194,25 @@ def _to_peptide_string(value: Any) -> str:
                     "non-None string. Check the upstream decoder/predictions_to_df output."
                 )
         return ",".join(str(token) for token in value)
-    try:
-        if pd.isna(value):
-            return ""
-    except (TypeError, ValueError):
-        pass
+    if _is_nan(value):
+        return ""
     return str(value)
+
+
+def _is_nan(value: Any) -> bool:
+    """Return whether ``value`` is a float NaN, a Python float or a numpy floating scalar."""
+    return isinstance(value, (float, np.floating)) and math.isnan(value)
+
+
+def _numeric_values(series: pl.Series) -> pl.Series:
+    """Return ``series`` as Float64, with null for each value that is not a number.
+
+    Strings are parsed after stripping surrounding whitespace, so ``" 2"`` gives 2.0 and
+    ``"abc"`` gives null. A NaN stays NaN.
+    """
+    if series.dtype == pl.String:
+        series = series.str.strip_chars()
+    return series.cast(pl.Float64, strict=False)
 
 
 def _mask_uri_userinfo(uri: str) -> str:
@@ -726,7 +738,7 @@ class MLFlowTracker:
 
     def log_evaluation_dataset(
         self,
-        data: pd.DataFrame,
+        data: pl.DataFrame,
         targets: str,
         predictions: str,
         dataset_name: str,
@@ -737,6 +749,8 @@ class MLFlowTracker:
         Creates an EvaluationDataset that can be used with mlflow.models.evaluate().
 
         See: https://mlflow.org/docs/latest/ml/dataset/#integration-with-mlflow-evaluate
+
+        MLflow datasets are built from pandas, so ``data`` is converted here.
 
         Args:
             data: DataFrame containing features, targets, and predictions
@@ -750,7 +764,7 @@ class MLFlowTracker:
 
             # Create evaluation dataset with predictions specified
             eval_dataset = from_pandas(
-                data,
+                data.to_pandas(),
                 source=self._local_dataset_source(f"evaluation_{dataset_name}"),
                 name=dataset_name,
                 targets=targets,
@@ -894,7 +908,7 @@ class MLFlowTracker:
 
     def log_mlflow_evaluation(
         self,
-        data: pd.DataFrame,
+        data: pl.DataFrame,
         dataset_name: str,
         context: str,
         step: int | None = None,
@@ -908,9 +922,12 @@ class MLFlowTracker:
         """Log an MLflow EvaluationDataset and a bundle of diagnostic artifacts.
 
         Specifically: registers ``data`` as an ``mlflow.data`` dataset for
-        lineage, then calls ``mlflow.models.evaluate`` to produce diagnostic
-        artifacts (confidence histogram, peptide PR curve, top-error CSV,
-        delta-mass distribution).
+        lineage, then builds and logs diagnostic artifacts (confidence
+        histogram, peptide PR curve, top-error CSV, delta-mass distribution).
+
+        ``data`` is a polars frame. Its target and prediction columns may hold
+        strings or token lists, each is joined into one string. Only the
+        dataset registration converts it to pandas, as MLflow requires.
 
         This function does NOT log scalar metrics. The trainer logs validation
         metrics directly under ``eval/...`` and the predictor under
@@ -923,10 +940,10 @@ class MLFlowTracker:
             logger.warning(f"Skipping MLFlow evaluate for '{dataset_name}'; missing columns: {sorted(missing)}")
             return None
 
-        eval_df = data.copy()
-
-        eval_df[targets_col] = eval_df[targets_col].apply(_to_peptide_string)
-        eval_df[predictions_col] = eval_df[predictions_col].apply(_to_peptide_string)
+        eval_df = data.with_columns(
+            pl.Series(column, [_to_peptide_string(value) for value in data[column].to_list()], dtype=pl.String)
+            for column in (targets_col, predictions_col)
+        )
 
         self.log_evaluation_dataset(
             data=eval_df,
@@ -975,7 +992,7 @@ class MLFlowTracker:
 
     def _build_eval_artifacts(
         self,
-        eval_df: pd.DataFrame,
+        eval_df: pl.DataFrame,
         artifacts_dir: str,
         targets_col: str,
         predictions_col: str,
@@ -989,11 +1006,12 @@ class MLFlowTracker:
 
         # Confidence distribution
         if confidence_col and confidence_col in eval_df.columns:
-            confidence_series = pd.to_numeric(eval_df[confidence_col], errors="coerce").dropna()
+            confidence = _numeric_values(eval_df[confidence_col])
+            confidence_series = confidence.drop_nulls().drop_nans()
             if len(confidence_series) > 0:
                 fig = Figure(figsize=(8, 4))
                 ax = fig.subplots()
-                ax.hist(confidence_series, bins=40)
+                ax.hist(confidence_series.to_numpy(), bins=40)
                 ax.set_title("Prediction Confidence Distribution")
                 ax.set_xlabel("confidence")
                 ax.set_ylabel("count")
@@ -1003,18 +1021,18 @@ class MLFlowTracker:
 
                 # The curve needs the run's own matching rule, without a Metrics object there is no
                 # faithful way to say which predictions are correct, so the curve is left out.
-                if len(confidence_series.unique()) > 1 and peptide_metrics is None:
+                if confidence_series.n_unique() > 1 and peptide_metrics is None:
                     logger.debug("No peptide metrics given, skipping the peptide PR curve.")
-                elif len(confidence_series.unique()) > 1 and peptide_metrics is not None:
-                    thresholds = np.linspace(confidence_series.min(), confidence_series.max(), num=20)
+                elif confidence_series.n_unique() > 1 and peptide_metrics is not None:
+                    thresholds = np.linspace(cast(float, confidence_series.min()), cast(float, confidence_series.max()), num=20)
                     recalls: list[float] = []
                     precisions: list[float] = []
-                    preds = eval_df[predictions_col].fillna("").astype(str).tolist()
-                    targs = eval_df[targets_col].fillna("").astype(str).tolist()
+                    preds = eval_df[predictions_col].cast(pl.String).fill_null("").to_list()
+                    targs = eval_df[targets_col].cast(pl.String).fill_null("").to_list()
                     # One confidence per row, NaN where a row has none. `confidence_series` drops
                     # those rows and so doesn't line up with the predictions, a threshold never keeps
                     # a NaN, as in compute_precision_recall.
-                    conf = pd.to_numeric(eval_df[confidence_col], errors="coerce").to_numpy(dtype=float)
+                    conf = confidence.fill_null(float("nan")).to_numpy()
                     for threshold in thresholds:
                         _, _, pep_recall, pep_prec = peptide_metrics.compute_precision_recall(
                             targs,
@@ -1037,11 +1055,11 @@ class MLFlowTracker:
 
         # Delta mass diagnostics
         if delta_mass_col in eval_df.columns:
-            delta_mass_ppm = pd.to_numeric(eval_df[delta_mass_col], errors="coerce").dropna()
+            delta_mass_ppm = _numeric_values(eval_df[delta_mass_col]).drop_nulls().drop_nans()
             if len(delta_mass_ppm) > 0:
                 fig = Figure(figsize=(8, 4))
                 ax = fig.subplots()
-                ax.hist(delta_mass_ppm, bins=80)
+                ax.hist(delta_mass_ppm.to_numpy(), bins=80)
                 ax.set_title("Delta Mass Distribution (ppm)")
                 ax.set_xlabel("delta_mass_ppm")
                 ax.set_ylabel("count")
@@ -1050,10 +1068,10 @@ class MLFlowTracker:
                 out["delta_mass_distribution"] = delta_mass_path
 
         # Top error samples
-        mismatch_df = eval_df[eval_df[predictions_col] != eval_df[targets_col]].head(100)
-        if len(mismatch_df) > 0:
+        mismatch_df = eval_df.filter(pl.col(predictions_col).ne_missing(pl.col(targets_col))).head(100)
+        if mismatch_df.height > 0:
             mismatch_path = os.path.join(artifacts_dir, "top_error_samples.csv")
-            mismatch_df.to_csv(mismatch_path, index=False)
+            mismatch_df.write_csv(mismatch_path)
             out["top_error_samples"] = mismatch_path
 
     def log_evaluation_tables(self, tables: Mapping[str, pl.DataFrame], prefix: str, step: int | None = None) -> None:
