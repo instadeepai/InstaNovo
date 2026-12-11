@@ -1,1 +1,0 @@
-[12/11/26 08:39:11] INFO     Mixed precision: fp16                                                                                                                             

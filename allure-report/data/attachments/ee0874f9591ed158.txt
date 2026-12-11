@@ -1,1 +1,0 @@
-[12/11/26 05:13:10] INFO     Column 'Scan number' maps onto the existing column 'scan_number', so it fills that column's missing values.                                       

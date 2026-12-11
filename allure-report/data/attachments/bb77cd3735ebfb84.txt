@@ -1,1 +1,0 @@
-[12/11/26 04:51:48] INFO     Reading config from '/__w/InstaNovo/InstaNovo/instanovo/configs/inference' with name 'instanovo_with_refinement'.                                 

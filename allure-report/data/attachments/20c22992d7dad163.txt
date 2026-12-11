@@ -1,0 +1,3 @@
+[12/11/26 09:13:33] WARNING  Unknown type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet unsupported: Boolean                                      
+                    WARNING  Unknown list inner type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet list_unsupported: Boolean                      
+                    WARNING  Unknown array inner type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet array_unsupported: Boolean                    

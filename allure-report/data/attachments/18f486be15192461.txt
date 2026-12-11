@@ -1,4 +1,0 @@
-[12/11/26 05:13:45] INFO     What the spectra can tell apart:                                                                                                                  
-                    INFO       cleavage_coverage           0.92857                                                                                                             
-                    INFO       fully_determined_rate       0.50000                                                                                                             
-                    INFO       pep_recall_up_to_ambiguity  1.00000                                                                                                             

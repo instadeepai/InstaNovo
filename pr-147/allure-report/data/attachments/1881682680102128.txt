@@ -1,2 +1,0 @@
-                    INFO     Creating s3fs.core.S3FileSystem, Endpoint: http://minio:9000                                                                                      
-                    INFO     Created s3fs.core.S3FileSystem                                                                                                                    

@@ -1,1 +1,0 @@
-                    INFO     Uploading /tmp/tmprwh9o__g/model.ckpt to bucket/run/model.ckpt                                                                                    

@@ -1,6 +1,0 @@
-                    INFO     Saved registry (40 peptides) to /tmp/pytest-of-root/pytest-0/test_stratify_command_writes_r0/registry/peptide_registry.parquet                    
-                    INFO     Loading registry from /tmp/pytest-of-root/pytest-0/test_stratify_command_writes_r0/out/peptide_registry.parquet                                   
-                    INFO     Loaded registry with 40 peptides                                                                                                                  
-                    INFO       train: 36 peptides                                                                                                                              
-                    INFO       test: 2 peptides                                                                                                                                
-                    INFO       valid: 2 peptides                                                                                                                               

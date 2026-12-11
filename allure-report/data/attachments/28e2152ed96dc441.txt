@@ -1,0 +1,2 @@
+INFO     instanovo.common.trainer:trainer.py:1493 Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat1/accelerator_state/epoch_0_step_100
+INFO     instanovo.common.trainer:trainer.py:1540 Removed the local copy of /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat1/accelerator_state/epoch_0_step_100, the bucket keeps it

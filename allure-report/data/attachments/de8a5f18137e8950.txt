@@ -1,1 +1,0 @@
-[12/11/26 05:14:55] WARNING  Received SIGTERM, stopping.                                                                                                                       
