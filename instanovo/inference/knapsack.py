@@ -13,6 +13,7 @@ from instanovo.constants import CARBON_MASS_DELTA
 from instanovo.types import KnapsackChart, MassArray
 from instanovo.types.sequences import Token
 from instanovo.utils.colorlogging import ColorLog
+from instanovo.utils.device_handler import cuda_usable
 
 logger = ColorLog(console, __name__).logger
 
@@ -147,7 +148,7 @@ class Knapsack:
             The knapsack.
         """
         if device is None:
-            device = "cuda" if torch.cuda.is_available() else "cpu"
+            device = "cuda" if cuda_usable() else "cpu"
 
         # Convert the maximum mass to units of the mass scale
         scaled_max_mass = round(max_mass * mass_scale)

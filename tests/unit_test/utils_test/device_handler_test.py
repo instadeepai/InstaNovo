@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from typing import Any
 from unittest.mock import MagicMock, patch
 
@@ -12,6 +13,7 @@ from instanovo.utils.device_handler import (
     build_supports,
     check_device,
     cuda_problem,
+    cuda_usable,
     detect_device,
     get_device_capabilities,
     get_device_config_updates,
@@ -445,6 +447,51 @@ def test_validate_logs_the_problem() -> None:
         validate_and_configure_device(config)
     assert warning.call_args_list[0].args == ("the reason",)
     assert config["force_cpu"] is True
+
+
+@pytest.fixture
+def gpu_without_kernels() -> Iterator[None]:
+    """An RTX 5060 Ti under the CUDA 12.6 build: CUDA is available, but the build has no kernels for the GPU."""
+    with (
+        patch("torch.cuda.is_available", return_value=True),
+        patch("torch.cuda.get_device_capability", return_value=(12, 0)),
+        patch("torch.cuda.get_arch_list", return_value=CU126_ARCHS),
+        patch("torch.cuda.get_device_name", return_value="NVIDIA GeForce RTX 5060 Ti"),
+        patch("torch.backends.mps.is_available", return_value=False),
+    ):
+        yield
+
+
+@pytest.mark.usefixtures("gpu_without_kernels")
+class TestGpuWithoutKernels:
+    """A GPU the build has no kernels for counts as no CUDA, so runs fall back to the CPU instead of crashing.
+
+    On such a GPU `torch.cuda.is_available()` is true and the first kernel fails with "no kernel image is
+    available for execution on the device".
+    """
+
+    def test_cuda_is_not_usable(self) -> None:
+        """Neither the capabilities nor the detected device offer CUDA."""
+        assert not cuda_usable()
+        assert get_device_capabilities() == {"cuda": False, "mps": False}
+        assert detect_device() == "cpu"
+
+    def test_validate_falls_back_to_the_cpu(self) -> None:
+        """`device=auto` logs why the GPU can't be used and sets force_cpu."""
+        config = DictConfig({"device": "auto", "mps": False, "force_cpu": False})
+        with patch.object(device_handler.logger, "warning") as warning:
+            validate_and_configure_device(config)
+        assert "no kernels for the NVIDIA GeForce RTX 5060 Ti" in warning.call_args_list[0].args[0]
+        assert config["force_cpu"] is True
+
+    def test_requested_cuda_fails_with_the_reason(self) -> None:
+        """`device=cuda` fails before the first kernel, naming the GPU and the build to install."""
+        with pytest.raises(RuntimeError, match=r"device=cuda was requested.*no kernels for the NVIDIA GeForce RTX 5060 Ti.*cu130"):
+            apply_requested_device(DictConfig({"device": "cuda"}))
+
+    def test_mixed_precision_is_off(self) -> None:
+        """Without a usable GPU the run is fp32, even before force_cpu is set."""
+        assert mixed_precision(DictConfig({"precision": "fp16", "force_cpu": False})) == "no"
 
 
 class TestMixedPrecision:

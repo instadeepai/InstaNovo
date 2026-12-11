@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import numpy as np
 import pytest
 import torch
@@ -72,6 +74,20 @@ def build(residue_masses: dict[str, float], max_mass: float = 400.0, max_isotope
         max_isotope=max_isotope,
         device=device,
     )
+
+
+def test_default_device_skips_a_gpu_without_kernels() -> None:
+    """Without a device, the chart is built on the CPU when CUDA is available but the build can't run on the GPU."""
+    residue_masses = VOCABULARIES["residues only"]
+    with patch("torch.cuda.is_available", return_value=True), patch("instanovo.inference.knapsack.cuda_usable", return_value=False):
+        knapsack = Knapsack.construct_knapsack(
+            residue_masses=residue_masses,
+            residue_indices={residue: index for index, residue in enumerate(residue_masses)},
+            max_mass=400.0,
+            mass_scale=MASS_SCALE,
+            max_isotope=1,
+        )
+    assert np.array_equal(knapsack.chart, build(residue_masses).chart)
 
 
 @pytest.mark.parametrize("device", DEVICES)
