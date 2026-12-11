@@ -38,7 +38,6 @@ dependencies = [
     "nvidia-ml-py>=11.5.0",
     "numpy>=2.0.2",
     "omegaconf>=2.3.0",
-    "pandas>=2.2.3",
     "polars>=1.36.1",
     "psims>=1.4.0",
     "pubchempy>=1.0.4",

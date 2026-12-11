@@ -115,6 +115,22 @@ def test_grouped_fdr_metrics_are_saved_without_mlflow_evaluations() -> None:
     assert results["human_pep_recall_at_0.050_fdr"] == [0.33]
 
 
+def test_mlflow_evaluations_get_polars_frames() -> None:
+    """The overall and per-group evaluation tables reach `log_mlflow_evaluation` as polars frames."""
+    tracker = MagicMock()
+    predictor = _make_predictor({"mlflow_log_evaluations": True, "filter_fdr_threshold": None}, tracker=tracker)
+
+    predictor.calculate_metrics(_make_grouped_predictions())
+
+    calls = tracker.log_mlflow_evaluation.call_args_list
+    assert [call.kwargs["context"] for call in calls] == ["predict_evaluation", "predict_evaluation_human"]
+    for call in calls:
+        data = call.kwargs["data"]
+        assert isinstance(data, pl.DataFrame)
+        assert data["target"].to_list() == ["PEPTIDE", "PEPTIDER"]
+        assert data["confidence"].to_list() == pytest.approx(np.exp([-0.1, -0.2]).tolist())
+
+
 def test_precision_coverage_auc_is_logged_overall_and_per_group() -> None:
     """The precision-coverage AUC goes to the tracker and results, the curves become one table and one plot."""
     tracker = MagicMock()

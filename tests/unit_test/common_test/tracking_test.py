@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 # attribute) so TestLogModel patches the same object the production code resolves.
 # Otherwise the patch target is order-dependent and `log_model` leaks through.
 import mlflow.pytorch
+import numpy as np
 import pandas as pd
 import polars as pl
 import pytest
@@ -22,6 +23,7 @@ from instanovo.common.tracking import (
     _apply_author_mlflow_token,
     _apply_mlflow_env_defaults,
     _mask_uri_userinfo,
+    _numeric_values,
     _silence_mlflow_int_schema_warning,
     _to_peptide_string,
     create_tracker,
@@ -279,7 +281,7 @@ class TestMLFlowTracker:
         mock_start_run.return_value = mock_run
 
         tracker = MLFlowTracker(run_name="test_run")
-        data = pd.DataFrame(
+        data = pl.DataFrame(
             {
                 "target": ["PEPTIDE", "AAAA"],
                 "prediction": ["PEPTIDE", "AAAB"],
@@ -321,16 +323,17 @@ class TestMLFlowTracker:
         mock_start_run.return_value = mock_run
 
         tracker = MLFlowTracker(run_name="test_run")
-        data = pd.DataFrame(
+        data = pl.DataFrame(
             {
                 "target": [["N", "H", "G", "M", "H", "F", "R"], "PEPTIDE"],
                 "prediction": [["N", "H", "M[UNIMOD:35]", "G"], "PEPTIDQ"],
-            }
+            },
+            schema={"target": pl.Object, "prediction": pl.Object},
         )
 
-        captured: dict[str, pd.DataFrame] = {}
+        captured: dict[str, pl.DataFrame] = {}
 
-        def _capture(self: MLFlowTracker, data: pd.DataFrame, **_: object) -> None:
+        def _capture(self: MLFlowTracker, data: pl.DataFrame, **_: object) -> None:
             captured["df"] = data
 
         with (
@@ -345,8 +348,42 @@ class TestMLFlowTracker:
             )
 
         passed_df = captured["df"]
-        assert passed_df["target"].tolist() == ["N,H,G,M,H,F,R", "PEPTIDE"]
-        assert passed_df["prediction"].tolist() == ["N,H,M[UNIMOD:35],G", "PEPTIDQ"]
+        assert passed_df["target"].to_list() == ["N,H,G,M,H,F,R", "PEPTIDE"]
+        assert passed_df["prediction"].to_list() == ["N,H,M[UNIMOD:35],G", "PEPTIDQ"]
+
+    @patch("mlflow.set_tracking_uri")
+    @patch("mlflow.set_experiment")
+    @patch("mlflow.start_run")
+    @patch("mlflow.get_tracking_uri")
+    def test_log_mlflow_evaluation_hands_mlflow_a_pandas_frame(
+        self,
+        mock_get_uri: MagicMock,
+        mock_start_run: MagicMock,
+        mock_set_experiment: MagicMock,
+        mock_set_tracking_uri: MagicMock,
+    ) -> None:
+        """A polars frame goes in, and MLflow's `from_pandas` gets the same rows as a pandas frame."""
+        mock_get_uri.return_value = "sqlite:///mlflow.db"
+        mock_run = MagicMock()
+        mock_run.info.run_id = "rid"
+        mock_run.info.experiment_id = "eid"
+        mock_start_run.return_value = mock_run
+
+        tracker = MLFlowTracker(run_name="test_run")
+        tracker._mlflow = MagicMock()
+        data = pl.DataFrame({"target": ["PEPTIDE", "AAAA"], "prediction": ["PEPTIDE", "AAAB"], "confidence": [0.9, 0.2]})
+
+        with patch("mlflow.data.pandas_dataset.from_pandas") as mock_from_pandas:
+            result = tracker.log_mlflow_evaluation(data=data, dataset_name="eval_set", context="predict_evaluation", log_artifacts=False)
+
+        assert result == {"artifacts": {}}
+        mock_from_pandas.assert_called_once()
+        handed = mock_from_pandas.call_args.args[0]
+        assert isinstance(handed, pd.DataFrame)
+        assert handed.to_dict(orient="list") == data.to_dict(as_series=False)
+        assert mock_from_pandas.call_args.kwargs["targets"] == "target"
+        assert mock_from_pandas.call_args.kwargs["predictions"] == "prediction"
+        tracker._mlflow.log_input.assert_called_once_with(mock_from_pandas.return_value, context="predict_evaluation")
 
     @patch("mlflow.set_tracking_uri")
     @patch("mlflow.set_experiment")
@@ -367,7 +404,7 @@ class TestMLFlowTracker:
         mock_start_run.return_value = mock_run
 
         tracker = MLFlowTracker(run_name="test_run")
-        data = pd.DataFrame({"target": ["PEPTIDE"], "prediction": ["PEPTIDQ"]})
+        data = pl.DataFrame({"target": ["PEPTIDE"], "prediction": ["PEPTIDQ"]})
 
         with (
             patch.object(MLFlowTracker, "log_evaluation_dataset"),
@@ -944,6 +981,15 @@ class TestToPeptideString:
         assert _to_peptide_string(None) == ""
         assert _to_peptide_string(float("nan")) == ""
         assert _to_peptide_string(math.nan) == ""
+        assert _to_peptide_string(np.float64("nan")) == ""
+        assert _to_peptide_string(np.float32("nan")) == ""
+
+    def test_other_values_are_stringified(self) -> None:
+        """Numbers that are not NaN, and other objects, become their `str`."""
+        assert _to_peptide_string(1.5) == "1.5"
+        assert _to_peptide_string(np.float32(2.0)) == "2.0"
+        assert _to_peptide_string(7) == "7"
+        assert _to_peptide_string(np.array([1, 2])) == "[1 2]"
 
     def test_list_with_none_tokens_raises(self) -> None:
         """None inside a token list is unexpected and must raise loudly."""
@@ -1307,9 +1353,9 @@ class TestRecallVsTraining:
         assert _mlflow_mock(tracker).log_figure.call_args.args[1] == "figures/predict_recall_vs_training.png"
 
 
-def _artifact_frame() -> pd.DataFrame:
+def _artifact_frame() -> pl.DataFrame:
     """Three scored predictions, one wrong, with distinct confidences."""
-    return pd.DataFrame(
+    return pl.DataFrame(
         {
             "target": ["PEPTIDE", "PEPTIDE", "PEPTIDE"],
             "prediction": ["PEPTIDE", "PEPTLDE", "PEPTIDEK"],
@@ -1318,7 +1364,7 @@ def _artifact_frame() -> pd.DataFrame:
     )
 
 
-def _build_artifacts(tmp_path: Path, data: pd.DataFrame, peptide_metrics: Any) -> dict[str, str]:
+def _build_artifacts(tmp_path: Path, data: pl.DataFrame, peptide_metrics: Any) -> dict[str, str]:
     out: dict[str, str] = {}
     tracker = MLFlowTracker.__new__(MLFlowTracker)
     tracker._build_eval_artifacts(data, str(tmp_path), "target", "prediction", "confidence", "delta_mass_ppm", peptide_metrics, out)
@@ -1345,10 +1391,7 @@ def test_pr_curve_uses_the_run_metrics(tmp_path: Path, extended_residue_set: Res
 
 def test_pr_curve_with_rows_without_a_confidence(tmp_path: Path, extended_residue_set: ResidueSet) -> None:
     """A row with no confidence (NaN) is never kept by a threshold, it must not drop the whole curve."""
-    data = pd.concat(
-        [_artifact_frame(), pd.DataFrame({"target": ["PEPTIDE"], "prediction": [None], "confidence": [float("nan")]})],
-        ignore_index=True,
-    )
+    data = pl.concat([_artifact_frame(), pl.DataFrame({"target": ["PEPTIDE"], "prediction": [None], "confidence": [float("nan")]})])
     metrics = MagicMock(wraps=Metrics(extended_residue_set))
 
     out = _build_artifacts(tmp_path, data, peptide_metrics=metrics)
@@ -1356,3 +1399,62 @@ def test_pr_curve_with_rows_without_a_confidence(tmp_path: Path, extended_residu
     assert "peptide_pr_curve" in out
     targets, _, confidence, _ = metrics.compute_precision_recall.call_args.args
     assert len(confidence) == len(targets) == 4
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        (["0.5", "abc", None, " 2", "1e3", "nan", ""], [0.5, None, None, 2.0, 1000.0, float("nan"), None]),
+        ([0.5, None, float("nan")], [0.5, None, float("nan")]),
+        ([1, 2, None], [1.0, 2.0, None]),
+    ],
+)
+def test_numeric_values_coerce_like_pandas(values: list[Any], expected: list[float | None]) -> None:
+    """A value that is not a number becomes null, a NaN stays NaN, and the rest are floats, as `pd.to_numeric(errors="coerce")` gives."""
+    result = _numeric_values(pl.Series(values))
+
+    assert result.dtype == pl.Float64
+    coerced = pd.to_numeric(pd.Series(values, dtype=object), errors="coerce")
+    for got, want, reference in zip(result.to_list(), expected, coerced.tolist(), strict=True):
+        if want is None:
+            assert got is None
+            assert np.isnan(reference)
+        elif np.isnan(want):
+            assert np.isnan(got)
+            assert np.isnan(reference)
+        else:
+            assert got == want == reference
+
+
+def test_artifacts_skip_values_that_are_not_numbers(tmp_path: Path) -> None:
+    """Strings, None and NaN in the confidence and delta-mass columns are left out of the histograms."""
+    data = pl.DataFrame(
+        {
+            "target": ["PEPTIDE"] * 5,
+            "prediction": ["PEPTIDE", "PEPTLDE", "PEPTIDE", "PEPTIDE", "PEPTIDEK"],
+            "confidence": ["0.9", "0.6", "abc", None, "nan"],
+            "delta_mass_ppm": [1.0, None, float("nan"), -2.0, 3.0],
+        }
+    )
+    with patch("matplotlib.axes.Axes.hist", autospec=True) as hist:
+        out = _build_artifacts(tmp_path, data, peptide_metrics=None)
+
+    assert {"confidence_histogram", "delta_mass_distribution", "top_error_samples"} <= out.keys()
+    plotted = [list(call.args[1]) for call in hist.call_args_list]
+    assert plotted == [[0.9, 0.6], [1.0, -2.0, 3.0]]
+    errors = pl.read_csv(out["top_error_samples"])
+    assert errors["prediction"].to_list() == ["PEPTLDE", "PEPTIDEK"]
+
+
+def test_artifacts_without_numbers_skip_the_histograms(tmp_path: Path) -> None:
+    """A confidence or delta-mass column with no number in it draws no histogram."""
+    data = pl.DataFrame(
+        {
+            "target": ["PEPTIDE", "PEPTIDE"],
+            "prediction": ["PEPTIDE", "PEPTIDE"],
+            "confidence": ["abc", None],
+            "delta_mass_ppm": [float("nan"), None],
+        }
+    )
+
+    assert _build_artifacts(tmp_path, data, peptide_metrics=None) == {}

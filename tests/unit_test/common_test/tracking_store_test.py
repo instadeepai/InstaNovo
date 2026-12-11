@@ -11,7 +11,7 @@ from unittest.mock import patch
 import matplotlib.pyplot as plt
 import mlflow
 import mlflow.tracking._tracking_service.utils as tracking_utils
-import pandas as pd
+import polars as pl
 import pytest
 from datasets import Dataset, IterableDataset
 from mlflow.tracking.client import MlflowClient
@@ -123,7 +123,7 @@ def test_artifacts_reach_the_store(store: str, tmp_path: Path) -> None:
 def test_datasets_are_logged_as_inputs_and_counts(store: str) -> None:
     """Datasets from HuggingFace and evaluation are run inputs, every dataset's size is a metric."""
     data = Dataset.from_dict({"sequence": ["PEPTIDE", "ACDEK"], "precursor_charge": [2, 3]})
-    evaluation = pd.DataFrame({"prediction": ["PEPTIDE", "ACDEK"], "target": ["PEPTIDE", "ACDEF"]})
+    evaluation = pl.DataFrame({"prediction": ["PEPTIDE", "ACDEK"], "target": ["PEPTIDE", "ACDEF"]})
 
     tracker = _tracker(store)
     tracker.log_hf_dataset(data, context="training", name="train_demo", source="data/train.parquet", num_samples=2)

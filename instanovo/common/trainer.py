@@ -19,7 +19,6 @@ from pathlib import Path
 from typing import Any, Generic, TypeVar, cast
 
 import numpy as np
-import pandas as pd
 import polars as pl
 import torch
 import torch.nn as nn
@@ -346,6 +345,19 @@ def split_by_group(targets: list[Any], predictions: list[Any], groups: list[str]
         group_targets.append(target)
         group_predictions.append(prediction)
     return split
+
+
+def peptide_frame(targets: Sequence[Any], predictions: Sequence[Any]) -> pl.DataFrame:
+    """Return targets and predictions as the frame `MLFlowTracker.log_mlflow_evaluation` takes.
+
+    A sequence is a string or a list of residues, and one column can hold both. The columns
+    hold Python objects, so each value is kept as given. `log_mlflow_evaluation` joins each
+    into a string.
+    """
+    return pl.DataFrame(
+        {"target": list(targets), "prediction": list(predictions)},
+        schema={"target": pl.Object, "prediction": pl.Object},
+    )
 
 
 T = TypeVar("T")
@@ -1165,13 +1177,13 @@ class AccelerateDeNovoTrainer(Generic[ModelT], metaclass=ABCMeta):
             if self.accelerator.is_main_process:
                 split_path = os.path.join(self.config["model_save_folder_path"], "splits.csv")
                 os.makedirs(os.path.dirname(split_path), exist_ok=True)
-                splits_df = pd.DataFrame(
+                splits_df = pl.DataFrame(
                     {
                         ANNOTATED_COLUMN: list(train_unique) + list(valid_unique),
                         "split": ["train"] * len(train_unique) + ["valid"] * len(valid_unique),
                     }
                 )
-                self.s3.upload_to_s3_wrapper(splits_df.to_csv, split_path, index=False)
+                self.s3.upload_to_s3_wrapper(splits_df.write_csv, split_path)
                 logger.info(f"Data splits saved to {split_path}")
 
         # Training spectra and peptides per residue, for plotting recall against training data and
@@ -2308,12 +2320,7 @@ class AccelerateDeNovoTrainer(Generic[ModelT], metaclass=ABCMeta):
                     logger.info(f"[VALIDATION] [Epoch {self.epoch:02d}] [Step {self.global_step + 1:06d}] - {name:28s}{value:.3f}")
 
             if self.tracker is not None and self.config["mlflow_log_evaluations"]:
-                overall_eval_df = pd.DataFrame(
-                    {
-                        "target": valid_targets,
-                        "prediction": valid_predictions,
-                    }
-                )
+                overall_eval_df = peptide_frame(valid_targets, valid_predictions)
                 self.tracker.log_mlflow_evaluation(
                     data=overall_eval_df,
                     targets_col="target",
@@ -2357,12 +2364,7 @@ class AccelerateDeNovoTrainer(Generic[ModelT], metaclass=ABCMeta):
                     self._log_finite_scalars(group_scalars, "eval", validation_step, group=group)
 
                     if self.config["mlflow_log_evaluations"]:
-                        eval_df = pd.DataFrame(
-                            {
-                                "target": group_targs,
-                                "prediction": group_preds,
-                            }
-                        )
+                        eval_df = peptide_frame(group_targs, group_preds)
                         self.tracker.log_mlflow_evaluation(
                             data=eval_df,
                             targets_col="target",

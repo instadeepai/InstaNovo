@@ -21,7 +21,6 @@ import matplotlib
 # Insist on Tk: unlike MPLBACKEND, `use` doesn't fall back to Agg when Tk can't open a display.
 matplotlib.use("TkAgg")
 
-import pandas as pd
 import polars as pl
 
 from instanovo.common.tracking import MLFlowTracker, recall_vs_training_figure, substitution_heatmap
@@ -82,7 +81,7 @@ for i, figure in enumerate(figures):
 
 artifacts = {}
 tracker = MLFlowTracker.__new__(MLFlowTracker)
-frame = pd.DataFrame(
+frame = pl.DataFrame(
     {"target": ["PEPTIDE"] * 3, "prediction": ["PEPTIDE", "PEPTLDE", "PEPTIDEK"], "confidence": [0.9, 0.6, 0.2], "delta_mass_ppm": [1.0, -2.0, 30.0]}
 )
 tracker._build_eval_artifacts(frame, out_dir, "target", "prediction", "confidence", "delta_mass_ppm", None, artifacts)
