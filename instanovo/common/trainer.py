@@ -66,7 +66,7 @@ from instanovo.types.sequences import Token
 from instanovo.utils.checkpoint import load_checkpoint, read_model_checkpoint
 from instanovo.utils.colorlogging import ColorLog
 from instanovo.utils.data_handler import SpectrumDataFrame
-from instanovo.utils.device_handler import mixed_precision, validate_and_configure_device
+from instanovo.utils.device_handler import cuda_usable, mixed_precision, validate_and_configure_device
 from instanovo.utils.evaluation_tables import evaluation_tables
 from instanovo.utils.extra_evaluations import run_extra_evaluations
 from instanovo.utils.git_utils import get_dataset_name_from_path, get_user
@@ -554,7 +554,7 @@ class AccelerateDeNovoTrainer(Generic[ModelT], metaclass=ABCMeta):
 
         # Compile before accelerate wraps the model, done here so every trainer subclass gets it.
         # Requires a C compiler in the image.
-        if self.config["compile_model"] and torch.cuda.is_available():
+        if self.config["compile_model"] and cuda_usable():
             compile_mode = self.config["compile_mode"]
             # Inductor's loop reordering after fusion fails to compile these models on some GPUs.
             if "TORCHINDUCTOR_LOOP_ORDERING_AFTER_FUSION" not in os.environ:

@@ -43,6 +43,31 @@ def build_supports(capability: tuple[int, int], arch_list: list[str]) -> bool:
     return False
 
 
+def unsupported_gpu() -> tuple[str, tuple[int, int], list[str]] | None:
+    """The name, compute capability and the build's architectures when PyTorch has no kernels for the GPU, else None.
+
+    Call it only when ``torch.cuda.is_available()``.
+    """
+    try:
+        capability = torch.cuda.get_device_capability(0)
+        arch_list = torch.cuda.get_arch_list()
+        name = torch.cuda.get_device_name(0)
+    except (AssertionError, RuntimeError):
+        return None
+    if arch_list and not build_supports(capability, arch_list):
+        return name, capability, arch_list
+    return None
+
+
+def cuda_usable() -> bool:
+    """Whether PyTorch can run on the NVIDIA GPU: CUDA is available and the build has kernels for the GPU.
+
+    ``torch.cuda.is_available()`` is also true for a GPU the build has no kernels for, such as a Blackwell GPU
+    under a CUDA 12.6 build. The first kernel launched on it fails with "no kernel image is available".
+    """
+    return torch.cuda.is_available() and unsupported_gpu() is None
+
+
 def cuda_problem() -> str | None:
     """Why PyTorch can't use the NVIDIA GPU of this machine, or None when it can or there is none."""
     if not torch.cuda.is_available():
@@ -59,13 +84,9 @@ def cuda_problem() -> str | None:
             f"{torch.version.cuda}, can't use it. The driver may be too old for this build: CUDA 13 builds need driver "
             f"580 or newer, CUDA 12 builds 525 or newer. Install the PyTorch build that matches your driver: {INSTALL_GUIDE}"
         )
-    try:
-        capability = torch.cuda.get_device_capability(0)
-        arch_list = torch.cuda.get_arch_list()
-        name = torch.cuda.get_device_name(0)
-    except (AssertionError, RuntimeError):
-        return None
-    if arch_list and not build_supports(capability, arch_list):
+    unsupported = unsupported_gpu()
+    if unsupported:
+        name, capability, arch_list = unsupported
         return (
             f"PyTorch {torch.__version__} has no kernels for the {name} (compute capability "
             f"{capability[0]}.{capability[1]}); it was built for {', '.join(arch_list)}. Install a build for a newer "
@@ -77,11 +98,13 @@ def cuda_problem() -> str | None:
 def get_device_capabilities() -> dict[str, bool]:
     """Check device capabilities.
 
+    CUDA counts as available only when the PyTorch build has kernels for the GPU, see `cuda_usable`.
+
     Returns:
         Dict containing availability flags for different device types.
     """
     return {
-        "cuda": torch.cuda.is_available(),
+        "cuda": cuda_usable(),
         "mps": torch.backends.mps.is_available(),
     }
 
@@ -196,7 +219,9 @@ def apply_requested_device(config: DictConfig) -> None:
     if device == "auto":
         return
     if device != "cpu" and not get_device_capabilities()[device]:
-        raise RuntimeError(f"device={device} was requested, but {device} is not available on this machine. Use device=auto or cpu.")
+        message = f"device={device} was requested, but {device} is not available on this machine. Use device=auto or cpu."
+        problem = cuda_problem() if device == "cuda" else None
+        raise RuntimeError(f"{message} {problem}" if problem else message)
     apply_device_config(config, device)
 
 
@@ -262,7 +287,7 @@ def mixed_precision(config: DictConfig) -> str:
     if precision not in PRECISIONS:
         raise ValueError(f"precision must be one of {PRECISIONS}, got {precision!r}")
 
-    if precision == "fp32" or not torch.cuda.is_available() or force_cpu:
+    if precision == "fp32" or not cuda_usable() or force_cpu:
         mode = "no"
     elif precision == "bf16" and not torch.cuda.is_bf16_supported():
         logger.warning("bf16 needs an Ampere or newer GPU, which this one is not, using fp16 instead.")
