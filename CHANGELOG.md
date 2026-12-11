@@ -131,7 +131,7 @@ The transformer is retrained on a cleaned corpus and ships with two more seeds t
 - The encoder output reduction `full`, which no decoder implemented, is no longer accepted: `encoder_output_reduction` is `mean`, `max` or `sum`, and a run that saves encoder outputs with any other value stops with a `ValueError` before decoding.
 - Removed the fallback peptide metrics in `MLFlowTracker`, which matched residues by position under the real metric names. Without a `Metrics` object the MLflow evaluation now leaves out the peptide precision–recall curve.
 - Removed support for Python 3.10, which reached end of life in October 2026. The minimum is now Python 3.11.
-- Removed the unused `signalrcore` and `gsutil` dependencies.
+- Removed the unused `signalrcore`, `gsutil` and `boto3` dependencies. `s3fs` brings the `botocore` it needs. Without a `boto3` requirement of its own, pip on Python 3.11 and 3.12 no longer fails to find versions that fit together.
 - Removed the unimplemented `SpectrumDataFrame.load_pointnovo`, `write_pointnovo` and `export_predictions`, which only raised `NotImplementedError`.
 - Removed the `strict` argument of `SpectrumDataFrame.concatenate`, which had no effect.
 - Removed the `save_beams` inference key, which had no effect. Beam columns are written whenever `num_beams` is above 1.
