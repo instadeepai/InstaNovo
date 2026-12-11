@@ -8,25 +8,26 @@
 
 InstaNovo v1.3.0 comes with a retrained model. In short:
 
-- **It predicts 100 residues instead of 30.** Among the new ones are the TMT, TMTpro and iTRAQ labels, the
+- **Beyond the standard residues, it can predict 79 post-translational and induced modifications.**
+  Among the new ones are the TMT, TMTpro and iTRAQ labels, the
   SILAC labels, the GlyGly remnant of ubiquitination, lysine acetylation, succinylation and crotonylation,
   lysine and arginine methylation, citrullination and hydroxyproline. See
   [what v1.3.0 can predict](#what-v130-can-predict).
-- **It learned from more data, and from cleaner data.** It trained on 101.5 million spectra of 4.35 million
-  peptides, up from about 59 million spectra. We [cleaned the data](#training-data) first, and no peptide of
+- **We train on a larger and cleaner dataset.** InstaNovo v1.3.0 trained on 101.5 million spectra of 4.35 million
+  peptides, up from about 59 million spectra. We [cleaned the data](#training-data) first, ensuring no peptide of
   the validation or test sets is in the training data.
-- **It recalls more peptides.** On [our eight test sets](#our-test-sets), peptide recall rises from 0.775 to
+- **It predicts more peptides accurately.** On [our eight test sets](#our-test-sets), peptide recall rises from 0.775 to
   0.794. On ProteoBench's [nine-species benchmark](#proteobench-nine-species) it rises from 0.728 to 0.735,
-  and from 0.422 to 0.500 when I and L are told apart.
-- **Three models can vote.** We trained v1.3.0 three times. As an ensemble, the three recall 0.806 of the
-  test peptides and 0.744 on nine-species. See [three models in one](#three-models-in-one).
-- **InstaNovo+ is retrained too.** It ships as a preliminary checkpoint, `instanovoplus-v1.3.0-alpha`, and
-  refinement is now off unless you [ask for it](../how-to/predicting.md#basic-prediction).
-- **Its residue matching is stricter.** Each residue's mass must agree within 20 ppm, where older releases
-  allowed 0.1 Da. Residues are now also matched from both ends of the peptide, so residue metrics
+  and from 0.422 to 0.500 when I and L are counted as separate residues.
+- **Three models can vote.** We trained three v1.3.0 models. As an ensemble, the three models together predict 80.6% of the
+  test peptides and 74.4% on nine-species. See [three models in one](#three-models-in-one).
+- **InstaNovo+ is retrained too.** We also ship a preliminary checkpoint for our diffusion model, `instanovoplus-v1.3.0-alpha`.
+  Refinement is now off unless you [ask for it](../how-to/predicting.md#basic-prediction).
+- **Its residue matching is stricter.** Each residue's mass must fall within 20 ppm, where older releases
+  allowed 0.1 Da. Residues are now bidirectionally matched, so residue metrics
   [can't be compared](#residue-matching-and-new-metrics) with those of older releases.
 
-The model doesn't win everywhere. It ranks its own predictions less well than v1.2.0 does, so it keeps
+There are clear tradeoffs with this new InstaNovo version. It ranks its own predictions less well than v1.2.0 does, so it keeps
 fewer peptides at 1% FDR. We say more about that [below](#where-v130-is-behind).
 
 ## Getting started
@@ -49,16 +50,14 @@ It runs on a CPU, in Colab or on your own machine.
 
 ## What v1.3.0 can predict
 
-v1.2.0 knew 30 residues: the 20 amino acids, 7 modified residues and 3 N-terminal modifications. v1.3.0
-knows 100: the 20 amino acids, selenocysteine, 64 modified residues and 15 N-terminal modifications. The
-[modifications reference](../reference/modifications.md) lists them all.
+v1.2.0 could decode 30 residues: the 20 amino acids, 7 modified residues and 3 N-terminal modifications. v1.3.0
+can call 100: the 20 amino acids, selenocysteine, 64 modified residues and 15 N-terminal modifications. For an
+extensive list see the [modifications reference](../reference/modifications.md).
 
-The model seldom predicts a few of these residues correctly. Those are suppressed by default: the decoder
+Some of these modifications are predicted with low recall. Those are suppressed by default: the decoder
 never predicts them. The list comes from the model's recall of each residue on held-out spectra, and
 [you can change it or turn it off](../reference/modifications.md#suppressed-residues).
-
-Selenocysteine is suppressed too. None of the held-out spectra contain it, so its recall can't be measured
-yet, and it stays suppressed until it can. To predict it anyway, add `suppression=none` to the
+Selenocysteine is suppressed too. To predict it anyway, add `suppression=none` to the
 `instanovo predict` command, or set your own list.
 
 ## Training data
@@ -71,7 +70,7 @@ and two sets that the [CompOmics](https://www.compomics.com/) group reprocessed:
 PRIDE projects whose raw files were searched again with one pipeline, built for the
 [InstaNovo foundation model](https://www.biorxiv.org/content/10.64898/2026.09.03.747733v2).
 
-Together they hold 169 million spectra. Cleaning removed two in five of them:
+Together they hold 169 million spectra. Cleaning removed 40% of the total:
 
 | Step | Spectra removed | Spectra left |
 | --- | ---: | ---: |
@@ -83,12 +82,12 @@ Together they hold 169 million spectra. Cleaning removed two in five of them:
 | At most 100 spectra per precursor | 40,799,416 | 101,527,329 |
 
 A precursor is one peptide, with its modifications, at one charge. The last step keeps common peptides
-from crowding out the rest.
+from overshadowing the rest.
 
-Every peptide belongs to exactly one of the training, validation and test sets. So a test score measures
+Every peptide is part of only one of the training, validation and test sets. So a test score measures
 how well the model sequences peptides it has never trained on. That wasn't true of the older releases,
-whose training data overlaps their test sets. The [models reference](../reference/models.md) describes the
-data, the cleaning and the splits in detail, and the training guide shows how to
+whose training data overlaps their test sets at the peptide level. The [models reference](../reference/models.md)
+describes the data, the cleaning and the splits in detail, and the training guide shows how to
 [train the same recipe](../how-to/training.md#reproducing-a-released-model).
 
 The training, validation and test data are on Hugging Face, in
@@ -181,10 +180,8 @@ models in memory. [Ensemble of checkpoints](../how-to/predicting.md#ensemble-of-
 
 - **Confidence.** At [1% FDR](../reference/metrics.md#precision-and-recall), v1.2.0 keeps 0.320 of the
   test peptides, v1.3.0 keeps 0.266 and the [ensemble](#three-models-in-one) 0.297. So v1.3.0 recalls more
-  peptides, but its confidence separates right from wrong predictions less well. The peptides v1.2.0 trained
-  on don't explain it: on the 447,810 test spectra whose peptides v1.2.0 never trained on, v1.2.0 keeps 0.315
-  and v1.3.0 0.275.
-- **Calibration peptides.** These synthetic peptides are spiked into many runs to calibrate retention
+  peptides, but its confidence separates right from wrong predictions less well.
+- **Calibration peptides.** In the ProteomeTools datasets, these synthetic peptides are spiked into many runs to calibrate retention
   time. v1.2.0 trained on the peptides of 90% of the spectra in this set, so its 0.918 mostly measures
   how well it remembers peptides it has seen. It says little about how well v1.2.0 sequences new peptides.
   We left these peptides out of v1.3.0's training data, so v1.3.0 meets them for the first time at test,
