@@ -1,0 +1,9 @@
+[12/11/26 19:11:38] INFO     Keeping a moving average of the weights (decay 0.5, every 1 steps)                                                                                
+                    INFO     Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest                                      
+                    INFO     Keeping a moving average of the weights (decay 0.5, every 1 steps)                                                                                
+                    INFO     Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest                                   
+                    INFO     Loaded the moving average of the weights from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest/ema_state.pt      
+                    INFO     Keeping a moving average of the weights (decay 0.5, every 1 steps)                                                                                
+                    INFO     Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest                                   
+                    WARNING  No ema_state.pt in /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest: the moving average restarts from the resumed
+                             weights                                                                                                                                           

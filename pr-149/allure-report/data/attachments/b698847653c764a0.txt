@@ -1,0 +1,11 @@
+INFO     instanovo.common.tracking:tracking.py:152 Applied MLflow env defaults for: MLFLOW_ENABLE_ASYNC_LOGGING
+INFO     instanovo.common.tracking:tracking.py:561 MLFlow tracking URI set to sqlite:////tmp/pytest-of-root/pytest-0/test_close_rejects_a_status_ml0/mlflow.db
+INFO     mlflow.store.db.utils:utils.py:88 Creating initial MLflow database tables...
+INFO     mlflow.store.db.utils:utils.py:295 Updating database tables
+INFO     mlflow.tracking.fluent:fluent.py:210 Experiment with name 'experiment' does not exist. Creating a new experiment.
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:215 Skip logging GPU metrics. Set logger level to DEBUG for more details.
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:114 Started monitoring system metrics.
+INFO     instanovo.common.tracking:tracking.py:625 MLFlow run started: run (ID: 544764459889423894caffba307f696f)
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:191 Stopping system metrics monitoring...
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:197 Successfully terminated system metrics monitoring!
+INFO     instanovo.common.tracking:tracking.py:1198 MLFlow run ended: 544764459889423894caffba307f696f (FINISHED)

@@ -1,0 +1,2 @@
+INFO     instanovo.cli:cli.py:144 Initializing InstaNovo inference.
+INFO     instanovo.utils.cli_utils:cli_utils.py:62 Reading config from '/__w/InstaNovo/InstaNovo/instanovo/configs/inference' with name 'nonexisting'.

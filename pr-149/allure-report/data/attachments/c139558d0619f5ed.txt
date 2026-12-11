@@ -1,0 +1,12 @@
+                    INFO     Checking the training peptides against the peptide registry                                                                                       
+                             /tmp/pytest-of-root/pytest-0/test_unregistered_training_pep0/peptide_registry.parquet...                                                          
+                    INFO     Peptide registry revision n/a (sha256 69791e5ace23): 1 of 2 training peptides are in it, 0 of them in a validation or test split (0.0s).          
+                    WARNING  1 of 2 training peptides are not in the peptide registry /tmp/pytest-of-root/pytest-0/test_unregistered_training_pep0/peptide_registry.parquet,   
+                             e.g. KKKK, so the registry predates this training data. Assign them a split with scripts/splitting/split_labelled_data.py, publish the registry,  
+                             and point `dataset.peptide_registry` at the new revision.                                                                                         
+[12/11/26 19:16:48] INFO     Checking the training peptides against the peptide registry                                                                                       
+                             /tmp/pytest-of-root/pytest-0/test_unregistered_training_pep0/peptide_registry.parquet...                                                          
+                    INFO     Peptide registry revision n/a (sha256 69791e5ace23): 1 of 2 training peptides are in it, 0 of them in a validation or test split (0.0s).          
+                    INFO     Checking the training peptides against the peptide registry                                                                                       
+                             /tmp/pytest-of-root/pytest-0/test_unregistered_training_pep0/peptide_registry.parquet...                                                          
+                    INFO     Peptide registry revision n/a (sha256 69791e5ace23): 1 of 1 training peptides are in it, 0 of them in a validation or test split (0.0s).          

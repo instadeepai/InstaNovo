@@ -1,0 +1,4 @@
+INFO     instanovo.common.trainer:trainer.py:709 Keeping a moving average of the weights (decay 0.5, every 1 steps)
+INFO     instanovo.transformer.train:train.py:131 Saved model to /tmp/pytest-of-root/pytest-0/test_save_model_writes_the_ave0/model_latest.ckpt
+INFO     instanovo.common.trainer:trainer.py:735 Saved the averaged weights to /tmp/pytest-of-root/pytest-0/test_save_model_writes_the_ave0/model_latest_ema.ckpt
+INFO     instanovo.transformer.train:train.py:165 Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_save_model_writes_the_ave0/model_latest.ckpt

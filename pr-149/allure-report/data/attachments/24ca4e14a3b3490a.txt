@@ -1,0 +1,4 @@
+                    INFO     MLFlow tracking URI set to sqlite:///mlflow.db                                                                                                    
+                    INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: test_run (ID: rid)                                                                                                            
+                    INFO     Model logged to MLFlow: model                                                                                                                     

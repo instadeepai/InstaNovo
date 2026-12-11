@@ -1,0 +1,68 @@
+INFO     instanovo.common.predictor:predictor.py:1038 Performance:
+INFO     instanovo.common.predictor:predictor.py:1039   aa_er       0.12000
+INFO     instanovo.common.predictor:predictor.py:1040   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1041   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1042   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1043   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1044   pep_precision_recall_auc  0.34000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_precision_coverage_auc  0.50000
+INFO     instanovo.common.predictor:predictor.py:1046   aa_precision_coverage_auc  0.27273
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.50_coverage  1.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.90_coverage  1.00000
+INFO     instanovo.common.predictor:predictor.py:1046   no_prediction_rate  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   precursor_match_rate  1.00000
+INFO     instanovo.common.predictor:predictor.py:1105 Performance with filtering at 20 ppm delta mass:
+INFO     instanovo.common.predictor:predictor.py:1109   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1110   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1111   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1112   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1113 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1115 Metrics calculated on a small number of samples (2), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1122 Performance with filtering confidence < 0.0001
+INFO     instanovo.common.predictor:predictor.py:1126   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1127   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1128   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1129   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1130 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1132 Metrics calculated on a small number of samples (2), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1139 Evaluating individual result files.
+INFO     instanovo.common.predictor:predictor.py:1215   ece         0.13822
+INFO     instanovo.common.predictor:predictor.py:1334 Saving metrics to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_recall_by_length.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_recall_by_length.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_calibration.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_calibration.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_residue_substitutions.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_residue_substitutions.csv.
+INFO     instanovo.common.predictor:predictor.py:1351 Saving precision-coverage curves to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_precision_coverage.csv.
+INFO     instanovo.common.predictor:predictor.py:1038 Performance:
+INFO     instanovo.common.predictor:predictor.py:1039   aa_er       0.12000
+INFO     instanovo.common.predictor:predictor.py:1040   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1041   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1042   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1043   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1044   pep_precision_recall_auc  0.34000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_precision_coverage_auc  0.50000
+INFO     instanovo.common.predictor:predictor.py:1046   aa_precision_coverage_auc  0.27273
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.50_coverage  1.00000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.90_coverage  1.00000
+INFO     instanovo.common.predictor:predictor.py:1046   no_prediction_rate  0.00000
+INFO     instanovo.common.predictor:predictor.py:1046   precursor_match_rate  1.00000
+INFO     instanovo.common.predictor:predictor.py:1105 Performance with filtering at 20 ppm delta mass:
+INFO     instanovo.common.predictor:predictor.py:1109   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1110   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1111   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1112   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1113 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1115 Metrics calculated on a small number of samples (2), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1122 Performance with filtering confidence < 0.0001
+INFO     instanovo.common.predictor:predictor.py:1126   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1127   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1128   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1129   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1130 Rows filtered: 0 (0.00%)
+INFO     instanovo.common.predictor:predictor.py:1132 Metrics calculated on a small number of samples (2), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1139 Evaluating individual result files.
+INFO     instanovo.common.predictor:predictor.py:1215   ece         0.13822
+INFO     instanovo.common.predictor:predictor.py:1334 Saving metrics to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_recall_by_length.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_recall_by_length.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_calibration.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_calibration.csv.
+INFO     instanovo.common.predictor:predictor.py:1383 Saving results_residue_substitutions.csv to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_residue_substitutions.csv.
+INFO     instanovo.common.predictor:predictor.py:1351 Saving precision-coverage curves to /tmp/pytest-of-root/pytest-0/test_residue_substitutions_are0/results_precision_coverage.csv.

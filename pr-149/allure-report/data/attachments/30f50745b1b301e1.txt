@@ -1,0 +1,6 @@
+[12/11/26 19:16:40] INFO     1 standards, 972.50 to 972.50 Da                                                                                                                  
+                    INFO     valid: 1 files, 2 matches (0 s)                                                                                                                   
+                    INFO     SET valid: 2 spectra, 2 precursor matches, 1 mislabelled, 0 more labelled as another standard                                                     
+                    INFO       SPIKE valid LGGNEQVTR (iRT) 1                                                                                                                   
+                    INFO       LABEL valid GGLNEQVTR <- LGGNEQVTR 1                                                                                                            
+                    INFO       EXPERIMENT valid run 1                                                                                                                          

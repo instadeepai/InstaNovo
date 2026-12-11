@@ -1,0 +1,4 @@
+[12/11/26 19:10:55] INFO     {'release': '1.4.0', 'before': {'test': 1, 'train': 4, 'validation': 1}, 'after': {'test': 1, 'train': 4, 'validation': 1},                       
+                             'kept_training_peptides': 2, 'train_not_trained_on': 2, 'kept_training_rows': 2, 'registry':                                                      
+                             '/tmp/pytest-of-root/pytest-0/test_kept_peptides_list_the_re0/registry.parquet', 'exclude':                                                       
+                             '/tmp/pytest-of-root/pytest-0/test_kept_peptides_list_the_re0/exclude.parquet'}                                                                   
