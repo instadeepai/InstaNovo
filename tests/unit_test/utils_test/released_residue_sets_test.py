@@ -14,11 +14,11 @@ REMAPPING_V130 = Path(__file__).parents[3] / "instanovo" / "configs" / "inferenc
 RELEASED = [
     # instanovo-v1.2.0.ckpt (GitHub release 1.2.0)
     ("v1.2.0", 30, "0b6befd5c29b105a3fe243c24e2e319da655e7b25114781428e2ad393215d383"),
+    # instanovo-v1.3.0-seed102.ckpt (GitHub release 1.3.0), the instanovo-v1.3.0 checkpoint. The release's
+    # instanovo-v1.3.0-seed101.ckpt, instanovo-v1.3.0-seed103.ckpt and instanovoplus-v1.3.0-alpha.ckpt have the
+    # same residue set.
+    ("v1.3.0", 100, "a50dd86ae8aaa9fa97a66f6f21cf2c44a655cf7509bd8ed6c009e6718b724cfc"),
 ]
-
-# v1.3.0.yaml before any v1.3.0 checkpoint has shipped: the residue set the next checkpoint will be
-# trained from. Move it into RELEASED, fingerprinted from the checkpoint that ships.
-V1_3_0_PINNED = (100, "a50dd86ae8aaa9fa97a66f6f21cf2c44a655cf7509bd8ed6c009e6718b724cfc")
 
 
 def _residues(name: str) -> dict[str, float]:
@@ -33,19 +33,6 @@ def test_released_residue_set_matches_its_checkpoint(name: str, count: int, expe
 
     assert len(residues) == count
     assert residue_set_fingerprint(residues) == expected, f"{name}.yaml no longer matches its checkpoint: {list(residues)}"
-
-
-def test_v1_3_0_residue_set_is_pinned_until_its_checkpoint_ships() -> None:
-    """v1.3.0.yaml has not changed since it was pinned, this says nothing about any checkpoint.
-
-    No v1.3.0 checkpoint has shipped with these masses yet. Whether a shipped checkpoint and this file
-    agree is checked when it ships, by moving this entry into RELEASED with that checkpoint's fingerprint.
-    """
-    count, expected = V1_3_0_PINNED
-    residues = _residues("v1.3.0")
-
-    assert len(residues) == count
-    assert residue_set_fingerprint(residues) == expected, f"v1.3.0.yaml changed since it was pinned: {list(residues)}"
 
 
 # Tokens the v1.3.0 residue set leaves out: the cleaning leaves no rows for them,
