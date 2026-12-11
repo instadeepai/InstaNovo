@@ -1,0 +1,1 @@
+ERROR    root:get_zenodo_record.py:112 Failed to download the Zenodo record: Failed to download the Zenodo record: 504

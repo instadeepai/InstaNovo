@@ -1,0 +1,1 @@
+WARNING  instanovo.common.trainer:trainer.py:247 /tmp/pytest-of-root/pytest-0/test_allowing_other_files_warn0/removal.parquet was built on other training files than the ones in use, so its positions would point at other spectra (1 files differ): train_0.parquet: built on 3 rows and 2,244 bytes, now 2 rows and 2,232 bytes

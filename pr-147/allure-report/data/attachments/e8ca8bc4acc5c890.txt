@@ -1,0 +1,2 @@
+                    INFO     Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat0/accelerator_state/epoch_0_step_100                        
+                    INFO     Removed the local copy of /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat0/accelerator_state/epoch_0_step_100, the bucket keeps it    

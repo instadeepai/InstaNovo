@@ -1,0 +1,574 @@
+                    INFO     Mixed precision: no                                                                                                                               
+                    INFO     Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]                                                                                
+                    INFO     Torch version: 2.14.1+cpu                                                                                                                         
+                    INFO     CUDA version: None                                                                                                                                
+                    INFO     Predicting with 1 devices                                                                                                                         
+                    INFO     Per-device batch size: 32                                                                                                                         
+                    INFO     Using device: cpu                                                                                                                                 
+                    INFO     Seeded with 42                                                                                                                                    
+                    INFO     Config:                                                                                                                                           
+                             suppress_only_known_residues: true                                                                                                                
+                             suppressed_residues:                                                                                                                              
+                             - (+25.98)                                                                                                                                        
+                             - E[UNIMOD:299]                                                                                                                                   
+                             - N[UNIMOD:170]                                                                                                                                   
+                             - R[UNIMOD:188]                                                                                                                                   
+                             - S[UNIMOD:5]                                                                                                                                     
+                             - U                                                                                                                                               
+                             - Y[UNIMOD:275]                                                                                                                                   
+                             - '[UNIMOD:403]'                                                                                                                                  
+                             residue_remapping:                                                                                                                                
+                               R(+28.0313): R[UNIMOD:36]                                                                                                                       
+                               K(+28.0313): K[UNIMOD:36]                                                                                                                       
+                               K(+14.01565): K[UNIMOD:34]                                                                                                                      
+                               R(+14.01565): R[UNIMOD:34]                                                                                                                      
+                               K(+42.010565): K[UNIMOD:1]                                                                                                                      
+                               K(+42.04695): K[UNIMOD:37]                                                                                                                      
+                               T(+79.966331): T[UNIMOD:21]                                                                                                                     
+                               H(+79.966331): H[UNIMOD:21]                                                                                                                     
+                               D(+79.966331): D[UNIMOD:21]                                                                                                                     
+                               K(+144.102063): K[UNIMOD:214]                                                                                                                   
+                               (+43.005814): '[UNIMOD:5]'                                                                                                                      
+                               E(-18.010565): E[UNIMOD:27]                                                                                                                     
+                               K(+100.016044): K[UNIMOD:64]                                                                                                                    
+                               K(+27.994915): K[UNIMOD:122]                                                                                                                    
+                               K(+86.000394): K[UNIMOD:747]                                                                                                                    
+                               Y(+28.990164): Y[UNIMOD:275]                                                                                                                    
+                               K(+68.026215): K[UNIMOD:1363]                                                                                                                   
+                               (+57.021464): '[UNIMOD:4]'                                                                                                                      
+                               Q(-17.026549): Q[UNIMOD:28]                                                                                                                     
+                               (+44.017274): '[UNIMOD:1372]'                                                                                                                   
+                               C(-33.987721): C[UNIMOD:368]                                                                                                                    
+                               C(+209.018035): C[UNIMOD:893]                                                                                                                   
+                               (+58.005479): '[UNIMOD:6]'                                                                                                                      
+                               K(+43.005814): K[UNIMOD:5]                                                                                                                      
+                               C(+75.998285): C[UNIMOD:303]                                                                                                                    
+                               Y(+15.994915): Y[UNIMOD:35]                                                                                                                     
+                               S(-15.994915): S[UNIMOD:447]                                                                                                                    
+                               W(+31.989829): W[UNIMOD:425]                                                                                                                    
+                               (+12.0): '[UNIMOD:1009]'                                                                                                                        
+                               (+40.0313): '[UNIMOD:256]'                                                                                                                      
+                               (+42.010565): '[UNIMOD:1]'                                                                                                                      
+                               S(+44.008456): S[UNIMOD:327]                                                                                                                    
+                               N(-17.026549): N[UNIMOD:385]                                                                                                                    
+                               H(+57.021464): H[UNIMOD:4]                                                                                                                      
+                               N(+2.988261): N[UNIMOD:170]                                                                                                                     
+                               E(+52.911464): E[UNIMOD:1870]                                                                                                                   
+                               M(+57.021464): M[UNIMOD:4]                                                                                                                      
+                               E(+43.989829): E[UNIMOD:299]                                                                                                                    
+                               (+27.994915): '[UNIMOD:122]'                                                                                                                    
+                               (+41.026549): '[UNIMOD:141]'                                                                                                                    
+                               C(+39.994915): C[UNIMOD:26]                                                                                                                     
+                               (+59.036279): '[UNIMOD:59]'                                                                                                                     
+                               C(-33.003705): C[UNIMOD:382]                                                                                                                    
+                               K(+43.989829): K[UNIMOD:299]                                                                                                                    
+                               (+58.041865): '[UNIMOD:1312]'                                                                                                                   
+                               D(+52.911464): D[UNIMOD:1870]                                                                                                                   
+                               C(+210.00205): C[UNIMOD:894]                                                                                                                    
+                               E(+14.01565): E[UNIMOD:34]                                                                                                                      
+                               D(-18.010565): D[UNIMOD:23]                                                                                                                     
+                               E(+53.919289): E[UNIMOD:952]                                                                                                                    
+                               C(+58.005479): C[UNIMOD:6]                                                                                                                      
+                               (+26.01565): '[UNIMOD:254]'                                                                                                                     
+                               R(+0.984016): R[UNIMOD:7]                                                                                                                       
+                               W(+15.994915): W[UNIMOD:35]                                                                                                                     
+                               E(+15.010899): E[UNIMOD:1385]                                                                                                                   
+                               S(+27.994915): S[UNIMOD:122]                                                                                                                    
+                               D(+53.919289): D[UNIMOD:952]                                                                                                                    
+                               D(-15.994915): D[UNIMOD:447]                                                                                                                    
+                               D(+43.989829): D[UNIMOD:299]                                                                                                                    
+                               W(+3.994915): W[UNIMOD:351]                                                                                                                     
+                               T(-15.994915): T[UNIMOD:447]                                                                                                                    
+                               E(+57.021464): E[UNIMOD:4]                                                                                                                      
+                               P(+18.010565): P[UNIMOD:1922]                                                                                                                   
+                               S(+42.010565): S[UNIMOD:1]                                                                                                                      
+                               S(-15.010899): S[UNIMOD:403]                                                                                                                    
+                               A(+42.04695): A[UNIMOD:37]                                                                                                                      
+                               M(-89.02992): M[UNIMOD:766]                                                                                                                     
+                               S(-17.026549): S[UNIMOD:385]                                                                                                                    
+                               T(-17.026549): T[UNIMOD:385]                                                                                                                    
+                               S(+59.019355): S[UNIMOD:472]                                                                                                                    
+                               (-15.010899): '[UNIMOD:403]'                                                                                                                    
+                               P(+31.989829): P[UNIMOD:425]                                                                                                                    
+                               L(+31.989829): L[UNIMOD:425]                                                                                                                    
+                               Y(+44.985078): Y[UNIMOD:354]                                                                                                                    
+                               T(+59.019355): T[UNIMOD:472]                                                                                                                    
+                               E(+23.958063): E[UNIMOD:1910]                                                                                                                   
+                               C(+305.068156): C[UNIMOD:55]                                                                                                                    
+                               D(+23.958063): D[UNIMOD:1910]                                                                                                                   
+                               T(-18.010565): T[UNIMOD:23]                                                                                                                     
+                               S(+43.005814): S[UNIMOD:5]                                                                                                                      
+                               C(+58.041865): C[UNIMOD:1312]                                                                                                                   
+                               P(+15.994915): P[UNIMOD:35]                                                                                                                     
+                               F(+15.994915): F[UNIMOD:35]                                                                                                                     
+                               D(+57.021464): D[UNIMOD:4]                                                                                                                      
+                               E(-0.979006): E[UNIMOD:1827]                                                                                                                    
+                               E(+21.981943): E[UNIMOD:30]                                                                                                                     
+                               M(+43.005814): M[UNIMOD:5]                                                                                                                      
+                               S(+79.966331): S[UNIMOD:21]                                                                                                                     
+                               H(+58.041865): H[UNIMOD:1312]                                                                                                                   
+                               N(+203.079373): N[UNIMOD:43]                                                                                                                    
+                               C(+119.004099): C[UNIMOD:312]                                                                                                                   
+                               K(+56.026215): K[UNIMOD:58]                                                                                                                     
+                               K(+226.077598): K[UNIMOD:3]                                                                                                                     
+                               Y(+79.966331): Y[UNIMOD:21]                                                                                                                     
+                               M(ox): M(+15.99)                                                                                                                                
+                               S(p): S(+79.97)                                                                                                                                 
+                               T(p): T(+79.97)                                                                                                                                 
+                               Y(p): Y(+79.97)                                                                                                                                 
+                               Q(+0.98): Q(+.98)                                                                                                                               
+                               N(+0.98): N(+.98)                                                                                                                               
+                             data_path: tests/instanovo_test_resources/example_data/test_sample.mgf                                                                            
+                             instanovo_model: null                                                                                                                             
+                             instanovo_plus_model: tests/instanovo_test_resources/instanovoplus/model_latest.ckpt                                                              
+                             ensemble_models: []                                                                                                                               
+                             output_path: /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_0.csv                                                               
+                             knapsack_path: null                                                                                                                               
+                             result_file_path: null                                                                                                                            
+                             denovo: false                                                                                                                                     
+                             max_length: 6                                                                                                                                     
+                             max_charge: 3                                                                                                                                     
+                             isotope_error_range:                                                                                                                              
+                             - 0                                                                                                                                               
+                             - 2                                                                                                                                               
+                             precursor_tolerance_ppm: 20                                                                                                                       
+                             residue_ind_mass_threshold: 20                                                                                                                    
+                             residue_ind_mass_units: ppm                                                                                                                       
+                             residue_cum_mass_threshold: 0.5                                                                                                                   
+                             residue_cum_mass_units: da                                                                                                                        
+                             subset: 1                                                                                                                                         
+                             centroid_profile_spectra: true                                                                                                                    
+                             num_beams: 1                                                                                                                                      
+                             use_knapsack: false                                                                                                                               
+                             save_all_predictions: false                                                                                                                       
+                             save_encoder_outputs: false                                                                                                                       
+                             encoder_output_path: null                                                                                                                         
+                             encoder_output_reduction: mean                                                                                                                    
+                             use_kv_cache: true                                                                                                                                
+                             refine: false                                                                                                                                     
+                             refinement_path: null                                                                                                                             
+                             prediction_refine_col: predictions_tokenised                                                                                                      
+                             prediction_confidence_col: log_probs                                                                                                              
+                             refinement_id_col: spectrum_id                                                                                                                    
+                             dataset_id_col: spectrum_id                                                                                                                       
+                             refine_all: false                                                                                                                                 
+                             refine_threshold: 0.9                                                                                                                             
+                             prediction_tokenised_col: predictions_tokenised                                                                                                   
+                             prediction_col: predictions                                                                                                                       
+                             log_probs_col: log_probs                                                                                                                          
+                             token_log_probs_col: token_log_probs                                                                                                              
+                             num_workers: 4                                                                                                                                    
+                             seed: 42                                                                                                                                          
+                             dataloader_start_method: null                                                                                                                     
+                             batch_size: 32                                                                                                                                    
+                             device: auto                                                                                                                                      
+                             precision: fp16                                                                                                                                   
+                             force_cpu: true                                                                                                                                   
+                             mps: false                                                                                                                                        
+                             force_fp32: false                                                                                                                                 
+                             timeout: 3600                                                                                                                                     
+                             pin_memory: false                                                                                                                                 
+                             prefetch_factor: null                                                                                                                             
+                             mlflow_enabled: true                                                                                                                              
+                             mlflow_tracking_uri: ephemeral                                                                                                                    
+                             mlflow_experiment_name: null                                                                                                                      
+                             mlflow_workspace: null                                                                                                                            
+                             mlflow_log_system_metrics: true                                                                                                                   
+                             mlflow_log_evaluations: true                                                                                                                      
+                             mlflow_eval_log_artifacts: true                                                                                                                   
+                             log_interval: 50                                                                                                                                  
+                             filter_precursor_ppm: 20                                                                                                                          
+                             filter_confidence: 0.0001                                                                                                                         
+                             filter_fdr_threshold:                                                                                                                             
+                             - 0.01                                                                                                                                            
+                             - 0.05                                                                                                                                            
+                             report_precision_at_coverage:                                                                                                                     
+                             - 0.5                                                                                                                                             
+                             - 0.9                                                                                                                                             
+                             fragment_tolerance_ppm: 20                                                                                                                        
+                             column_map:                                                                                                                                       
+                               Modified sequence: modified_sequence                                                                                                            
+                               MS/MS m/z: precursor_mz                                                                                                                         
+                               Mass: precursor_mass                                                                                                                            
+                               Charge: precursor_charge                                                                                                                        
+                               Mass values: mz_array                                                                                                                           
+                               Mass spectrum: mz_array                                                                                                                         
+                               Intensity: intensity_array                                                                                                                      
+                               Raw intensity spectrum: intensity_array                                                                                                         
+                             index_columns:                                                                                                                                    
+                             - id                                                                                                                                              
+                             - experiment_name                                                                                                                                 
+                             - evidence_index                                                                                                                                  
+                             - scan_number                                                                                                                                     
+                             - spectrum_id                                                                                                                                     
+                             - global_index                                                                                                                                    
+                             - spectrum_index                                                                                                                                  
+                             - file_index                                                                                                                                      
+                             - sample                                                                                                                                          
+                             - file                                                                                                                                            
+                             - index                                                                                                                                           
+                             - fileno                                                                                                                                          
+                             - precursor_mz                                                                                                                                    
+                             - precursor_charge                                                                                                                                
+                                                                                                                                                                               
+                    INFO     MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-68zpt07w/mlflow.db                                              
+                    INFO     MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-68zpt07w/mlflow.db                                                                     
+                    INFO     MLFlow workspace set to instanovo                                                                                                                 
+[12/11/26 09:01:34] INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: instanovo_predict_26_12_11_09_01 (ID: 69a43950a1ee41728be74fe0829b2649)                                                       
+                    INFO     Loading model...                                                                                                                                  
+                    INFO     Loading InstaNovo+ model tests/instanovo_test_resources/instanovoplus/model_latest.ckpt                                                           
+[12/11/26 09:01:35] INFO     Model loaded.                                                                                                                                     
+                    INFO     Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}                                                               
+                    INFO     Loading dataset...                                                                                                                                
+                    INFO     Loading data from tests/instanovo_test_resources/example_data/test_sample.mgf                                                                     
+                    INFO     Data loaded: 1 test samples.                                                                                                                      
+                    INFO     Data loader built.                                                                                                                                
+                    INFO     Sample batch:                                                                                                                                     
+                    INFO      - spectra: torch.float32, torch.Size([1, 3, 2])                                                                                                  
+                    INFO      - precursors: torch.float32, torch.Size([1, 3])                                                                                                  
+                    INFO      - spectra_mask: torch.bool, torch.Size([1, 3])                                                                                                   
+                    INFO      - peptides: torch.int64, torch.Size([1, 6])                                                                                                      
+                    INFO      - peptides_mask: torch.bool, torch.Size([1, 6])                                                                                                  
+                    INFO      - prediction_id: <class 'list'>, 1                                                                                                               
+                    INFO      - group: <class 'list'>, 1                                                                                                                       
+                    INFO     Initializing decoder.                                                                                                                             
+                    INFO     Initializing metrics.                                                                                                                             
+                    INFO     Total batches: 1                                                                                                                                  
+                    INFO     Predicting...                                                                                                                                     
+                    INFO     Batch 0 shape: 1                                                                                                                                  
+[12/11/26 09:01:38] INFO     [Batch 00001/00001] [00:00:03/00:00:00] 3.05 s/step:                                                                                              
+                    INFO     Time taken for tests/instanovo_test_resources/example_data/test_sample.mgf is 3.0 seconds                                                         
+                    INFO     Prediction complete.                                                                                                                              
+                    INFO     Calculating metrics...                                                                                                                            
+                    INFO     What the spectra can tell apart:                                                                                                                  
+                    INFO       cleavage_coverage           0.66667                                                                                                             
+                    INFO       fully_determined_rate       0.00000                                                                                                             
+                    INFO       pep_recall_up_to_ambiguity  0.00000                                                                                                             
+                    INFO     Performance:                                                                                                                                      
+                    INFO       aa_er       0.75000                                                                                                                             
+                    INFO       aa_prec     0.00000                                                                                                                             
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    0.00000                                                                                                                             
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       pep_precision_recall_auc  0.00000                                                                                                               
+                    INFO       pep_precision_coverage_auc  nan                                                                                                                 
+                    INFO       aa_precision_coverage_auc  nan                                                                                                                  
+                    INFO       pep_prec_at_0.50_coverage  0.00000                                                                                                              
+                    INFO       pep_prec_at_0.90_coverage  0.00000                                                                                                              
+                    INFO       no_prediction_rate  0.00000                                                                                                                     
+[12/11/26 09:01:39] INFO       precursor_match_rate  0.00000                                                                                                                   
+                    INFO     MLFlow evaluation logged for dataset 'predict_evaluation' (1 rows)                                                                                
+                    INFO     Performance at 1.0% FDR:                                                                                                                          
+                    INFO       aa_prec     nan                                                                                                                                 
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    nan                                                                                                                                 
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       confidence  0.95662                                                                                                                             
+                    INFO     Performance at 5.0% FDR:                                                                                                                          
+                    INFO       aa_prec     nan                                                                                                                                 
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    nan                                                                                                                                 
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       confidence  0.95662                                                                                                                             
+                    INFO     Performance with filtering at 20 ppm delta mass:                                                                                                  
+                    INFO     No predictions met criteria, skipping metrics.                                                                                                    
+                    INFO     Performance with filtering confidence < 0.0001                                                                                                    
+                    INFO       aa_prec     0.00000                                                                                                                             
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    0.00000                                                                                                                             
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO     Rows filtered: 0 (0.00%)                                                                                                                          
+                    INFO     Metrics calculated on a small number of samples (1), interpret with care!                                                                         
+                    INFO       ece         0.95662                                                                                                                             
+                    INFO     Saving precision-coverage curves to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_0_precision_coverage.csv.                    
+                    INFO     Saving predictions to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_0.csv.                                                     
+                    INFO     Predictions saved to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_0.csv                                                       
+[12/11/26 09:01:40] INFO     MLFlow run ended: 69a43950a1ee41728be74fe0829b2649 (FINISHED)                                                                                     
+                    INFO     Mixed precision: no                                                                                                                               
+                    INFO     Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]                                                                                
+                    INFO     Torch version: 2.14.1+cpu                                                                                                                         
+                    INFO     CUDA version: None                                                                                                                                
+                    INFO     Predicting with 1 devices                                                                                                                         
+                    INFO     Per-device batch size: 32                                                                                                                         
+                    INFO     Using device: cpu                                                                                                                                 
+                    INFO     Seeded with 42                                                                                                                                    
+                    INFO     Config:                                                                                                                                           
+                             suppress_only_known_residues: true                                                                                                                
+                             suppressed_residues:                                                                                                                              
+                             - (+25.98)                                                                                                                                        
+                             - E[UNIMOD:299]                                                                                                                                   
+                             - N[UNIMOD:170]                                                                                                                                   
+                             - R[UNIMOD:188]                                                                                                                                   
+                             - S[UNIMOD:5]                                                                                                                                     
+                             - U                                                                                                                                               
+                             - Y[UNIMOD:275]                                                                                                                                   
+                             - '[UNIMOD:403]'                                                                                                                                  
+                             residue_remapping:                                                                                                                                
+                               R(+28.0313): R[UNIMOD:36]                                                                                                                       
+                               K(+28.0313): K[UNIMOD:36]                                                                                                                       
+                               K(+14.01565): K[UNIMOD:34]                                                                                                                      
+                               R(+14.01565): R[UNIMOD:34]                                                                                                                      
+                               K(+42.010565): K[UNIMOD:1]                                                                                                                      
+                               K(+42.04695): K[UNIMOD:37]                                                                                                                      
+                               T(+79.966331): T[UNIMOD:21]                                                                                                                     
+                               H(+79.966331): H[UNIMOD:21]                                                                                                                     
+                               D(+79.966331): D[UNIMOD:21]                                                                                                                     
+                               K(+144.102063): K[UNIMOD:214]                                                                                                                   
+                               (+43.005814): '[UNIMOD:5]'                                                                                                                      
+                               E(-18.010565): E[UNIMOD:27]                                                                                                                     
+                               K(+100.016044): K[UNIMOD:64]                                                                                                                    
+                               K(+27.994915): K[UNIMOD:122]                                                                                                                    
+                               K(+86.000394): K[UNIMOD:747]                                                                                                                    
+                               Y(+28.990164): Y[UNIMOD:275]                                                                                                                    
+                               K(+68.026215): K[UNIMOD:1363]                                                                                                                   
+                               (+57.021464): '[UNIMOD:4]'                                                                                                                      
+                               Q(-17.026549): Q[UNIMOD:28]                                                                                                                     
+                               (+44.017274): '[UNIMOD:1372]'                                                                                                                   
+                               C(-33.987721): C[UNIMOD:368]                                                                                                                    
+                               C(+209.018035): C[UNIMOD:893]                                                                                                                   
+                               (+58.005479): '[UNIMOD:6]'                                                                                                                      
+                               K(+43.005814): K[UNIMOD:5]                                                                                                                      
+                               C(+75.998285): C[UNIMOD:303]                                                                                                                    
+                               Y(+15.994915): Y[UNIMOD:35]                                                                                                                     
+                               S(-15.994915): S[UNIMOD:447]                                                                                                                    
+                               W(+31.989829): W[UNIMOD:425]                                                                                                                    
+                               (+12.0): '[UNIMOD:1009]'                                                                                                                        
+                               (+40.0313): '[UNIMOD:256]'                                                                                                                      
+                               (+42.010565): '[UNIMOD:1]'                                                                                                                      
+                               S(+44.008456): S[UNIMOD:327]                                                                                                                    
+                               N(-17.026549): N[UNIMOD:385]                                                                                                                    
+                               H(+57.021464): H[UNIMOD:4]                                                                                                                      
+                               N(+2.988261): N[UNIMOD:170]                                                                                                                     
+                               E(+52.911464): E[UNIMOD:1870]                                                                                                                   
+                               M(+57.021464): M[UNIMOD:4]                                                                                                                      
+                               E(+43.989829): E[UNIMOD:299]                                                                                                                    
+                               (+27.994915): '[UNIMOD:122]'                                                                                                                    
+                               (+41.026549): '[UNIMOD:141]'                                                                                                                    
+                               C(+39.994915): C[UNIMOD:26]                                                                                                                     
+                               (+59.036279): '[UNIMOD:59]'                                                                                                                     
+                               C(-33.003705): C[UNIMOD:382]                                                                                                                    
+                               K(+43.989829): K[UNIMOD:299]                                                                                                                    
+                               (+58.041865): '[UNIMOD:1312]'                                                                                                                   
+                               D(+52.911464): D[UNIMOD:1870]                                                                                                                   
+                               C(+210.00205): C[UNIMOD:894]                                                                                                                    
+                               E(+14.01565): E[UNIMOD:34]                                                                                                                      
+                               D(-18.010565): D[UNIMOD:23]                                                                                                                     
+                               E(+53.919289): E[UNIMOD:952]                                                                                                                    
+                               C(+58.005479): C[UNIMOD:6]                                                                                                                      
+                               (+26.01565): '[UNIMOD:254]'                                                                                                                     
+                               R(+0.984016): R[UNIMOD:7]                                                                                                                       
+                               W(+15.994915): W[UNIMOD:35]                                                                                                                     
+                               E(+15.010899): E[UNIMOD:1385]                                                                                                                   
+                               S(+27.994915): S[UNIMOD:122]                                                                                                                    
+                               D(+53.919289): D[UNIMOD:952]                                                                                                                    
+                               D(-15.994915): D[UNIMOD:447]                                                                                                                    
+                               D(+43.989829): D[UNIMOD:299]                                                                                                                    
+                               W(+3.994915): W[UNIMOD:351]                                                                                                                     
+                               T(-15.994915): T[UNIMOD:447]                                                                                                                    
+                               E(+57.021464): E[UNIMOD:4]                                                                                                                      
+                               P(+18.010565): P[UNIMOD:1922]                                                                                                                   
+                               S(+42.010565): S[UNIMOD:1]                                                                                                                      
+                               S(-15.010899): S[UNIMOD:403]                                                                                                                    
+                               A(+42.04695): A[UNIMOD:37]                                                                                                                      
+                               M(-89.02992): M[UNIMOD:766]                                                                                                                     
+                               S(-17.026549): S[UNIMOD:385]                                                                                                                    
+                               T(-17.026549): T[UNIMOD:385]                                                                                                                    
+                               S(+59.019355): S[UNIMOD:472]                                                                                                                    
+                               (-15.010899): '[UNIMOD:403]'                                                                                                                    
+                               P(+31.989829): P[UNIMOD:425]                                                                                                                    
+                               L(+31.989829): L[UNIMOD:425]                                                                                                                    
+                               Y(+44.985078): Y[UNIMOD:354]                                                                                                                    
+                               T(+59.019355): T[UNIMOD:472]                                                                                                                    
+                               E(+23.958063): E[UNIMOD:1910]                                                                                                                   
+                               C(+305.068156): C[UNIMOD:55]                                                                                                                    
+                               D(+23.958063): D[UNIMOD:1910]                                                                                                                   
+                               T(-18.010565): T[UNIMOD:23]                                                                                                                     
+                               S(+43.005814): S[UNIMOD:5]                                                                                                                      
+                               C(+58.041865): C[UNIMOD:1312]                                                                                                                   
+                               P(+15.994915): P[UNIMOD:35]                                                                                                                     
+                               F(+15.994915): F[UNIMOD:35]                                                                                                                     
+                               D(+57.021464): D[UNIMOD:4]                                                                                                                      
+                               E(-0.979006): E[UNIMOD:1827]                                                                                                                    
+                               E(+21.981943): E[UNIMOD:30]                                                                                                                     
+                               M(+43.005814): M[UNIMOD:5]                                                                                                                      
+                               S(+79.966331): S[UNIMOD:21]                                                                                                                     
+                               H(+58.041865): H[UNIMOD:1312]                                                                                                                   
+                               N(+203.079373): N[UNIMOD:43]                                                                                                                    
+                               C(+119.004099): C[UNIMOD:312]                                                                                                                   
+                               K(+56.026215): K[UNIMOD:58]                                                                                                                     
+                               K(+226.077598): K[UNIMOD:3]                                                                                                                     
+                               Y(+79.966331): Y[UNIMOD:21]                                                                                                                     
+                               M(ox): M(+15.99)                                                                                                                                
+                               S(p): S(+79.97)                                                                                                                                 
+                               T(p): T(+79.97)                                                                                                                                 
+                               Y(p): Y(+79.97)                                                                                                                                 
+                               Q(+0.98): Q(+.98)                                                                                                                               
+                               N(+0.98): N(+.98)                                                                                                                               
+                             data_path: tests/instanovo_test_resources/example_data/test_sample.mgf                                                                            
+                             instanovo_model: null                                                                                                                             
+                             instanovo_plus_model: tests/instanovo_test_resources/instanovoplus/model_latest.ckpt                                                              
+                             ensemble_models: []                                                                                                                               
+                             output_path: /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_1.csv                                                               
+                             knapsack_path: null                                                                                                                               
+                             result_file_path: null                                                                                                                            
+                             denovo: false                                                                                                                                     
+                             max_length: 6                                                                                                                                     
+                             max_charge: 3                                                                                                                                     
+                             isotope_error_range:                                                                                                                              
+                             - 0                                                                                                                                               
+                             - 2                                                                                                                                               
+                             precursor_tolerance_ppm: 20                                                                                                                       
+                             residue_ind_mass_threshold: 20                                                                                                                    
+                             residue_ind_mass_units: ppm                                                                                                                       
+                             residue_cum_mass_threshold: 0.5                                                                                                                   
+                             residue_cum_mass_units: da                                                                                                                        
+                             subset: 1                                                                                                                                         
+                             centroid_profile_spectra: true                                                                                                                    
+                             num_beams: 1                                                                                                                                      
+                             use_knapsack: false                                                                                                                               
+                             save_all_predictions: false                                                                                                                       
+                             save_encoder_outputs: false                                                                                                                       
+                             encoder_output_path: null                                                                                                                         
+                             encoder_output_reduction: mean                                                                                                                    
+                             use_kv_cache: true                                                                                                                                
+                             refine: false                                                                                                                                     
+                             refinement_path: null                                                                                                                             
+                             prediction_refine_col: predictions_tokenised                                                                                                      
+                             prediction_confidence_col: log_probs                                                                                                              
+                             refinement_id_col: spectrum_id                                                                                                                    
+                             dataset_id_col: spectrum_id                                                                                                                       
+                             refine_all: false                                                                                                                                 
+                             refine_threshold: 0.9                                                                                                                             
+                             prediction_tokenised_col: predictions_tokenised                                                                                                   
+                             prediction_col: predictions                                                                                                                       
+                             log_probs_col: log_probs                                                                                                                          
+                             token_log_probs_col: token_log_probs                                                                                                              
+                             num_workers: 4                                                                                                                                    
+                             seed: 42                                                                                                                                          
+                             dataloader_start_method: null                                                                                                                     
+                             batch_size: 32                                                                                                                                    
+                             device: auto                                                                                                                                      
+                             precision: fp16                                                                                                                                   
+                             force_cpu: true                                                                                                                                   
+                             mps: false                                                                                                                                        
+                             force_fp32: false                                                                                                                                 
+                             timeout: 3600                                                                                                                                     
+                             pin_memory: false                                                                                                                                 
+                             prefetch_factor: null                                                                                                                             
+                             mlflow_enabled: true                                                                                                                              
+                             mlflow_tracking_uri: ephemeral                                                                                                                    
+                             mlflow_experiment_name: null                                                                                                                      
+                             mlflow_workspace: null                                                                                                                            
+                             mlflow_log_system_metrics: true                                                                                                                   
+                             mlflow_log_evaluations: true                                                                                                                      
+                             mlflow_eval_log_artifacts: true                                                                                                                   
+                             log_interval: 50                                                                                                                                  
+                             filter_precursor_ppm: 20                                                                                                                          
+                             filter_confidence: 0.0001                                                                                                                         
+                             filter_fdr_threshold:                                                                                                                             
+                             - 0.01                                                                                                                                            
+                             - 0.05                                                                                                                                            
+                             report_precision_at_coverage:                                                                                                                     
+                             - 0.5                                                                                                                                             
+                             - 0.9                                                                                                                                             
+                             fragment_tolerance_ppm: 20                                                                                                                        
+                             column_map:                                                                                                                                       
+                               Modified sequence: modified_sequence                                                                                                            
+                               MS/MS m/z: precursor_mz                                                                                                                         
+                               Mass: precursor_mass                                                                                                                            
+                               Charge: precursor_charge                                                                                                                        
+                               Mass values: mz_array                                                                                                                           
+                               Mass spectrum: mz_array                                                                                                                         
+                               Intensity: intensity_array                                                                                                                      
+                               Raw intensity spectrum: intensity_array                                                                                                         
+                             index_columns:                                                                                                                                    
+                             - id                                                                                                                                              
+                             - experiment_name                                                                                                                                 
+                             - evidence_index                                                                                                                                  
+                             - scan_number                                                                                                                                     
+                             - spectrum_id                                                                                                                                     
+                             - global_index                                                                                                                                    
+                             - spectrum_index                                                                                                                                  
+                             - file_index                                                                                                                                      
+                             - sample                                                                                                                                          
+                             - file                                                                                                                                            
+                             - index                                                                                                                                           
+                             - fileno                                                                                                                                          
+                             - precursor_mz                                                                                                                                    
+                             - precursor_charge                                                                                                                                
+                                                                                                                                                                               
+                    INFO     MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-hm8a7soc/mlflow.db                                              
+                    INFO     MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-hm8a7soc/mlflow.db                                                                     
+                    INFO     MLFlow workspace set to instanovo                                                                                                                 
+[12/11/26 09:01:42] INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: instanovo_predict_26_12_11_09_01 (ID: 0744ba093186467897697281990f220e)                                                       
+                    INFO     Loading model...                                                                                                                                  
+                    INFO     Loading InstaNovo+ model tests/instanovo_test_resources/instanovoplus/model_latest.ckpt                                                           
+                    INFO     Model loaded.                                                                                                                                     
+                    INFO     Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}                                                               
+                    INFO     Loading dataset...                                                                                                                                
+                    INFO     Loading data from tests/instanovo_test_resources/example_data/test_sample.mgf                                                                     
+                    INFO     Data loaded: 1 test samples.                                                                                                                      
+                    INFO     Data loader built.                                                                                                                                
+[12/11/26 09:01:43] INFO     Sample batch:                                                                                                                                     
+                    INFO      - spectra: torch.float32, torch.Size([1, 3, 2])                                                                                                  
+                    INFO      - precursors: torch.float32, torch.Size([1, 3])                                                                                                  
+                    INFO      - spectra_mask: torch.bool, torch.Size([1, 3])                                                                                                   
+                    INFO      - peptides: torch.int64, torch.Size([1, 6])                                                                                                      
+                    INFO      - peptides_mask: torch.bool, torch.Size([1, 6])                                                                                                  
+                    INFO      - prediction_id: <class 'list'>, 1                                                                                                               
+                    INFO      - group: <class 'list'>, 1                                                                                                                       
+                    INFO     Initializing decoder.                                                                                                                             
+                    INFO     Initializing metrics.                                                                                                                             
+                    INFO     Total batches: 1                                                                                                                                  
+                    INFO     Predicting...                                                                                                                                     
+                    INFO     Batch 0 shape: 1                                                                                                                                  
+[12/11/26 09:01:46] INFO     [Batch 00001/00001] [00:00:03/00:00:00] 3.09 s/step:                                                                                              
+                    INFO     Time taken for tests/instanovo_test_resources/example_data/test_sample.mgf is 3.1 seconds                                                         
+                    INFO     Prediction complete.                                                                                                                              
+                    INFO     Calculating metrics...                                                                                                                            
+                    INFO     What the spectra can tell apart:                                                                                                                  
+                    INFO       cleavage_coverage           0.66667                                                                                                             
+                    INFO       fully_determined_rate       0.00000                                                                                                             
+                    INFO       pep_recall_up_to_ambiguity  0.00000                                                                                                             
+                    INFO     Performance:                                                                                                                                      
+                    INFO       aa_er       0.75000                                                                                                                             
+                    INFO       aa_prec     0.00000                                                                                                                             
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    0.00000                                                                                                                             
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       pep_precision_recall_auc  0.00000                                                                                                               
+                    INFO       pep_precision_coverage_auc  nan                                                                                                                 
+                    INFO       aa_precision_coverage_auc  nan                                                                                                                  
+                    INFO       pep_prec_at_0.50_coverage  0.00000                                                                                                              
+                    INFO       pep_prec_at_0.90_coverage  0.00000                                                                                                              
+                    INFO       no_prediction_rate  0.00000                                                                                                                     
+                    INFO       precursor_match_rate  0.00000                                                                                                                   
+[12/11/26 09:01:47] INFO     MLFlow evaluation logged for dataset 'predict_evaluation' (1 rows)                                                                                
+                    INFO     Performance at 1.0% FDR:                                                                                                                          
+                    INFO       aa_prec     nan                                                                                                                                 
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    nan                                                                                                                                 
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       confidence  0.95662                                                                                                                             
+                    INFO     Performance at 5.0% FDR:                                                                                                                          
+                    INFO       aa_prec     nan                                                                                                                                 
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    nan                                                                                                                                 
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO       confidence  0.95662                                                                                                                             
+                    INFO     Performance with filtering at 20 ppm delta mass:                                                                                                  
+                    INFO     No predictions met criteria, skipping metrics.                                                                                                    
+                    INFO     Performance with filtering confidence < 0.0001                                                                                                    
+                    INFO       aa_prec     0.00000                                                                                                                             
+                    INFO       aa_recall   0.00000                                                                                                                             
+                    INFO       pep_prec    0.00000                                                                                                                             
+                    INFO       pep_recall  0.00000                                                                                                                             
+                    INFO     Rows filtered: 0 (0.00%)                                                                                                                          
+                    INFO     Metrics calculated on a small number of samples (1), interpret with care!                                                                         
+                    INFO       ece         0.95662                                                                                                                             
+                    INFO     Saving precision-coverage curves to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_1_precision_coverage.csv.                    
+                    INFO     Saving predictions to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_1.csv.                                                     
+                    INFO     Predictions saved to /tmp/pytest-of-root/pytest-0/test_diffusion_predictions_rep0/run_1.csv                                                       
+[12/11/26 09:01:48] INFO     MLFlow run ended: 0744ba093186467897697281990f220e (FINISHED)                                                                                     

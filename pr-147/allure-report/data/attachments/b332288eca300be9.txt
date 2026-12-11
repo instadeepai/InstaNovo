@@ -1,0 +1,1 @@
+INFO     instanovo.common.trainer:trainer.py:1540 Removed the local copy of /tmp/pytest-of-root/pytest-0/test_an_uploaded_checkpoint_fi0/model_epoch_00_step_100.ckpt, the bucket keeps it

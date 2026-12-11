@@ -1,0 +1,2 @@
+Schema({'scan_number': Int64, 'spectrum_index': Int64, 'sequence': String, 'precursor_mass': PrecursorMass, 'precursor_mz': PrecursorMz, 'precursor_charge': PrecursorCharge, 'retention_time': RetentionTime, 'mz_array': MzArray, 'intensity_array': IntensityArray, 'experiment_name': String})
+Schema({'scan_number': Int64, 'spectrum_index': Int64, 'sequence': String, 'precursor_mass': Float64, 'precursor_mz': Float64, 'precursor_charge': Int64, 'retention_time': Float64, 'mz_array': List(Float64), 'intensity_array': List(Float64), 'experiment_name': String})

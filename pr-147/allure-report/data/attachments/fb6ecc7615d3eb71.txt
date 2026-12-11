@@ -1,0 +1,37 @@
+INFO     instanovo.common.predictor:predictor.py:1038 Performance:
+INFO     instanovo.common.predictor:predictor.py:1039   aa_er       0.12000
+INFO     instanovo.common.predictor:predictor.py:1040   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1041   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1042   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1043   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1044   pep_precision_recall_auc  0.34000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_precision_coverage_auc  0.18750
+INFO     instanovo.common.predictor:predictor.py:1046   aa_precision_coverage_auc  0.12121
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.50_coverage  0.50000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_prec_at_0.90_coverage  nan
+INFO     instanovo.common.predictor:predictor.py:1046   no_prediction_rate  0.50000
+INFO     instanovo.common.predictor:predictor.py:1046   precursor_match_rate  0.50000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_recall_top_1  0.25000
+INFO     instanovo.common.predictor:predictor.py:1046   pep_recall_top_3  0.75000
+INFO     instanovo.common.predictor:predictor.py:1093 Performance at 5.0% FDR:
+INFO     instanovo.common.predictor:predictor.py:1094   aa_prec     0.11000
+INFO     instanovo.common.predictor:predictor.py:1095   aa_recall   0.22000
+INFO     instanovo.common.predictor:predictor.py:1096   pep_prec    0.44000
+INFO     instanovo.common.predictor:predictor.py:1097   pep_recall  0.33000
+INFO     instanovo.common.predictor:predictor.py:1098   confidence  0.91000
+INFO     instanovo.common.predictor:predictor.py:1105 Performance with filtering at 20 ppm delta mass:
+INFO     instanovo.common.predictor:predictor.py:1109   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1110   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1111   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1112   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1113 Rows filtered: 3 (75.00%)
+INFO     instanovo.common.predictor:predictor.py:1115 Metrics calculated on a small number of samples (1), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1122 Performance with filtering confidence < 0.0001
+INFO     instanovo.common.predictor:predictor.py:1126   aa_prec     0.55000
+INFO     instanovo.common.predictor:predictor.py:1127   aa_recall   0.66000
+INFO     instanovo.common.predictor:predictor.py:1128   pep_prec    0.88000
+INFO     instanovo.common.predictor:predictor.py:1129   pep_recall  0.77000
+INFO     instanovo.common.predictor:predictor.py:1130 Rows filtered: 2 (50.00%)
+INFO     instanovo.common.predictor:predictor.py:1132 Metrics calculated on a small number of samples (2), interpret with care!
+INFO     instanovo.common.predictor:predictor.py:1139 Evaluating individual result files.
+INFO     instanovo.common.predictor:predictor.py:1215   ece         0.45695

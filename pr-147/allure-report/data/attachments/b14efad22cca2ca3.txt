@@ -1,0 +1,189 @@
+                    INFO     Mixed precision: no                                                                                                                               
+                    INFO     Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]                                                                                
+                    INFO     Torch version: 2.14.1+cpu                                                                                                                         
+                    INFO     CUDA version: None                                                                                                                                
+                    INFO     Training with 1 devices                                                                                                                           
+                    INFO     Per-device batch size: 32                                                                                                                         
+                    INFO     Gradient accumulation steps: 1                                                                                                                    
+                    INFO     Effective batch size: 32                                                                                                                          
+                    INFO     Using device: cpu                                                                                                                                 
+                    INFO     Seeded with 101                                                                                                                                   
+                    INFO     Config:                                                                                                                                           
+                             seed: 101                                                                                                                                         
+                             learning_rate: 0.001                                                                                                                              
+                             weight_decay: 0.0                                                                                                                                 
+                             train_batch_size: 32                                                                                                                              
+                             grad_accumulation: 1                                                                                                                              
+                             gradient_clip_val: 10.0                                                                                                                           
+                             predict_batch_size: 128                                                                                                                           
+                             lr_scheduler: cosine                                                                                                                              
+                             compile_model: true                                                                                                                               
+                             compile_mode: null                                                                                                                                
+                             device: auto                                                                                                                                      
+                             precision: fp16                                                                                                                                   
+                             force_cpu: true                                                                                                                                   
+                             mps: false                                                                                                                                        
+                             timeout: 3600                                                                                                                                     
+                             num_workers: 0                                                                                                                                    
+                             dataloader_start_method: null                                                                                                                     
+                             pin_memory: false                                                                                                                                 
+                             prefetch_factor: null                                                                                                                             
+                             use_shuffle_buffer: true                                                                                                                          
+                             shuffle_buffer_size: 100000                                                                                                                       
+                             shuffle_buffer_input_shards: 1                                                                                                                    
+                             num_sanity_val_steps: 0                                                                                                                           
+                             console_logging_steps: 2                                                                                                                          
+                             metrics_logging_steps: 2                                                                                                                          
+                             validate_before_training: false                                                                                                                   
+                             enable_verbose_logging: false                                                                                                                     
+                             enable_verbose_accelerate: true                                                                                                                   
+                             enable_verbose_s3: true                                                                                                                           
+                             mlflow_enabled: true                                                                                                                              
+                             mlflow_tracking_uri: ephemeral                                                                                                                    
+                             mlflow_experiment_name: null                                                                                                                      
+                             mlflow_workspace: instanovo                                                                                                                       
+                             mlflow_log_system_metrics: true                                                                                                                   
+                             mlflow_log_datasets: true                                                                                                                         
+                             mlflow_register_model: false                                                                                                                      
+                             mlflow_log_checkpoints: true                                                                                                                      
+                             mlflow_log_evaluations: true                                                                                                                      
+                             mlflow_eval_log_artifacts: true                                                                                                                   
+                             count_training_residues: true                                                                                                                     
+                             train_subset: 1.0                                                                                                                                 
+                             valid_subset: 1.0                                                                                                                                 
+                             validation_interval: 1000                                                                                                                         
+                             save_model: true                                                                                                                                  
+                             checkpoint_interval: 1000                                                                                                                         
+                             checkpoint_metric: null                                                                                                                           
+                             checkpoint_metric_mode: null                                                                                                                      
+                             ema_decay: null                                                                                                                                   
+                             ema_update_interval: 1                                                                                                                            
+                             keep_model_every_interval: false                                                                                                                  
+                             save_accelerator_state: false                                                                                                                     
+                             keep_accelerator_every_interval: null                                                                                                             
+                             resume_accelerator_state: null                                                                                                                    
+                             residue_conflict_resolution: name                                                                                                                 
+                             finetune: null                                                                                                                                    
+                             run_name: instanovo_unit_test                                                                                                                     
+                             tags:                                                                                                                                             
+                               variant: default                                                                                                                                
+                             warmup_iters: 480                                                                                                                                 
+                             n_beams: 1                                                                                                                                        
+                             training_steps: 4                                                                                                                                 
+                             model_save_folder_path: /tmp/pytest-of-root/pytest-0/test_training_logs_finite_heal1/train_test                                                   
+                             resume_checkpoint_path: null                                                                                                                      
+                             model:                                                                                                                                            
+                               n_peaks: 11                                                                                                                                     
+                               min_mz: 1.0                                                                                                                                     
+                               max_mz: 1000.0                                                                                                                                  
+                               remove_precursor_tol_da: 2.0                                                                                                                    
+                               max_charge: 3                                                                                                                                   
+                               precursor_tolerance_ppm: 50                                                                                                                     
+                               isotope_error_range:                                                                                                                            
+                               - 0                                                                                                                                             
+                               - 1                                                                                                                                             
+                               residue_ind_mass_threshold: 20                                                                                                                  
+                               residue_ind_mass_units: ppm                                                                                                                     
+                               residue_cum_mass_threshold: 0.5                                                                                                                 
+                               residue_cum_mass_units: da                                                                                                                      
+                               max_length: 6                                                                                                                                   
+                               dim_model: 320                                                                                                                                  
+                               n_head: 20                                                                                                                                      
+                               dim_feedforward: 1280                                                                                                                           
+                               encoder_layers: 6                                                                                                                               
+                               decoder_layers: 6                                                                                                                               
+                               dropout: 0.0                                                                                                                                    
+                               use_flash_attention: false                                                                                                                      
+                               peak_embedding_dtype: float64                                                                                                                   
+                               min_intensity: 0.01                                                                                                                             
+                             dataset:                                                                                                                                          
+                               train_path: ./tests/instanovo_test_resources/example_data/train.mgf                                                                             
+                               valid_path: ./tests/instanovo_test_resources/example_data/valid.mgf                                                                             
+                               valid_subset_of_train: null                                                                                                                     
+                               residue_remapping: {}                                                                                                                           
+                             residues:                                                                                                                                         
+                               residues:                                                                                                                                       
+                                 A: 10.5                                                                                                                                       
+                                 B: 20.75                                                                                                                                      
+                                 C: 15.68                                                                                                                                      
+                                 D: 18.25                                                                                                                                      
+                                 E: 12.33                                                                                                                                      
+                                                                                                                                                                               
+[12/11/26 08:54:29] INFO     Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}                                                               
+                    INFO     Loading training dataset...                                                                                                                       
+                    INFO     Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/train.mgf                                                                  
+[12/11/26 08:54:35] INFO     Saving temporary file to /tmp/tmpcn586hk5/temp_93200e423fd34bae83ef9ba5bf1c8217.parquet                                                           
+                    INFO     Verifying loaded data                                                                                                                             
+                    INFO     Loading validation dataset...                                                                                                                     
+                    INFO     Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/valid.mgf                                                                  
+                    INFO     Saving temporary file to /tmp/tmpb82dfjyp/temp_937dcd58641e4021894bed21fb16afb7.parquet                                                           
+                    INFO     Verifying loaded data                                                                                                                             
+[12/11/26 08:54:41] INFO     Counted training spectra for 5 residues.                                                                                                          
+[12/11/26 08:54:42] INFO     HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/parquet/parquet.py "HTTP/1.1 404 Not Found"                 
+                    INFO     Checking for unknown residues in 17,437 rows.                                                                                                     
+[12/11/26 08:54:52] INFO     Checking charge values...                                                                                                                         
+                    INFO     Data loaded from 15,500 training samples and 1,937 validation samples (unfiltered values)                                                         
+[12/11/26 08:54:54] INFO     Data loaders built                                                                                                                                
+                    INFO     Sample batch:                                                                                                                                     
+                    INFO      - spectra: torch.float32, torch.Size([32, 10, 2])                                                                                                
+                    INFO      - precursors: torch.float32, torch.Size([32, 3])                                                                                                 
+                    INFO      - spectra_mask: torch.bool, torch.Size([32, 10])                                                                                                 
+                    INFO      - peptides: torch.int64, torch.Size([32, 7])                                                                                                     
+                    INFO      - peptides_mask: torch.bool, torch.Size([32, 7])                                                                                                 
+                    INFO     Setting up model...                                                                                                                               
+                    INFO     Model has 17,682,248 parameters                                                                                                                   
+                    INFO     MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-euaaq4gf/mlflow.db                                              
+                    INFO     MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-euaaq4gf/mlflow.db                                                                     
+                    INFO     MLFlow workspace set to instanovo                                                                                                                 
+[12/11/26 08:54:55] INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: instanovo_unit_test_26_12_11_08_54 (ID: 4e7b0669cc1f43c0973fa4c7467af734)                                                     
+                    INFO     Logged training dataset 'train_example_data' to tracker (15,500 pre-filter samples)                                                               
+[12/11/26 08:54:56] INFO     Logged validation dataset 'valid_example_data' to tracker (1,937 samples)                                                                         
+                    INFO     Training setup complete.                                                                                                                          
+                    INFO      - Steps per validation: 1,000                                                                                                                    
+                    INFO      - Steps per checkpoint: 1,000                                                                                                                    
+                    INFO      - Total training steps: 4                                                                                                                        
+                    INFO     Estimating steps per epoch based on unfiltered training set size:                                                                                 
+                    INFO      - Estimated steps per epoch: 484                                                                                                                 
+                    INFO      - Estimated total epochs: 0.0                                                                                                                    
+                    WARNING  Total steps is less than estimated steps per epoch, this may result in less than one epoch during training                                        
+[12/11/26 08:54:57] INFO     MLFlow run ended: 4e7b0669cc1f43c0973fa4c7467af734 (FINISHED)                                                                                     
+                    INFO     Starting training...                                                                                                                              
+                    INFO     [TRAIN] [Epoch 00] [Step 000002/000004] [00:00:00/00:00:00, 0.35 s/step, 92 spectra/s, data wait 15%, over the last 2 steps]:                     
+                             train_loss_raw=2.0738, running_loss=2.0746, LR=0.000004                                                                                           
+[12/11/26 08:54:58] INFO     [TRAIN] [Epoch 00] [Step 000004/000004] [00:00:01/00:00:00, 0.32 s/step, 100 spectra/s, data wait 10%, over the last 2 steps]:                    
+                             train_loss_raw=1.9901, running_loss=2.0735, LR=0.000008                                                                                           
+                    INFO     [VALIDATION] [Epoch 00] Starting validation.                                                                                                      
+[12/11/26 08:54:59] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00001/00016] [00:00:01/00:00:19, 1.22 s/step]                                                        
+[12/11/26 08:55:02] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00003/00016] [00:00:03/00:00:19, 1.22 s/step]                                                        
+[12/11/26 08:55:04] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00005/00016] [00:00:06/00:00:19, 1.22 s/step]                                                        
+[12/11/26 08:55:06] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00007/00016] [00:00:08/00:00:19, 1.22 s/step]                                                        
+[12/11/26 08:55:09] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00009/00016] [00:00:10/00:00:19, 1.22 s/step]                                                        
+[12/11/26 08:55:11] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00011/00016] [00:00:13/00:00:19, 1.21 s/step]                                                        
+[12/11/26 08:55:14] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00013/00016] [00:00:15/00:00:19, 1.21 s/step]                                                        
+[12/11/26 08:55:16] INFO     [VALIDATION] [Epoch 00] [Step 000004] [Batch 00015/00016] [00:00:18/00:00:19, 1.21 s/step]                                                        
+[12/11/26 08:55:38] INFO     [VALIDATION] [Epoch 00] [Step 000004] train_loss=2.07354, valid_loss=1.95139                                                                      
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] Metrics:                                                                                                    
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - aa_er                       0.777                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - aa_prec                     0.118                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - aa_recall                   0.103                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_recall                  0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_prec                    0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_precision_recall_auc    0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_precision_coverage_auc  0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - aa_precision_coverage_auc   0.100                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_prec_at_0.50_coverage   0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_prec_at_0.90_coverage   0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_recall_at_0.010_fdr     0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_recall_at_0.050_fdr     0.000                                                                         
+[12/11/26 08:55:39] INFO     [VALIDATION] [Epoch 00] [Step 000004] - no_prediction_rate          0.000                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - precursor_match_rate        0.007                                                                         
+                    INFO     [VALIDATION] [Epoch 00] [Step 000004] - pep_recall_group_mean       0.000                                                                         
+[12/11/26 08:56:08] INFO     Validation complete, resuming training...                                                                                                         
+                    INFO     Saved model to /tmp/pytest-of-root/pytest-0/test_training_logs_finite_heal1/train_test/model_latest.ckpt                                          
+                    INFO     Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_training_logs_finite_heal1/train_test/model_latest.ckpt                                     
+                    INFO     [TRAIN] [Epoch 00] Epoch complete, total time 00:01:11                                                                                            
+                    INFO     First epoch complete:                                                                                                                             
+                    INFO     - Actual steps per epoch: 4                                                                                                                       
+                    INFO     - Actual total epochs: 1.0                                                                                                                        
+                    INFO     Training complete.                                                                                                                                
