@@ -958,9 +958,14 @@ class SpectrumDataFrame:
             )
 
         self._log("Removing unshuffled shards")
-        # Remove old temp files:
+        # Remove old temp files. Both sides are made absolute first: commonpath raises
+        # ValueError on a mix of absolute and relative paths, and _temp_directory is
+        # always absolute because tempfile.mkdtemp() returns an absolute path, so a
+        # relative entry in _file_paths -- a relative train_path, say -- would end the
+        # run here, after every shuffled shard has been written.
+        temp_directory = os.path.abspath(str(self._temp_directory))
         for fp in self._file_paths:
-            if os.path.commonpath([str(self._temp_directory), fp]) == self._temp_directory:
+            if os.path.commonpath([temp_directory, os.path.abspath(fp)]) == temp_directory:
                 try:
                     os.remove(fp)
                 except OSError as e:

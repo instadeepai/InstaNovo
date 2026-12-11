@@ -108,6 +108,25 @@ def test_preshuffle_mixes_rows_across_shards(tmp_path: Path) -> None:
     assert per_shard[0] not in ({0, 1, 2, 3, 4, 5}, {6, 7, 8, 9, 10, 11})
 
 
+def test_preshuffle_accepts_a_relative_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Shards named relative to the working directory preshuffle like absolute ones.
+
+    The shards are rewritten into an absolute tempfile.mkdtemp(), and the cleanup that
+    follows asks whether each original lies inside it. Comparing a relative original
+    with that absolute directory used to raise ValueError, after every shuffled shard
+    had already been written.
+    """
+    np.random.seed(0)
+    _shards(tmp_path, [6, 6])
+    monkeypatch.chdir(tmp_path)
+
+    sdf = SpectrumDataFrame(file_paths="shard-*.parquet", is_lazy=True, shuffle=True, preshuffle_across_shards=True)
+
+    assert sorted(_scans([sdf[i] for i in range(len(sdf))])) == list(range(12))
+    # The originals lie outside the temp directory, so preshuffling leaves them alone.
+    assert sorted(p.name for p in tmp_path.glob("shard-*.parquet")) == ["shard-0.parquet", "shard-1.parquet"]
+
+
 def test_shuffled_in_memory_data_reshuffles_after_each_pass() -> None:
     """Shuffled in-memory data returns every row once per pass, and starts a new pass after the last row."""
     np.random.seed(0)
