@@ -1,0 +1,1 @@
+INFO     instanovo.common.trainer:trainer.py:1493 Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat1/accelerator_state/latest

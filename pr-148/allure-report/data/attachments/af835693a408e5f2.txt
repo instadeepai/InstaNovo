@@ -1,0 +1,2 @@
+                    INFO     Saved model to /tmp/pytest-of-root/pytest-0/test_checkpoint_keeps_the_trai0/model_latest.ckpt                                                     
+                    INFO     Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_checkpoint_keeps_the_trai0/model_latest.ckpt                                                

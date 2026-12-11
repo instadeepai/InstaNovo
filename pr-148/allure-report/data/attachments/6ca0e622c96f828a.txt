@@ -1,0 +1,2 @@
+[12/11/26 08:37:41] WARNING  2 spectra repeat the scan number or position of an earlier spectrum. Their spectrum_id carries a '#<occurrence>' suffix so that it names one      
+                             spectrum.                                                                                                                                         

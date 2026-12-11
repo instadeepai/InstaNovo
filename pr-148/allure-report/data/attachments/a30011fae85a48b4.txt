@@ -1,0 +1,10 @@
+[12/11/26 08:47:50] INFO     25 targets scored, 0 skipped for tokens outside the vocabulary                                                                                    
+                    INFO     2 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_amino_acids_beyond_the_st0/out.yaml; per-residue report:                       
+                             /tmp/pytest-of-root/pytest-0/test_amino_acids_beyond_the_st0/eval_per_residue.csv                                                                 
+                    INFO     newly suppressed: ['O']                                                                                                                           
+                    INFO     no longer suppressed: none                                                                                                                        
+                    INFO     25 targets scored, 0 skipped for tokens outside the vocabulary                                                                                    
+                    INFO     1 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_amino_acids_beyond_the_st0/out.yaml; per-residue report:                       
+                             /tmp/pytest-of-root/pytest-0/test_amino_acids_beyond_the_st0/eval_per_residue.csv                                                                 
+                    INFO     newly suppressed: none                                                                                                                            
+                    INFO     no longer suppressed: ['O']                                                                                                                       

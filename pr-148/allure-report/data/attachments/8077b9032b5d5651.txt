@@ -1,0 +1,42 @@
+                    INFO     valid_acpt: 8 rows in 1 files                                                                                                                     
+                    INFO     valid_acpt precursor_mass: 1                                                                                                                      
+                    INFO     valid_acpt precursor_mass_pride: 0                                                                                                                
+                    INFO     valid_acpt precursor_unfit: 1                                                                                                                     
+                    INFO     valid_acpt outside_pool: 1                                                                                                                        
+                    INFO     valid_acpt maxquant_other: 0                                                                                                                      
+                    INFO     valid_acpt spike_in: 1                                                                                                                            
+[12/11/26 08:46:34] INFO     valid_acpt isobaric: 1                                                                                                                            
+                    INFO     valid_acpt compomics_only: 0                                                                                                                      
+                    INFO     valid_acpt procal: 1                                                                                                                              
+                    INFO     valid_acpt label_conflict: 1                                                                                                                      
+                    INFO     valid_acpt in_training: 1                                                                                                                         
+                    INFO     valid_acpt in_training_v3: 1                                                                                                                      
+                    INFO     valid_acpt valid_copy: 0                                                                                                                          
+                    INFO     {                                                                                                                                                 
+                              "label_flags": [                                                                                                                                 
+                               "spike_in",                                                                                                                                     
+                               "outside_pool",                                                                                                                                 
+                               "maxquant_other",                                                                                                                               
+                               "label_conflict",                                                                                                                               
+                               "precursor_mass",                                                                                                                               
+                               "isobaric",                                                                                                                                     
+                               "compomics_only"                                                                                                                                
+                              ],                                                                                                                                               
+                              "sets": {                                                                                                                                        
+                               "valid_acpt": {                                                                                                                                 
+                                "rows": 8,                                                                                                                                     
+                                "label_errors": 5,                                                                                                                             
+                                "flags": {                                                                                                                                     
+                                 "in_training": 1,                                                                                                                             
+                                 "in_training_v3": 1,                                                                                                                          
+                                 "isobaric": 1,                                                                                                                                
+                                 "label_conflict": 1,                                                                                                                          
+                                 "outside_pool": 1,                                                                                                                            
+                                 "precursor_mass": 1,                                                                                                                          
+                                 "precursor_unfit": 1,                                                                                                                         
+                                 "procal": 1,                                                                                                                                  
+                                 "spike_in": 1                                                                                                                                 
+                                }                                                                                                                                              
+                               }                                                                                                                                               
+                              }                                                                                                                                                
+                             }                                                                                                                                                 

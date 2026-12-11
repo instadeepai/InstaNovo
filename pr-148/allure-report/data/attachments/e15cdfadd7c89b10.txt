@@ -1,0 +1,1 @@
+INFO     instanovo.utils.file_downloader:file_downloader.py:63 Downloading model model-v1 from https://example.com/model.ckpt

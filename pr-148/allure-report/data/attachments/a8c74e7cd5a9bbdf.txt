@@ -1,0 +1,10 @@
+2026-12-11 09:17:08,276 S1: 1 rows, 1 new, 1 in total
+2026-12-11 09:17:08,279 S4: 1 rows, 1 new, 2 in total
+2026-12-11 09:17:08,281 S4_pride_gt1000: 1 rows, 1 new, 3 in total
+2026-12-11 09:17:08,286 P: 1 rows, 1 new, 4 in total
+2026-12-11 09:17:08,289 4 rows on the removal list
+2026-12-11 09:17:09,845 1/2 files read
+2026-12-11 09:17:09,863 4 distinct sequences, 4 peptidoforms once tokenized
+2026-12-11 09:17:09,869 16 training rows; 4 on the base list; 12 left to cap
+2026-12-11 09:17:09,874 cap 2: 5 rows over the cap; 7 training rows remain
+2026-12-11 09:17:09,874 {'training_rows': 16, 'base': ['/tmp/pytest-of-root/pytest-0/test_an_input_that_differs_fro0/build/removal_list/exclude_train_rows.parquet'], 'base_rows': 4, 'rows_after_base': 12, 'training_files': '52b0ad550671bc79e58bd65403f5aaac4d376d99b0be4b60d5623077f85635ea', 'precursors': 4, 'peptidoforms': 4, 'backbones': 4, 'spectra_per_precursor_quantiles': {'0.5': 2.0, '0.9': 7.0, '0.99': 7.0, '0.999': 7.0, '1.0': 7.0}, 'precursors_over_100': 0, 'stratify': {'experiment_name': {'values': 2}}, 'residues': '/__w/InstaNovo/InstaNovo/instanovo/configs/residues/v1.3.0.yaml', 'seed': 0, 'caps': {'2': {'cap': 2, 'rows_over_cap': 5, 'excluded_rows': 9, 'excluded_share': 0.5625, 'remaining': 7, 'remaining_share_of_rows_after_base': 0.58333, 'experiment_name_values_kept': 2}}}

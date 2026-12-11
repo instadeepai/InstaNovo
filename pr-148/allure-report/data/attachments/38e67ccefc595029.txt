@@ -1,0 +1,3 @@
+[12/11/26 08:24:06] WARNING  /tmp/pytest-of-root/pytest-0/test_file_without_a_stratum_co0/a.parquet has no column frag; its rows count as missing                              
+                    INFO     1/2 files read                                                                                                                                    
+                    WARNING  /tmp/pytest-of-root/pytest-0/test_file_without_a_stratum_co0/b.parquet has no column run; its rows count as missing                               

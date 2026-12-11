@@ -1,0 +1,4 @@
+INFO     instanovo.utils.file_downloader:file_downloader.py:63 Downloading model model-v1 from https://example.com/model.ckpt
+WARNING  instanovo.utils.file_downloader:file_downloader.py:130 Downloading model model-v1 failed (reset by peer); retrying in 2s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:130 Downloading model model-v1 failed (read timed out); retrying in 4s
+INFO     instanovo.utils.file_downloader:file_downloader.py:104 Cached model model-v1 at /tmp/pytest-of-root/pytest-0/test_dropped_connections_are_r0/model.ckpt
