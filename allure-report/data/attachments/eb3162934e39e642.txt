@@ -1,0 +1,5 @@
+                    INFO     Downloading checkpoint files from s3://bucket/run/accelerator_state/latest to                                                                     
+                             /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state                                                                    
+                    INFO     Found 3 files                                                                                                                                     
+                    INFO     Received checkpoint path: /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state                                          
+                    INFO     Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes1/accelerator_state                                      

@@ -1,0 +1,1 @@
+[12/11/26 04:58:45] INFO     Reading config from '/tmp/pytest-of-root/pytest-0/test_an_absolute_config_path_i0/my_configs' with name 'my_finetune'.                            

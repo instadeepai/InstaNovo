@@ -1,0 +1,1 @@
+WARNING  instanovo.common.tracking:tracking.py:446 Received SIGTERM, stopping.

@@ -1,0 +1,4 @@
+[12/11/26 04:57:59] INFO     Model model-v9 already cached at /tmp/pytest-of-root/pytest-0/test_an_incomplete_cache_is_do0/model-v9.ckpt                                       
+                    INFO     Loading model model-v9 (remote)                                                                                                                   
+                    WARNING  Failed to load cached model model-v9: it has 9 of the server's 10 bytes. Downloading it again. Error: unexpected end of file                      
+                    INFO     Loading newly downloaded model model-v9                                                                                                           

@@ -1,0 +1,4 @@
+INFO     split_labelled_data:split_labelled_data.py:813 Split proportions for this dataset (128 unique peptides):
+INFO     split_labelled_data:split_labelled_data.py:818   train: 102 (79.7%)  [target: 80.0%]
+INFO     split_labelled_data:split_labelled_data.py:818   test: 13 (10.2%)  [target: 10.0%]
+INFO     split_labelled_data:split_labelled_data.py:818   valid: 13 (10.2%)  [target: 10.0%]

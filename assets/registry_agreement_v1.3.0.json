@@ -1,0 +1,695 @@
+{
+  "registry": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/peptide_registry.parquet",
+  "registry_revision": "c0f12a4305fed80c3052a76a5c47e35ef6f40091",
+  "registry_sha256": "9f6395a509a4f213a025b880fd3b8e80f89d19fa78825051c5b683b1fff4bb4c",
+  "agree": false,
+  "missing_sets": [],
+  "block_peptides": {
+    "v13:train": 4348180,
+    "v13:validation": 35415,
+    "v13:test": 72626,
+    "benchmark": 193446
+  },
+  "block_overlaps": {
+    "benchmark&v13:test": 35798,
+    "benchmark&v13:train": 23,
+    "benchmark&v13:validation": 1,
+    "v13:test&v13:train": 0,
+    "v13:test&v13:validation": 0,
+    "v13:train&v13:validation": 0
+  },
+  "sets": [
+    {
+      "name": "v13_train",
+      "expected": "train",
+      "files": 422,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/train/part-*.parquet",
+      "peptides": 4348180,
+      "labels": {
+        "train": 4348180,
+        "validation": 0,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 152.8,
+      "train_overlaps": {},
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_acpt",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/acpt.parquet",
+      "peptides": 12489,
+      "labels": {
+        "train": 0,
+        "validation": 12489,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_phospho",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/phospho.parquet",
+      "peptides": 2401,
+      "labels": {
+        "train": 0,
+        "validation": 2401,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_pride",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/pride.parquet",
+      "peptides": 4847,
+      "labels": {
+        "train": 0,
+        "validation": 4847,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_massivekb",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/massivekb.parquet",
+      "peptides": 7117,
+      "labels": {
+        "train": 0,
+        "validation": 7117,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_lcfm",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/lcfm.parquet",
+      "peptides": 15457,
+      "labels": {
+        "train": 0,
+        "validation": 15457,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.0,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_valid_modifications",
+      "expected": "validation",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/validation/modifications.parquet",
+      "peptides": 6006,
+      "labels": {
+        "train": 0,
+        "validation": 6006,
+        "test": 0,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_acpt",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/acpt.parquet",
+      "peptides": 26608,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 26608,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.4,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_phospho",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/phospho.parquet",
+      "peptides": 8515,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 8515,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.4,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_pride",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/pride.parquet",
+      "peptides": 7418,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 7418,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_massivekb",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/massivekb.parquet",
+      "peptides": 19322,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 19322,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_lcfm",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/lcfm.parquet",
+      "peptides": 43178,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 43178,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_modifications",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/modifications.parquet",
+      "peptides": 6957,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 6957,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_moved",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/moved.parquet",
+      "peptides": 459,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 459,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.0,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "v13_test_calibration",
+      "expected": "test",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/calibration.parquet",
+      "peptides": 91,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 91,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_gluc",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_gluc.parquet",
+      "peptides": 40224,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 40224,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_helaqc",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_helaqc.parquet",
+      "peptides": 15515,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 15515,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_herceptin",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_herceptin.parquet",
+      "peptides": 125,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 125,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_immuno",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_immuno.parquet",
+      "peptides": 426,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 426,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.0,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_sbrodae",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_sbrodae.parquet",
+      "peptides": 7864,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 7864,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_snakevenoms",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_snakevenoms.parquet",
+      "peptides": 2116,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 2116,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_tplantibodies",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_tplantibodies.parquet",
+      "peptides": 4964,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 4964,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "bio_woundfluids",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/bio_woundfluids.parquet",
+      "peptides": 2264,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 2264,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_bacillus",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_bacillus.parquet",
+      "peptides": 17481,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 17481,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_clambacteria",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_clambacteria.parquet",
+      "peptides": 8080,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 8080,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.2,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_honeybee",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_honeybee.parquet",
+      "peptides": 18630,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 18630,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_human",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_human.parquet",
+      "peptides": 10848,
+      "labels": {
+        "train": 1,
+        "validation": 2,
+        "test": 10845,
+        "unregistered": 0
+      },
+      "disagreeing": 1,
+      "examples": {
+        "train": [
+          "LQESAGYVPVYLNFSAQTSSAR"
+        ]
+      },
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 1
+      },
+      "train_overlap_examples": [
+        "LQESAGYVPVYLNFSAQTSSAR"
+      ]
+    },
+    {
+      "name": "9spv2_mmazei",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_mmazei.parquet",
+      "peptides": 11934,
+      "labels": {
+        "train": 9,
+        "validation": 1,
+        "test": 11924,
+        "unregistered": 0
+      },
+      "disagreeing": 9,
+      "examples": {
+        "train": [
+          "AQAVGNLGSWR",
+          "CPFEALMLLGLPEALQEPTHR",
+          "EMFLEWEQEPAYR",
+          "GVLFALESALDAGLLDHK",
+          "LLYEENFEDR"
+        ]
+      },
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 9
+      },
+      "train_overlap_examples": [
+        "AQAVGNLGSWR",
+        "CPFEALMLLGLPEALQEPTHR",
+        "EMFLEWEQEPAYR",
+        "GVLFALESALDAGLLDHK",
+        "LLYEENFEDR"
+      ]
+    },
+    {
+      "name": "9spv2_mouse",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_mouse.parquet",
+      "peptides": 5630,
+      "labels": {
+        "train": 0,
+        "validation": 1,
+        "test": 5629,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_ricebean",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_ricebean.parquet",
+      "peptides": 11557,
+      "labels": {
+        "train": 0,
+        "validation": 0,
+        "test": 11557,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 1.1,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_tomato",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_tomato.parquet",
+      "peptides": 35787,
+      "labels": {
+        "train": 0,
+        "validation": 1,
+        "test": 35786,
+        "unregistered": 0
+      },
+      "disagreeing": 0,
+      "examples": {},
+      "seconds": 0.9,
+      "train_overlaps": {
+        "v13:train": 0
+      },
+      "train_overlap_examples": []
+    },
+    {
+      "name": "9spv2_yeast",
+      "expected": "benchmark",
+      "files": 1,
+      "pattern": "hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/test/9spv2_yeast.parquet",
+      "peptides": 13285,
+      "labels": {
+        "train": 13,
+        "validation": 5,
+        "test": 13267,
+        "unregistered": 0
+      },
+      "disagreeing": 13,
+      "examples": {
+        "train": [
+          "ALLNNPLLQDLLLR",
+          "AWASHNVLAK",
+          "CLLVSNPQLHPAVSAHVPGMMEK",
+          "DLTENLGALQLNNQGSEEDELNDTGVSSVK",
+          "FGHLQLSLDNPNR"
+        ]
+      },
+      "seconds": 0.8,
+      "train_overlaps": {
+        "v13:train": 13
+      },
+      "train_overlap_examples": [
+        "ALLNNPLLQDLLLR",
+        "AWASHNVLAK",
+        "CLLVSNPQLHPAVSAHVPGMMEK",
+        "DLTENLGALQLNNQGSEEDELNDTGVSSVK",
+        "FGHLQLSLDNPNR"
+      ]
+    }
+  ]
+}

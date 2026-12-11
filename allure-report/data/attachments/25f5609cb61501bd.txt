@@ -1,0 +1,2 @@
+[12/11/26 04:49:29] INFO     Saved model to /tmp/pytest-of-root/pytest-0/test_save_model_skips_mlflow_c0/model_latest.ckpt                                                     
+                    INFO     Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_save_model_skips_mlflow_c0/model_latest.ckpt                                                
