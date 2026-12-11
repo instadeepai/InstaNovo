@@ -1,0 +1,9 @@
+[12/11/26 09:50:19] INFO     1/1 files read                                                                                                                                    
+                    INFO     4 distinct sequences, 3 peptidoforms once tokenized                                                                                               
+                    INFO     58 training rows; 1 on the base list; 57 left to cap                                                                                              
+                    INFO     cap 5: 42 rows over the cap; 15 training rows remain                                                                                              
+                    INFO     {'training_rows': 58, 'base': ['/tmp/pytest-of-root/pytest-0/test_main_caps_every_precursor0/base.parquet'], 'base_rows': 1, 'rows_after_base':   
+                             57, 'training_files': 'ff94fa5922bdf39489ebfe0f17ed019c7ce9a0805da63df7ec5e9e762bc78a72', 'precursors': 3, 'peptidoforms': 3, 'backbones': 2,     
+                             'spectra_per_precursor_quantiles': {'0.5': 20.0, '0.9': 29.0, '0.99': 29.0, '0.999': 29.0, '1.0': 29.0}, 'precursors_over_100': 0, 'stratify': {},
+                             'residues': '/__w/InstaNovo/InstaNovo/instanovo/configs/residues/v1.3.0.yaml', 'seed': 0, 'caps': {'5': {'cap': 5, 'rows_over_cap': 42,           
+                             'excluded_rows': 43, 'excluded_share': 0.74138, 'remaining': 15, 'remaining_share_of_rows_after_base': 0.26316}}}                                 

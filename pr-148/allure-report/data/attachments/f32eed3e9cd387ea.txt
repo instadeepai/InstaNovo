@@ -1,2 +1,0 @@
-[12/11/26 09:16:31] WARNING  Remaining mass above the knapsack's 4000.0 Da ceiling; those spectra are decoded without the knapsack constraint until their remaining mass falls 
-                             below it. Rebuild the knapsack with a larger `max_mass` to constrain them.                                                                        

@@ -1,5 +1,0 @@
-2026-12-11 08:57:08,800 S1: 1 rows, 1 new, 1 in total
-2026-12-11 08:57:08,803 S4: 1 rows, 1 new, 2 in total
-2026-12-11 08:57:08,805 S4_pride_gt1000: 1 rows, 1 new, 3 in total
-2026-12-11 08:57:08,810 P: 1 rows, 1 new, 4 in total
-2026-12-11 08:57:08,812 4 rows on the removal list

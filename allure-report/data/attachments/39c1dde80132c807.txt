@@ -1,2 +1,0 @@
-[12/11/26 08:31:01] WARNING  Some suppressed residues not found in vocabulary: ['not-a-real-residue']                                                                          
-                    WARNING  Some suppressed residues not found in vocabulary: ['not-a-real-residue']                                                                          

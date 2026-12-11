@@ -1,1 +1,0 @@
-INFO     instanovo.cli:cli.py:144 Initializing InstaNovo inference.

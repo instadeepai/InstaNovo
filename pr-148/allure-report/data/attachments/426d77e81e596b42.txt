@@ -1,3 +1,0 @@
-                    INFO     {'release': '1.4.0', 'before': {'train': 3, 'validation': 1}, 'after': {'train': 3, 'validation': 1}, 'kept_training_peptides': 2,                
-                             'train_not_trained_on': 1, 'kept_training_rows': 2, 'registry': '/tmp/pytest-of-root/pytest-0/test_earlier_releases_are_kept0/registry.parquet',  
-                             'exclude': '/tmp/pytest-of-root/pytest-0/test_earlier_releases_are_kept0/exclude.parquet'}                                                        

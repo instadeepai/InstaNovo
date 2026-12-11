@@ -1,0 +1,10 @@
+[12/11/26 09:44:52] INFO     3 targets scored, 0 skipped for tokens outside the vocabulary                                                                                     
+                    INFO     2 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_selenocysteine_is_judged_0/out.yaml; per-residue report:                       
+                             /tmp/pytest-of-root/pytest-0/test_selenocysteine_is_judged_0/eval_per_residue.csv                                                                 
+                    INFO     newly suppressed: none                                                                                                                            
+                    INFO     no longer suppressed: none                                                                                                                        
+                    INFO     25 targets scored, 0 skipped for tokens outside the vocabulary                                                                                    
+                    INFO     2 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_selenocysteine_is_judged_0/out.yaml; per-residue report:                       
+                             /tmp/pytest-of-root/pytest-0/test_selenocysteine_is_judged_0/eval_per_residue.csv                                                                 
+                    INFO     newly suppressed: ['U']                                                                                                                           
+                    INFO     no longer suppressed: none                                                                                                                        

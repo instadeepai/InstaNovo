@@ -1,1 +1,0 @@
-INFO     build_removal_list:build_removal_list.py:98 x: 1 rows, 1 new, 1 in total
