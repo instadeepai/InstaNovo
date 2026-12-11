@@ -1,0 +1,20 @@
+# InstaNovo v1.2.0 training data: the dataset configuration the v1.1.0 and v1.2.0 checkpoints
+# were trained on. The train splits of ACPT, PRIDE, Phospho and Massive-KB shuffled together,
+# 59,343,421 spectra, validated on each source's validation split.
+# Use with residues/v1.2.0.yaml.
+# No peptide registry check (base.yaml's default): the registry describes the v1.3.0 splits, and many peptides
+# of this v1.2.0 corpus are ones it holds out for validation and test.
+
+defaults:
+  - base
+  - _self_
+
+# Training spectra: a file, a glob, a directory of SpectrumDataFrame shards or a list of them
+train_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/shuffled/extended_massivekb_combined/*.parquet
+# Validation spectra, as for train_path. A mapping of names to paths reports the validation metrics of each
+# separately. Unset splits the validation set off the training set, see valid_subset_of_train.
+valid_path:
+  "acpt": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/acpt/*-valid-*.parquet
+  "phospho": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/phospho/*-valid-*.parquet
+  "pride": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/pride/*-valid-*.parquet
+  "massivekb": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/massivekb/*-valid-*.parquet

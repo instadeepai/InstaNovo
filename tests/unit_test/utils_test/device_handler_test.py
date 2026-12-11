@@ -2,14 +2,21 @@ from typing import Any
 from unittest.mock import MagicMock, patch
 
 import pytest
-from omegaconf import DictConfig
+import torch
+from omegaconf import DictConfig, OmegaConf
 
+from instanovo.utils import device_handler
 from instanovo.utils.device_handler import (
     apply_device_config,
+    apply_requested_device,
+    build_supports,
     check_device,
+    cuda_problem,
     detect_device,
     get_device_capabilities,
     get_device_config_updates,
+    mixed_precision,
+    nvidia_driver_version,
     validate_and_configure_device,
 )
 
@@ -189,7 +196,7 @@ class TestValidateAndConfigureDevice:
     def test_mps_available_and_requested(self, mock_capabilities: MagicMock, caplog: Any) -> None:
         """Test when MPS is available and requested."""
         mock_capabilities.return_value = {"cuda": False, "mps": True}
-        config = DictConfig({"mps": True, "force_cpu": False})
+        config = DictConfig({"device": "auto", "mps": True, "force_cpu": False})
 
         validate_and_configure_device(config)
 
@@ -201,7 +208,7 @@ class TestValidateAndConfigureDevice:
     def test_mps_not_available_but_requested(self, mock_capabilities: MagicMock, caplog: Any) -> None:
         """Test when MPS is requested but not available."""
         mock_capabilities.return_value = {"cuda": False, "mps": False}
-        config = DictConfig({"mps": True, "force_cpu": False})
+        config = DictConfig({"device": "auto", "mps": True, "force_cpu": False})
 
         validate_and_configure_device(config)
 
@@ -212,7 +219,7 @@ class TestValidateAndConfigureDevice:
     def test_mps_requested_but_force_cpu_set(self, mock_capabilities: MagicMock, caplog: Any) -> None:
         """Test when MPS is requested but force_cpu is True."""
         mock_capabilities.return_value = {"cuda": False, "mps": True}
-        config = DictConfig({"mps": True, "force_cpu": True})
+        config = DictConfig({"device": "auto", "mps": True, "force_cpu": True})
 
         validate_and_configure_device(config)
 
@@ -223,7 +230,7 @@ class TestValidateAndConfigureDevice:
     def test_cuda_not_available_no_force_cpu(self, mock_capabilities: MagicMock, caplog: Any) -> None:
         """Test when CUDA is not available and force_cpu is False."""
         mock_capabilities.return_value = {"cuda": False, "mps": False}
-        config = DictConfig({"mps": False, "force_cpu": False})
+        config = DictConfig({"device": "auto", "mps": False, "force_cpu": False})
 
         validate_and_configure_device(config)
 
@@ -356,3 +363,183 @@ class TestEdgeCases:
         assert config["mps"]
         assert config["force_fp32"]
         assert not config["force_cpu"]
+
+
+CU126_ARCHS = ["sm_50", "sm_60", "sm_70", "sm_75", "sm_80", "sm_86", "sm_90"]
+CU130_ARCHS = ["sm_75", "sm_80", "sm_86", "sm_90", "sm_100", "sm_120"]
+
+
+@pytest.mark.parametrize(
+    ("capability", "arch_list", "supported"),
+    [
+        ((9, 0), CU126_ARCHS, True),  # H100 on the CUDA 12.6 build
+        ((12, 0), CU126_ARCHS, False),  # RTX 50xx on the CUDA 12.6 build
+        ((12, 0), CU130_ARCHS, True),  # RTX 50xx on the CUDA 13.0 build
+        ((7, 0), CU130_ARCHS, False),  # V100 on the CUDA 13.0 build
+        ((8, 9), CU126_ARCHS, True),  # sm_86 kernels run on 8.9
+        ((12, 0), ["sm_90", "compute_90"], True),  # PTX compiles for newer GPUs
+    ],
+)
+def test_build_supports(capability: tuple[int, int], arch_list: list[str], supported: bool) -> None:
+    """A build runs on a GPU with kernels of its major version at or below its minor, or with older PTX."""
+    assert build_supports(capability, arch_list) == supported
+
+
+@pytest.mark.parametrize(
+    ("line", "version"),
+    [
+        ("NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.71.05  Release Build  (dvs-builder@host)", "595.71.05"),
+        ("NVRM version: NVIDIA UNIX x86_64 Kernel Module  535.104.05  Sat Aug 19 01:15:15 UTC 2023", "535.104.05"),
+    ],
+)
+def test_nvidia_driver_version(tmp_path: Any, monkeypatch: pytest.MonkeyPatch, line: str, version: str) -> None:
+    """The driver version is read from the kernel module's version line, open or proprietary."""
+    path = tmp_path / "version"
+    path.write_text(line + "\nGCC version: gcc 12\n")
+    monkeypatch.setattr(device_handler, "NVIDIA_DRIVER_FILE", path)
+    assert nvidia_driver_version() == version
+
+
+def test_no_driver_no_problem(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A machine without an NVIDIA driver and without CUDA has nothing to warn about."""
+    monkeypatch.setattr(device_handler, "NVIDIA_DRIVER_FILE", tmp_path / "missing")
+    with patch("torch.cuda.is_available", return_value=False):
+        assert cuda_problem() is None
+
+
+def test_driver_without_cuda_names_the_driver_and_the_build(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A loaded driver that PyTorch can't use is reported with the driver version and the build's CUDA version."""
+    path = tmp_path / "version"
+    path.write_text("NVRM version: NVIDIA UNIX x86_64 Kernel Module  550.54.15  Tue Mar 5 2024\n")
+    monkeypatch.setattr(device_handler, "NVIDIA_DRIVER_FILE", path)
+    monkeypatch.setattr(torch.version, "cuda", "13.0")
+    with patch("torch.cuda.is_available", return_value=False):
+        problem = cuda_problem()
+    assert problem is not None and "550.54.15" in problem and "CUDA 13.0" in problem and "580" in problem
+    monkeypatch.setattr(torch.version, "cuda", None)
+    with patch("torch.cuda.is_available", return_value=False):
+        assert "CPU-only build" in (cuda_problem() or "")
+
+
+def test_gpu_without_kernels_is_reported() -> None:
+    """A GPU the build has no kernels for is named with its capability and the build's architectures."""
+    with (
+        patch("torch.cuda.is_available", return_value=True),
+        patch("torch.cuda.get_device_capability", return_value=(12, 0)),
+        patch("torch.cuda.get_arch_list", return_value=CU126_ARCHS),
+        patch("torch.cuda.get_device_name", return_value="NVIDIA GeForce RTX 5060 Ti"),
+    ):
+        problem = cuda_problem()
+    assert problem is not None and "RTX 5060 Ti" in problem and "12.0" in problem and "cu130" in problem
+
+
+def test_validate_logs_the_problem() -> None:
+    """Device validation logs why the GPU can't be used before falling back to the CPU."""
+    with (
+        patch.object(device_handler, "cuda_problem", return_value="the reason"),
+        patch.object(device_handler.logger, "warning") as warning,
+        patch("torch.cuda.is_available", return_value=False),
+        patch("torch.backends.mps.is_available", return_value=False),
+    ):
+        config = DictConfig({"device": "auto", "mps": False, "force_cpu": False})
+        validate_and_configure_device(config)
+    assert warning.call_args_list[0].args == ("the reason",)
+    assert config["force_cpu"] is True
+
+
+class TestMixedPrecision:
+    """Test the mixed_precision function."""
+
+    @pytest.mark.parametrize(
+        ("cuda", "bf16", "config", "expected"),
+        [
+            (True, True, {"precision": "fp16", "force_cpu": False}, "fp16"),
+            (True, True, {"precision": "bf16", "force_cpu": False}, "bf16"),
+            (True, False, {"precision": "bf16", "force_cpu": False}, "fp16"),
+            (True, True, {"precision": "fp32", "force_cpu": False}, "no"),
+            (True, True, {"precision": "bf16", "force_cpu": True}, "no"),
+            (False, False, {"precision": "fp16", "force_cpu": False}, "no"),
+        ],
+    )
+    def test_mode(self, cuda: bool, bf16: bool, config: dict[str, Any], expected: str) -> None:
+        """Mixed precision needs CUDA and an unforced device, bf16 falls back to fp16 without hardware support."""
+        with patch("torch.cuda.is_available", return_value=cuda), patch("torch.cuda.is_bf16_supported", return_value=bf16):
+            assert mixed_precision(DictConfig(config)) == expected
+
+    @pytest.mark.parametrize("precision", ["fp8", "no", False])
+    def test_an_unknown_precision_is_rejected(self, precision: Any) -> None:
+        """A misspelt precision, or accelerate's own "no", fails instead of silently running in another precision."""
+        with patch("torch.cuda.is_available", return_value=True), pytest.raises(ValueError, match="precision must be one of"):
+            mixed_precision(DictConfig({"precision": precision, "force_cpu": False}))
+
+    def test_the_replaced_fp16_flag_is_rejected(self) -> None:
+        """A config that still sets `fp16` fails rather than having the flag ignored."""
+        with pytest.raises(ValueError, match="replaced by `precision`"):
+            mixed_precision(DictConfig({"fp16": False, "precision": "fp16", "force_cpu": False}))
+
+    @pytest.mark.parametrize("missing", ["precision", "force_cpu"])
+    def test_a_config_without_a_setting_fails(self, missing: str) -> None:
+        """Both settings are declared in the base configs, so a config without one is an error, not a default."""
+        config = {"precision": "fp16", "force_cpu": False}
+        del config[missing]
+        with patch("torch.cuda.is_available", return_value=False), pytest.raises(KeyError, match=missing):
+            mixed_precision(DictConfig(config))
+
+
+class TestApplyRequestedDevice:
+    """Test the apply_requested_device function."""
+
+    def test_auto_leaves_the_flags_alone(self) -> None:
+        """`auto` keeps force_cpu and mps as configured."""
+        settings = DictConfig({"device": "auto", "force_cpu": False})
+        apply_requested_device(settings)
+        assert settings.force_cpu is False
+
+    def test_a_config_without_device_fails(self) -> None:
+        """`device` is declared in the base configs, so a config without it is an error, not a default."""
+        with pytest.raises(KeyError, match="device"):
+            apply_requested_device(DictConfig({"force_cpu": False}))
+
+    def test_cpu_forces_the_cpu(self) -> None:
+        """`cpu` needs no hardware and sets force_cpu."""
+        config = DictConfig({"device": "cpu", "force_cpu": False})
+        apply_requested_device(config)
+        assert config.force_cpu is True
+
+    @patch("instanovo.utils.device_handler.get_device_capabilities", return_value={"cuda": True, "mps": False})
+    def test_cuda_clears_force_cpu(self, mock_capabilities: MagicMock) -> None:
+        """`cuda` on a machine with CUDA turns off force_cpu and mps."""
+        config = DictConfig({"device": "cuda", "force_cpu": True, "mps": True})
+        apply_requested_device(config)
+        assert (config.force_cpu, config.mps) == (False, False)
+
+    @patch("instanovo.utils.device_handler.get_device_capabilities", return_value={"cuda": False, "mps": False})
+    def test_unavailable_device_fails(self, mock_capabilities: MagicMock) -> None:
+        """A requested device that isn't there fails instead of quietly running elsewhere."""
+        with pytest.raises(RuntimeError, match="device=cuda was requested"):
+            apply_requested_device(DictConfig({"device": "cuda"}))
+
+    def test_unknown_device_is_rejected(self) -> None:
+        """A misspelt device fails."""
+        with pytest.raises(ValueError, match="device must be one of"):
+            apply_requested_device(DictConfig({"device": "gpu"}))
+
+
+@pytest.mark.parametrize("config_fixture", ["instanovo_config", "instanovoplus_config"])
+def test_mps_for_training_adds_no_force_fp32(config_fixture: str, request: pytest.FixtureRequest) -> None:
+    """Selecting MPS for training works, although a training config has no `force_fp32`.
+
+    Only inference reads `force_fp32`. A training config composed by Hydra takes no new keys, so
+    setting it stopped training on Apple silicon with `Key 'force_fp32' is not in struct`.
+    """
+    config = request.getfixturevalue(config_fixture)
+    assert OmegaConf.is_struct(config)
+    assert "force_fp32" not in config
+
+    apply_device_config(config, "mps")
+    assert config["mps"]
+
+    with patch.object(device_handler, "get_device_capabilities", return_value={"cuda": False, "mps": True}):
+        validate_and_configure_device(config)
+    assert config["mps"]
+    assert "force_fp32" not in config

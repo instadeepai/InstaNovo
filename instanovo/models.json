@@ -1,5 +1,17 @@
 {
   "transformer": {
+    "instanovo-v1.3.0": {
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovo-v1.3.0-seed102.ckpt"
+    },
+    "instanovo-v1.3.0-seed102": {
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovo-v1.3.0-seed102.ckpt"
+    },
+    "instanovo-v1.3.0-seed101": {
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovo-v1.3.0-seed101.ckpt"
+    },
+    "instanovo-v1.3.0-seed103": {
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovo-v1.3.0-seed103.ckpt"
+    },
     "instanovo-v1.2.0": {
       "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.2.0/instanovo-v1.2.0.ckpt"
     },
@@ -7,13 +19,17 @@
       "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.1.0/instanovo-v1.1.0.ckpt"
     },
     "instanovo-v1.0.0": {
-      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.0.0/instanovo_extended.ckpt"
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.0.0/instanovo_extended.ckpt",
+      "note": "most cysteines in its training data were labelled as unmodified, so its cysteine predictions are unreliable. Prefer a later checkpoint."
     },
     "instanovo-phospho-v1.0.0": {
       "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.1.2/instanovo-phospho-v1.0.0.ckpt"
     }
   },
   "diffusion": {
+    "instanovoplus-v1.3.0-alpha": {
+      "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.3.0/instanovoplus-v1.3.0-alpha.ckpt"
+    },
     "instanovoplus-v1.1.0": {
       "remote": "https://github.com/instadeepai/InstaNovo/releases/download/1.1.3/instanovoplus-v1.1.0.ckpt"
     }

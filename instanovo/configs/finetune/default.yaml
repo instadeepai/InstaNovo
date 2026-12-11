@@ -1,17 +1,15 @@
-# By default, no parameters are frozen
-# If specified, freeze parameters and
-# unfreeze them after the specified number
-# of steps (duration_steps) or epochs (duration_epochs)
+# A schedule that freezes parameters when fine-tuning starts and unfreezes them in phases. Select it with
+# +finetune=default, without a schedule every parameter trains from the start.
 
-# Format of the unfreeze schedule
-# - "duration_epochs": Duration of each phase in epochs
-# - "duration_steps": Duration of each phase in steps
-# - "start_epoch": Start epoch of each phase
-# - "start_step": Start step of each phase
+# How each phase of unfreeze_schedule says when it starts: start_epoch or start_step, the epoch or step it
+# starts at, or duration_epochs or duration_steps, how long it lasts, each phase starting when the one
+# before ends.
 unfreeze_format: start_epoch
 
-verbose: True # Print unfreeze schedule and progress
+verbose: True # Logs the unfreeze schedule when training starts.
 
+# Phases, in order, each unfreezing the parameters whose names match its params patterns. The first phase
+# starts at step 0, parameters no phase has reached stay frozen.
 unfreeze_schedule:
   - start_epoch: 0
     params:

@@ -157,8 +157,19 @@ cython_debug/
 # data folders
 ProteomeTools_data/
 
-# GCP credentials
-ext-dtu-denovo-sequencing-gcp*.json
+# GCP credentials. Broad on purpose: the point is that no service-account key is
+# ever committed, whichever project it belongs to.
+*gcp*.json
+gcp_credentials.json
+
+# Other credentials
+.netrc
+.aichor_credentials
+.mlflow_credentials
+
+# local DBs
+mlflow.db
+optuna.db
 
 # Allure test results
 allure_results/

@@ -2,21 +2,20 @@ from __future__ import annotations
 
 import copy
 import logging
-import os
+from pathlib import Path
 
 import polars as pl
 import pytest
 import torch
 from omegaconf import DictConfig
-from torch.utils.data import DataLoader
 
 from instanovo.diffusion.data import DiffusionDataProcessor
 from instanovo.diffusion.multinomial_diffusion import InstaNovoPlus
 from instanovo.diffusion.predict import DiffusionPredictor
 from instanovo.inference.diffusion import DiffusionDecoder
-from instanovo.utils.data_handler import SpectrumDataFrame
 from instanovo.utils.device_handler import check_device
 from tests.conftest import reset_seed
+from tests.integration.helpers import assert_config_matches_checkpoint, assert_first_item, first_batch, load_test_dataset
 
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
@@ -34,139 +33,51 @@ def test_model(
 
     diffusion_model, config, diffusion_decoder = instanovoplus_model
 
-    assert diffusion_model.residue_set.residue_masses == temp_config.residues["residues"]
-    assert diffusion_model.residue_set.residue_remapping == temp_config.residues.get("residue_remapping", {})
+    assert_config_matches_checkpoint(
+        diffusion_model.residue_set,
+        temp_config,
+        config,
+        ["n_peaks", "min_mz", "max_mz", "min_intensity", "remove_precursor_tol_da", "max_length"],
+    )
     assert diffusion_model.config["vocab_size"] == 8
 
-    assert temp_config.model["n_peaks"] == config["n_peaks"]
-    assert temp_config.model["min_mz"] == config["min_mz"]
-    assert temp_config.model["max_mz"] == config["max_mz"]
-    assert temp_config.model["min_intensity"] == config["min_intensity"]
-    assert temp_config.model["remove_precursor_tol"] == config["remove_precursor_tol"]
-    assert temp_config.model["max_length"] == config["max_length"]
-
     _, data_dir = dir_paths
-    df = pl.read_ipc(os.path.join(data_dir, "test.ipc"))
-    sdf = SpectrumDataFrame(df=df, is_lazy=False)
     processor = DiffusionDataProcessor(
         diffusion_model.residue_set,
         n_peaks=config.get("n_peaks", 200),
         min_mz=config.get("min_mz", 50.0),
         max_mz=config.get("max_mz", 2500.0),
         min_intensity=config.get("min_intensity", 0.01),
-        remove_precursor_tol=config.get("remove_precursor_tol", 2.0),
-        return_str=False,
+        remove_precursor_tol_da=config.get("remove_precursor_tol_da", 2.0),
         reverse_peptide=False,
         peptide_pad_length=config.get("max_length", 40),
         peptide_pad_value=diffusion_model.residue_set.PAD_INDEX,
         add_eos=False,
         use_spectrum_utils=True,
     )
-    ds = sdf.to_dataset(in_memory=True)
-    ds = ds.map(processor.process_row)
-    ds.set_format(type="torch", columns=processor.get_expected_columns())
-
-    assert len(ds) == 1938
-
-    batch = ds[0]
-
-    assert torch.allclose(
-        batch["spectra"],
-        torch.Tensor(
-            [
-                [13.0941, 0.2582],
-                [13.9275, 0.3651],
-                [17.4275, 0.3651],
-                [22.4308, 0.2582],
-                [22.6541, 0.3651],
-                [27.6575, 0.2582],
-                [41.3176, 0.3651],
-                [49.5979, 0.2582],
-                [91.4579, 0.2582],
-                [93.9579, 0.3651],
-            ]
-        ),
-        rtol=1.5e-04,
-    )
-    assert batch["precursor_mz"] == 112.207876
-    assert batch["precursor_charge"] == 1.0
-    assert torch.allclose(
-        batch["peptide"],
-        torch.tensor([4, 3, 5, 5, 7, 6]),
-        rtol=1e-04,
-    )
-
-    dl = DataLoader(ds, batch_size=2, num_workers=0, shuffle=False, collate_fn=processor.collate_fn)
-    batch = next(iter(dl))
-
-    assert torch.allclose(
-        batch["spectra"],
-        torch.tensor(
-            [
-                [
-                    [13.0941, 0.2582],
-                    [13.9275, 0.3651],
-                    [17.4275, 0.3651],
-                    [22.4308, 0.2582],
-                    [22.6541, 0.3651],
-                    [27.6575, 0.2582],
-                    [41.3176, 0.3651],
-                    [49.5979, 0.2582],
-                    [91.4579, 0.2582],
-                    [93.9579, 0.3651],
-                ],
-                [
-                    [20.3876, 0.2582],
-                    [24.0176, 0.3651],
-                    [25.6376, 0.2582],
-                    [31.3479, 0.3651],
-                    [40.5576, 0.3651],
-                    [42.1776, 0.2582],
-                    [50.0176, 0.2582],
-                    [62.5979, 0.2582],
-                    [67.7779, 0.3651],
-                    [90.6079, 0.3651],
-                ],
-            ]
-        ),
-        rtol=1.5e-04,
-    )
-    assert torch.allclose(
-        batch["precursors"],
-        torch.tensor([[111.2006, 1.0000, 112.2079], [110.3506, 1.0000, 111.3579]]),
-    )
-    assert torch.equal(
-        batch["spectra_mask"],
-        torch.tensor(
-            [
-                [False, False, False, False, False, False, False, False, False, False],
-                [False, False, False, False, False, False, False, False, False, False],
-            ]
-        ),
-    )
-    assert torch.allclose(batch["peptides"], torch.tensor([[4, 3, 5, 5, 7, 6], [7, 5, 4, 7, 3, 4]]))
+    ds = load_test_dataset(data_dir, processor)
+    assert_first_item(ds, peptide=[4, 3, 5, 5, 7, 6])
+    batch = first_batch(ds, processor, peptides=[[4, 3, 5, 5, 7, 6], [7, 5, 4, 7, 3, 4]], num_workers=0)
 
     reset_seed()
     with torch.no_grad():
-        # output = diffusion_model(
-        #     spectra=batch["spectra"],
-        #     spectra_mask=batch["spectra_mask"],
-        #     precursors=batch["precursors"],
-        # )
-        # predictions = output.argmax(dim=-1)
-        _ = diffusion_decoder.decode(
+        output = diffusion_decoder.decode(
             spectra=batch["spectra"].to(device),
             spectra_padding_mask=batch["spectra_mask"].to(device),
             precursors=batch["precursors"].to(device),
         )
 
-    # pred_str = "".join(predictions[0])
     target_str = "".join(diffusion_model.residue_set.decode(batch["peptides"][0], reverse=False))
-
     assert target_str == "BACCED"
-    # TODO: Fix diffusion determinism
-    # assert pred_str == "CDDDCC"
-    # assert probabilities[0] == pytest.approx(-0.65, rel=1e-1)
+
+    if device != "cpu":
+        # Only the CPU samples the same tokens on every machine, a GPU or MPS can pick another of near-equal
+        # probability, so check only the output's shape there.
+        assert len(output["predictions"]) == 2
+        return
+
+    assert "".join(output["predictions"][0]) == "EBDEAC"
+    assert output["prediction_log_probability"][0] == pytest.approx(-0.0674, rel=1e-1)
 
 
 def test_diffusion_model_inference(
@@ -174,7 +85,7 @@ def test_diffusion_model_inference(
 ) -> None:
     """Test diffusion model inference."""
     temp_config = copy.deepcopy(instanovoplus_inference_config)
-    check_device(config=temp_config)
+    device = check_device(config=temp_config)
 
     reset_seed()
     predictor = DiffusionPredictor(temp_config)
@@ -184,16 +95,35 @@ def test_diffusion_model_inference(
 
     assert temp_config["subset"] == 1
     assert pred_df["targets"][0] == "DDCA"
-    # TODO: Fix diffusion determinism
-    # assert pred_df[temp_config["prediction_col"]][0] == "CDDDCC"
-    # assert pred_df[temp_config["log_probs_col"]][0] == pytest.approx(-0.585, rel=1e-1)
+    if device != "cpu":
+        # As in test_model: only the CPU's samples are the same on every machine.
+        return
+    assert pred_df[temp_config["prediction_col"]][0] == "ADBB"
+    assert pred_df[temp_config["log_probs_col"]][0] == pytest.approx(-0.0443, rel=1e-1)
+
+
+def test_diffusion_predictions_repeat_with_the_default_config(instanovoplus_inference_config: DictConfig, tmp_path: Path) -> None:
+    """InstaNovo+ samples at every step, so prediction is seeded by default and a second run repeats the first."""
+    assert instanovoplus_inference_config["seed"] is not None
+    outputs = []
+    for run in range(2):
+        temp_config = copy.deepcopy(instanovoplus_inference_config)
+        temp_config["output_path"] = str(tmp_path / f"run_{run}.csv")
+        check_device(config=temp_config)
+        # A different global random state for each run: the predictor must seed itself.
+        torch.manual_seed(run)
+        DiffusionPredictor(temp_config).predict()
+        outputs.append(pl.read_csv(temp_config["output_path"]))
+
+    columns = [instanovoplus_inference_config["prediction_col"], instanovoplus_inference_config["log_probs_col"]]
+    assert outputs[0].select(columns).equals(outputs[1].select(columns))
 
 
 def test_diffusion_model_inference_refinement(dir_paths: tuple[str, str], instanovoplus_inference_config: DictConfig) -> None:
     """Test diffusion model inference."""
     root_dir, _ = dir_paths
     temp_config = copy.deepcopy(instanovoplus_inference_config)
-    check_device(config=temp_config)
+    device = check_device(config=temp_config)
 
     # Test refinement mode
     temp_config["refine"] = True
@@ -206,7 +136,8 @@ def test_diffusion_model_inference_refinement(dir_paths: tuple[str, str], instan
     pred_df = pl.read_csv(temp_config["output_path"])
 
     assert pred_df["targets"][0] == "DDCA"
-
-    # TODO: Fix diffusion determinism
-    # assert pred_df[temp_config["prediction_col"]][0] == "CDDDCC"
-    # assert pred_df[temp_config["log_probs_col"]][0] == pytest.approx(-2.01, rel=1e-1)
+    if device != "cpu":
+        # As in test_model: only the CPU's samples are the same on every machine.
+        return
+    assert pred_df[temp_config["prediction_col"]][0] == "BBEBE"
+    assert pred_df[temp_config["log_probs_col"]][0] == pytest.approx(-0.0779, rel=1e-1)

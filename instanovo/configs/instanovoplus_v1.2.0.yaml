@@ -1,0 +1,16 @@
+# Stage 1 of the InstaNovo+ shipped in release 1.2.x (instanovoplus-v1.1.0): the settings in
+# instanovoplus.yaml with the v1.2.0 model, data and residues, at 200 diffusion steps.
+# instanovoplus_distill_v1.2.0.yaml is stage 2. `make train_instanovoplus_v1.2.0` runs both.
+#
+# The 2025 run trained on 4 GPUs at 128 spectra each for 30 epochs. On one GPU that is about
+# 14,500,000 steps of 128.
+defaults:
+  - instanovoplus
+  - _self_
+  - override model: instanovoplus_base_v1.2.0
+  - override dataset: v1.2.0
+  - override residues: v1.2.0
+
+run_name: instanovoplus_v1.2.0
+training_steps: 14_500_000
+model_save_folder_path: "checkpoints/instanovoplus-v1.2.0-200-steps"

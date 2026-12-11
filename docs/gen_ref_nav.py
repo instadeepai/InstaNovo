@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #     "mkdocs-autorefs",
 #     "mkdocs-gen-files",
@@ -25,8 +25,9 @@ from pathlib import Path
 
 import mkdocs_gen_files
 
-# Folders for which we don't want to create code documentation but which can contain *.py files
-IGNORE_DIRS = ("build", "data", "docs_public", "docs", "tests", "scripts", "utils", ".venv", "contrastive", "search")
+# Folders for which we don't want to create code documentation but which can contain *.py files.
+# contrastive and search are not part of the released package yet.
+IGNORE_DIRS = ("build", "data", "docs_public", "docs", "tests", "scripts", ".venv", "contrastive", "search")
 
 
 def is_ignored_directory(module_path: Path) -> bool:
@@ -34,13 +35,23 @@ def is_ignored_directory(module_path: Path) -> bool:
     return any(part in IGNORE_DIRS for part in module_path.parts)
 
 
+def is_private(module_path: Path) -> bool:
+    """Check if the module or a package containing it is private (`_name`, not `__init__`)."""
+    return any(part.startswith("_") and not part.startswith("__") for part in module_path.parts)
+
+
 def is_ignored_file(module_path: Path) -> bool:
-    """Check if the file is a test file or ignored file."""
-    return module_path.parts[-1].endswith("_test") or module_path.parts[-1] in (
-        "mlflow_auth",
-        "types",
-        "constants",
-        "cli",
+    """Check if the file is a test file, a private module or an ignored file."""
+    return (
+        is_private(module_path)
+        or module_path.parts[-1].endswith("_test")
+        or module_path.parts[-1]
+        in (
+            "mlflow_auth",
+            "types",
+            "constants",
+            "cli",
+        )
     )
 
 
@@ -48,7 +59,7 @@ def process_python_files(source_directory: str, module_name: str) -> None:
     """Generate documentation paths for Python files in the source directory."""
     nav = mkdocs_gen_files.Nav()
 
-    for python_file in sorted(Path(source_directory).rglob("*.py")):
+    for python_file in sorted(Path(source_directory, module_name).rglob("*.py")):
         relative_module_path = python_file.relative_to(source_directory).with_suffix("")
 
         if not is_ignored_directory(relative_module_path) and not is_ignored_file(relative_module_path):

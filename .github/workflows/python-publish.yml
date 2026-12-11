@@ -1,10 +1,13 @@
-# This workflow will upload a Python Package using Twine when a release is created
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#publishing-to-package-registries
-
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
+# Build once, prove the distribution installs and runs, then publish it.
+#
+# Unit tests run against the source tree, so they pass whatever the wheel contains: a
+# packaging regression — a wheel with no Hydra config groups, say — reaches users
+# unnoticed unless something installs the built distribution and runs it. A PyPI version
+# can never be reused, so a bad upload costs a version number.
+#
+# The PyPI upload authenticates with the repository secret PYPI_API_TOKEN. Publishing to
+# TestPyPI as well is optional: set the repository variable PUBLISH_TO_TESTPYPI to "true"
+# once a trusted publisher is registered on https://test.pypi.org.
 
 name: Publish Python 🐍 distributions 📦 to PyPI
 
@@ -17,34 +20,145 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  build:
+    name: Build and check the distribution
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci' || 'ubuntu-latest' }}
-    
+    outputs:
+      version: ${{ steps.describe.outputs.version }}
+      pythons: ${{ steps.describe.outputs.pythons }}
     steps:
-      - uses: actions/checkout@v6
+      # A clean checkout: a stale build/lib/ in a working copy leaks files into the wheel.
+      - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
-          cache: "pip" # caching pip dependencies
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install build
+      - name: Install build tooling
+        run: python -m pip install --upgrade pip build twine packaging
 
-      - name: Build package
+      - name: Build sdist and wheel
         run: python -m build
 
-      - name: Publish package
-        uses: pypa/gh-action-pypi-publish@v1.13.0
+      # Catches a README that will not render on the project page, which cannot be fixed
+      # after upload without burning a version.
+      - name: Check the distribution
+        run: twine check --strict dist/*
+
+      - name: Describe what was built
+        id: describe
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, tomllib
+          from packaging.specifiers import SpecifierSet
+          from packaging.utils import parse_wheel_filename
+
+          wheel = next(pathlib.Path("dist").glob("*.whl"))
+          _, version, _, _ = parse_wheel_filename(wheel.name)
+          print(f"version={version}")
+
+          # The matrix follows requires-python, so adding a Python to pyproject.toml
+          # extends the smoke test without anyone editing this workflow.
+          spec = SpecifierSet(tomllib.load(open("pyproject.toml", "rb"))["project"]["requires-python"])
+          pythons = [f"3.{minor}" for minor in range(8, 30) if spec.contains(f"3.{minor}.0")]
+          assert pythons, "requires-python matches no Python version"
+          print(f"pythons={json.dumps(pythons)}")
+          PY
+
+      - name: Report
+        run: echo "version ${{ steps.describe.outputs.version }}, smoke-testing on ${{ steps.describe.outputs.pythons }}"
+
+      # The smoke test installs these exact files, and TestPyPI and PyPI publish them.
+      - uses: actions/upload-artifact@v7
         with:
-          user: __token__
+          name: distribution
+          path: dist/
+          if-no-files-found: error
+
+  testpypi:
+    name: Publish to TestPyPI
+    needs: build
+    # Only the public repository publishes the package, and only once TestPyPI is set up.
+    if: github.repository == 'instadeepai/InstaNovo' && vars.PUBLISH_TO_TESTPYPI == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/instanovo
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          # A re-run of a release must not fail because the version is already there.
+          skip-existing: true
+
+  smoke-test:
+    name: Install the wheel on Python ${{ matrix.python }}
+    needs: build
+    runs-on: ${{ github.event.repository.private == true && 'instadeep-ci' || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(needs.build.outputs.pythons) }}
+    steps:
+      # Only for .github/scripts/smoke_test_install.py. The package under test is the
+      # built wheel, and the script refuses to run against a source tree.
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: ${{ runner.temp }}/dist
+
+      # The wheel comes from the build job, and its dependencies from PyPI alone.
+      - name: Install the built distribution
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --index-url https://pypi.org/simple/ "$RUNNER_TEMP"/dist/instanovo-*.whl
+
+      # Run from a directory that is not the checkout, so `import instanovo` cannot
+      # resolve to the source tree instead of the installed distribution.
+      - name: Smoke-test the installed distribution
+        run: |
+          cd "$RUNNER_TEMP"
+          PATH="$RUNNER_TEMP/venv/bin:$PATH" "$RUNNER_TEMP/venv/bin/python" \
+            "$GITHUB_WORKSPACE/.github/scripts/smoke_test_install.py"
+
+  pypi:
+    name: Publish to PyPI
+    needs: [build, smoke-test]
+    # Only the public repository publishes the package.
+    if: github.repository == 'instadeepai/InstaNovo'
+    runs-on: ubuntu-latest
+    # A repository admin can add required reviewers to the pypi environment, so that a
+    # person approves each upload after the smoke test passes.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/instanovo
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
           password: ${{ secrets.PYPI_API_TOKEN }}
 
-      - name: refresh PyPI badge
-        uses: fjogeleit/http-request-action@v1
-        with:
-          url: https://camo.githubusercontent.com/a22fbcbadf81751212d5367cce341631bc28d7749b9cd5c317fbf0706a30c9ae/68747470733a2f2f62616467652e667572792e696f2f70792f696e7374616e6f766f2e737667
-          method: PURGE
+      # A PURGE of GitHub's camo proxy, so the README's badge shows the version just
+      # published instead of the cached image. curl rather than an action: one less
+      # third-party dependency to keep on the approved list. A stale badge is cosmetic,
+      # so this never fails the release.
+      - name: Refresh the PyPI badge
+        continue-on-error: true
+        run: curl -fsS -X PURGE https://camo.githubusercontent.com/a22fbcbadf81751212d5367cce341631bc28d7749b9cd5c317fbf0706a30c9ae/68747470733a2f2f62616467652e667572792e696f2f70792f696e7374616e6f766f2e737667

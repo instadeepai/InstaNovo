@@ -4,8 +4,19 @@ ARG PYTHON_VERSION=3.13
 # Accept extra installation options as build argument (Default Global Value)
 ARG INSTALL_EXTRA=cu126
 
-# Use a lightweight Python image with uv pre-installed
-FROM ghcr.io/astral-sh/uv:python${PYTHON_VERSION}-bookworm-slim
+# pyproject.toml without the linter, type-checker, test and coverage settings, so editing those
+# does not rebuild the dependency layer below.
+FROM python:${PYTHON_VERSION}-slim-trixie AS dependency-spec
+COPY pyproject.toml scripts/dependency_pyproject.py /spec/
+RUN python /spec/dependency_pyproject.py /spec/pyproject.toml /spec/pyproject.dependencies.toml
+
+# Use a lightweight Debian 13 (trixie) Python image and a pinned uv.
+FROM python:${PYTHON_VERSION}-slim-trixie
+COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /uvx /usr/local/bin/
+ENV UV_TOOL_BIN_DIR=/usr/local/bin
+
+# The base image's system pip must not trust the compromised emSign CA intermediates.
+RUN uv pip install --system --no-cache "pip>=26.2.2"
 
 # Redeclare the ARG inside the build stage so it is visible to RUN commands ---
 # By leaving it value-less here, it inherits the default from the top of the file
@@ -19,16 +30,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     make \
     util-linux \
     wget \
-    openjdk-17-jre-headless \
+    openjdk-21-jre-headless \
     && apt-get clean autoclean \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/* /var/lib/{dpkg,cache,log} /var/cache/apt
 
 # Set JAVA_HOME environment variable
-ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 
 # Install allure command-line tool
-RUN wget -qO - https://github.com/allure-framework/allure2/releases/download/2.31.0/allure-2.31.0.tgz | tar -xz && \
+# Downloaded to a file rather than piped into tar, so a failed download stops the build at
+# wget, after retrying rate limiting and server errors.
+RUN wget -q --tries=5 --waitretry=30 --retry-connrefused --retry-on-http-error=429,500,502,503,504 \
+        -O /tmp/allure.tgz https://github.com/allure-framework/allure2/releases/download/2.31.0/allure-2.31.0.tgz && \
+    tar -xzf /tmp/allure.tgz && rm /tmp/allure.tgz && \
     mv allure-2.31.0 /opt/allure && \
     ln -s /opt/allure/bin/allure /usr/local/bin/allure
 
@@ -40,22 +55,20 @@ ENV VIRTUAL_ENV=/app/.venv
 ENV PATH="/app/.venv/bin:$PATH"
 ENV UV_LINK_MODE=copy
 
-# Copy dependency files for optimal layer caching
-# These files change less frequently than source code
-COPY uv.lock pyproject.toml /app/
-
-# Install all dependencies (but not the project itself)
-# This layer will be cached until uv.lock or pyproject.toml changes
+# Install all dependencies (but not the project itself). This layer is cached until uv.lock or
+# the dependency sections of pyproject.toml change.
+COPY uv.lock /app/
+COPY --from=dependency-spec /spec/pyproject.dependencies.toml /app/pyproject.toml
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-install-project --extra ${INSTALL_EXTRA} --all-groups
 
-# Copy the entire project
-# This layer invalidates when source code changes, but dependencies are cached
-COPY . /app/
+# Download and extract the test resources before copying the source, so this stays cached until
+# the script (which holds the Zenodo record ID) changes. It needs only installed dependencies.
+COPY instanovo/scripts/get_zenodo_record.py /app/get_zenodo_record.py
+RUN mkdir -p tests && python get_zenodo_record.py && rm get_zenodo_record.py
 
-# Download and extract test resources
-# This will be cached unless the source code of the script changes.
-RUN python -m instanovo.scripts.get_zenodo_record
+# Copy the entire project, including the full pyproject.toml
+COPY . /app/
 
 # Install the project itself (fast since deps are already installed)
 # Using --no-editable ensures the project is properly installed, not just linked

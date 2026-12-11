@@ -15,13 +15,15 @@ on:
 
 # Concurrency control to cancel stale runs
 concurrency:
-  # If it's a PR, group by PR number. If it's a push to main, group by branch ref.
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Check event_name first to avoid accessing null objects
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  # A PR's newer push supersedes its older run. Runs on main finish, so the image cache that every
+  # PR build reads (see docker_build_private) stays current.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Environment variables available to all jobs
 env:
-  COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || 60 }}
+  COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || 80 }}
 
 jobs:
   # Job 1a: Build Docker images for private repositories
@@ -30,8 +32,10 @@ jobs:
     if: github.event.repository.private == true
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: instadeep-ci
+    # A cold build takes ~30 min, fail a hung build instead of letting it run for hours.
+    timeout-minutes: 60
     # 1. The internal runner requires a container context
     container:
       image: ubuntu:22.04
@@ -46,11 +50,11 @@ jobs:
           apt-get update && apt-get install -y git curl docker.io
 
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # 3. Configure Remote BuildKit (matches the internal reusable workflow logic)
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
         id: buildx
         with:
           version: v0.28.0
@@ -58,7 +62,7 @@ jobs:
           endpoint: tcp://buildkit-buildkit-service.buildkit:1234
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -66,45 +70,54 @@ jobs:
 
       - name: Log in to Docker Hub
         if: vars.DOCKERHUB_USERNAME != ''
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile.ci
           push: true
-          tags: ghcr.io/instadeepai/instanovo-internal/ci-py${{ matrix.python-version }}:latest
-          # 4. We pass the GPU build arg here (cu126) for internal builds
+          # Tag by commit so concurrent runs never test each other's image, main also refreshes :latest.
+          tags: |
+            ghcr.io/instadeepai/instanovo-internal/ci-py${{ matrix.python-version }}:${{ github.sha }}
+            ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && format('ghcr.io/instadeepai/instanovo-internal/ci-py{0}:latest', matrix.python-version) || '' }}
+          # 4. CPU torch in every image: no CI job uses CUDA. linux_test_gpu only submits the GPU
+          #    tests to AIchor, which builds its own CUDA image from Dockerfile.aichor. CPU torch keeps
+          #    the environment layer a fraction of the size, and that layer is most of the time a build
+          #    spends compressing, pushing and pulling.
           build-args: |
             PYTHON_VERSION=${{ matrix.python-version }}
-            INSTALL_EXTRA=cu126
-          cache-from: type=registry,ref=ghcr.io/instadeepai/instanovo-internal/ci-py${{ matrix.python-version }}/cache${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }}
-          cache-to: type=registry,ref=ghcr.io/instadeepai/instanovo-internal/ci-py${{ matrix.python-version }}/cache${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }},mode=max
+            INSTALL_EXTRA=cpu
+          # 5. Every build reads main's cache, only main writes it. Per-PR caches made each PR's
+          #    first build start cold, and uploading a multi-GB cache per PR was slow and failed often.
+          cache-from: type=registry,ref=ghcr.io/instadeepai/instanovo-internal/ci-py${{ matrix.python-version }}/cache
+          cache-to: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && format('type=registry,ref=ghcr.io/instadeepai/instanovo-internal/ci-py{0}/cache,mode=max', matrix.python-version) || '' }}
 
   # Job 1b: Build Docker images for public repositories directly
   docker_build_public:
     if: github.event.repository.private == false
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: read
       packages: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Public builds use standard local buildx
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -112,7 +125,7 @@ jobs:
 
       - name: Extract metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/instadeepai/instanovo/ci-py${{ matrix.python-version }}
           tags: |
@@ -121,7 +134,7 @@ jobs:
             type=ref,event=pr
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./Dockerfile.ci
@@ -138,23 +151,25 @@ jobs:
           cache-to: type=registry,ref=ghcr.io/instadeepai/instanovo/ci-py${{ matrix.python-version }}/cache${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || '' }},mode=max
 
   # Job 2: Run linting on Linux (in parallel)
+  # `!cancelled()` lets this job run after the skipped docker build of the other repository, and still lets a
+  # newer push to the PR cancel it. `always()` would keep it running after the run is cancelled.
   linux_lint:
     if: |
-      always() &&
+      !cancelled() &&
       (needs.docker_build_private.result == 'success' || needs.docker_build_public.result == 'success')
     needs: [docker_build_private, docker_build_public]
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-8-highmem' || 'ubuntu-latest' }}
     container:
-      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py${{ matrix.python-version }}:${{ github.event.repository.private == true && 'latest' || github.sha }}
+      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py${{ matrix.python-version }}:${{ github.sha }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - run: git config --system --add safe.directory $GITHUB_WORKSPACE
 
       - name: Verify environment
@@ -170,28 +185,31 @@ jobs:
   # Job 3: Run main tests on Linux (in parallel)
   linux_test:
     if: |
-      always() &&
+      !cancelled() &&
       (needs.docker_build_private.result == 'success' || needs.docker_build_public.result == 'success')
     needs: [docker_build_private, docker_build_public]
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-8-highmem' || 'ubuntu-latest' }}
     container:
-      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py${{ matrix.python-version }}:${{ github.event.repository.private == true && 'latest' || github.sha }}
+      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py${{ matrix.python-version }}:${{ github.sha }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - run: git config --system --add safe.directory $GITHUB_WORKSPACE
 
       - name: Restore test resources from Docker image
         run: cp -r /app/tests/instanovo_test_resources ./tests/
 
+      # Coverage is measured once, on 3.13: the docs job publishes that report and its Allure results, and
+      # its threshold check covers the same code the other versions run.
       - name: Run tests with coverage
+        if: matrix.python-version == '3.13'
         run: |
           pytest -v \
             --alluredir=allure_results \
@@ -201,62 +219,58 @@ jobs:
             --random-order
           coverage report -m --fail-under=${COVERAGE_THRESHOLD}
 
+      - name: Run tests
+        if: matrix.python-version != '3.13'
+        run: pytest -v --random-order
+
       - name: Upload coverage results
         if: matrix.python-version == '3.13'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-results-py3.13
           path: |
             ./docs/coverage/
             ./coverage.xml
-          retention-days: 1
+          # The docs job downloads this, so it has to outlive the run that made it: a week
+          # is long enough for that job to be re-run on its own and still find it.
+          retention-days: 7
 
       - name: Upload Allure results
         if: matrix.python-version == '3.13'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-py${{ matrix.python-version }}
           path: allure_results
-          retention-days: 1
+          retention-days: 7
 
       - name: Test notebooks
         if: matrix.python-version == '3.13'
         run: |
-          sed -i 's/test\[:1%\]/test[:3]/g' notebooks/getting_started_with_instanovo.ipynb
+          sed -i 's/range(1000)/range(64)/g' notebooks/getting_started_with_instanovo.ipynb
           sed -i 's/num_beams = 5/num_beams = 1/g' notebooks/getting_started_with_instanovo.ipynb
-          python -c "
-          import json
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'r') as f:
-              nb = json.load(f)
-          for cell in nb['cells']:
-              if cell['cell_type'] == 'code' and any('_setup_knapsack' in line for line in cell.get('source', [])):
-                  cell['source'] = ['# Skipped for CI\n', 'pass']
-                  break
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'w') as f:
-              json.dump(nb, f, indent=1)
-          "
+          sed -i 's/range(1000)/range(3)/g' notebooks/introducing_instanovo-p.ipynb
           python -m ipykernel install --user --name instanovo
           PYDEVD_DISABLE_FILE_VALIDATION=1 pytest \
-            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" \
+            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" "./notebooks/introducing_instanovo-p.ipynb" "./notebooks/introducing_instanovo_v1.3.0.ipynb" \
             --nbmake-kernel=instanovo \
             --nbmake-timeout=10000
   # Job 4: Build Docs, Generate Reports, and Deploy
   docs:
     needs: linux_test
     # Check for linux_test success to ignore upstream skipped jobs
-    if: always() && needs.linux_test.result == 'success'
+    if: ${{ !cancelled() && needs.linux_test.result == 'success' }}
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-4' || 'ubuntu-latest' }}
     permissions:
       contents: write  # Required for committing badges and checking out code
       packages: read   # Required to pull the ghcr.io container image
     container:
-      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py3.13:${{ github.event.repository.private == true && 'latest' || github.sha }}
+      image: ${{ github.event.repository.private == true && 'ghcr.io/instadeepai/instanovo-internal' || 'ghcr.io/instadeepai/instanovo' }}/ci-py3.13:${{ github.sha }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout main branch code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # Fetch all history for plugins that rely on Git history
           fetch-depth: 0
@@ -277,13 +291,13 @@ jobs:
             --min-pct-diff 10" /dev/null
 
       - name: Download coverage results
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: coverage-results-py3.13
           path: .
 
       - name: Download Allure results
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: allure-results-py3.13
           path: allure_results
@@ -310,7 +324,7 @@ jobs:
           fi
       
       - name: Checkout gh-pages branch for Allure history
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: gh-pages
@@ -336,7 +350,7 @@ jobs:
       - name: Build the MkDocs site
         run: |
           python ./docs/gen_ref_nav.py
-          mkdocs build --verbose --site-dir docs_public
+          mkdocs build --strict --verbose --site-dir docs_public
       
       - name: Move reports into the built docs_public directory
         run: |
@@ -347,8 +361,25 @@ jobs:
             mv docs/coverage docs_public/coverage
           fi
 
+      # Overlapping docs jobs race to push gh-pages, and the loser's push is rejected.
+      # Each attempt clones the current gh-pages tip, so a jittered retry succeeds.
       - name: Deploy to GitHub Pages (PR Preview)
+        id: deploy_preview
         if: github.event_name == 'pull_request'
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs_public
+          destination_dir: pr-${{ github.event.pull_request.number }}
+          keep_files: true  # Don't remove other PR previews
+
+      - name: Wait before retrying the PR Preview deploy
+        if: github.event_name == 'pull_request' && steps.deploy_preview.outcome == 'failure'
+        run: sleep $(( 15 + $(od -An -N1 -tu1 /dev/urandom) % 45 ))
+
+      - name: Deploy to GitHub Pages (PR Preview, retry)
+        if: github.event_name == 'pull_request' && steps.deploy_preview.outcome == 'failure'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -362,7 +393,7 @@ jobs:
           PR_NUM="${{ github.event.pull_request.number }}"
           IS_PRIVATE="${{ github.event.repository.private }}"
           
-          if [ "$IS_PRIVATE" == "true" ]; then
+          if [ "$IS_PRIVATE" = "true" ]; then
             # Private Repo URL
             URL="https://cuddly-adventure-n2v5ryv.pages.github.io/pr-$PR_NUM/"
           else
@@ -427,11 +458,28 @@ jobs:
             echo "gh-pages branch does not exist yet, skipping cleanup"
           fi
       
+      # A PR preview deploy can move gh-pages between this job's clone and its push, and the
+      # push is then rejected. As for the preview, a jittered retry clones the new tip.
       - name: Deploy to GitHub Pages (Main)
+        id: deploy_main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.CI_DEPLOY_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs_public
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+
+      - name: Wait before retrying the Main deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.deploy_main.outcome == 'failure'
+        run: sleep $(( 15 + $(od -An -N1 -tu1 /dev/urandom) % 45 ))
+
+      - name: Deploy to GitHub Pages (Main, retry)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.deploy_main.outcome == 'failure'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs_public
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
@@ -442,11 +490,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install uv and set up Python ${{ matrix.python-version }}
         uses: astral-sh/setup-uv@v7
@@ -458,7 +506,7 @@ jobs:
         run: uv sync --extra cpu --all-groups
 
       - name: Cache pre-commit environments
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
@@ -473,34 +521,19 @@ jobs:
       - name: Test with pytest
         run: |
           uv run python -m instanovo.scripts.get_zenodo_record
-          uv run pytest -v `
-            --cov `
-            --cov-report=html `
-            --cov-report=term `
-            --random-order
-          uv run coverage report -m --fail-under=$env:COVERAGE_THRESHOLD
+          uv run pytest -v --random-order
         shell: pwsh
 
       - name: Test notebooks (Python 3.13 only)
         if: matrix.python-version == '3.13'
         run: |
-          (Get-Content "notebooks/getting_started_with_instanovo.ipynb") -replace 'test\[:1%\]', 'test[:3]' | Set-Content "notebooks/getting_started_with_instanovo.ipynb"
+          (Get-Content "notebooks/getting_started_with_instanovo.ipynb") -replace 'range\(1000\)', 'range(64)' | Set-Content "notebooks/getting_started_with_instanovo.ipynb"
           (Get-Content "notebooks/getting_started_with_instanovo.ipynb") -replace 'num_beams = 5', 'num_beams = 1' | Set-Content "notebooks/getting_started_with_instanovo.ipynb"
-          uv run python -c @"
-          import json
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'r') as f:
-              nb = json.load(f)
-          for cell in nb['cells']:
-              if cell['cell_type'] == 'code' and any('_setup_knapsack' in line for line in cell.get('source', [])):
-                  cell['source'] = ['# Skipped for CI\n', 'pass']
-                  break
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'w') as f:
-              json.dump(nb, f, indent=1)
-          "@
+          (Get-Content "notebooks/introducing_instanovo-p.ipynb") -replace 'range\(1000\)', 'range(3)' | Set-Content "notebooks/introducing_instanovo-p.ipynb"
           uv run python -m ipykernel install --user --name instanovo
           $env:PYDEVD_DISABLE_FILE_VALIDATION = "1"
           uv run pytest `
-            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" `
+            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" "./notebooks/introducing_instanovo-p.ipynb" "./notebooks/introducing_instanovo_v1.3.0.ipynb" `
             --nbmake-kernel=instanovo `
             --nbmake-timeout=10000
         shell: pwsh
@@ -511,14 +544,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: macos-latest
     # Environment variable to use the CPU as a fallback for unsupported MPS operations
     env:
       PYTORCH_ENABLE_MPS_FALLBACK: "1"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install uv and set up Python ${{ matrix.python-version }}
         uses: astral-sh/setup-uv@v7
@@ -530,7 +563,7 @@ jobs:
         run: uv sync --extra cpu --all-groups
 
       - name: Cache pre-commit environments
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
@@ -545,75 +578,79 @@ jobs:
       - name: Test with pytest
         run: |
           uv run python -m instanovo.scripts.get_zenodo_record
-          uv run pytest -v \
-            --cov \
-            --cov-report=html \
-            --cov-report=term \
-            --random-order
-          uv run coverage report -m --fail-under=${COVERAGE_THRESHOLD}
+          uv run pytest -v --random-order
 
       - name: Test notebooks (Python 3.13 only)
         if: matrix.python-version == '3.13'
         run: |
-          sed -i '' 's/test\[:1%\]/test[:3]/g' notebooks/getting_started_with_instanovo.ipynb
+          sed -i '' 's/range(1000)/range(64)/g' notebooks/getting_started_with_instanovo.ipynb
           sed -i '' 's/num_beams = 5/num_beams = 1/g' notebooks/getting_started_with_instanovo.ipynb
-          uv run python -c "
-          import json
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'r') as f:
-              nb = json.load(f)
-          for cell in nb['cells']:
-              if cell['cell_type'] == 'code' and any('_setup_knapsack' in line for line in cell.get('source', [])):
-                  cell['source'] = ['# Skipped for CI\n', 'pass']
-                  break
-          with open('notebooks/getting_started_with_instanovo.ipynb', 'w') as f:
-              json.dump(nb, f, indent=1)
-          "
+          sed -i '' 's/range(1000)/range(3)/g' notebooks/introducing_instanovo-p.ipynb
           uv run python -m ipykernel install --user --name instanovo
           PYDEVD_DISABLE_FILE_VALIDATION=1 uv run pytest \
-            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" \
+            --nbmake "./notebooks/getting_started_with_instanovo.ipynb" "./notebooks/introducing_instanovo-p.ipynb" "./notebooks/introducing_instanovo_v1.3.0.ipynb" \
             --nbmake-kernel=instanovo \
             --nbmake-timeout=10000
 
-  # Job 7: Run GPU-specific tests on private infrastructure
+  # Job 7: Run GPU-specific tests on private infrastructure, without coverage, which the CPU jobs above measure and report.
   linux_test_gpu:
     # Run only when PR is merged to main (push to main after merge) or when manually triggered:
     if: github.event.repository.private == true && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
     needs: docker_build_private
     runs-on: instadeep-ci
     container:
-      image: ghcr.io/instadeepai/instanovo-internal/ci-py3.13:latest
+      image: ghcr.io/instadeepai/instanovo-internal/ci-py3.13:${{ github.sha }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      AICHOR_CLI_VERSION: "3.5.0"
+      AICHOR_PROJECT: DTU Denovo Sequencing
+      AICHOR_ENGINE: kyber
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - run: git config --system --add safe.directory $GITHUB_WORKSPACE
 
+      # Installed as a standalone tool, not a project dependency: its exact pins would split the lock.
+      # Installing the wheel by URL takes its dependencies from PyPI only.
+      - name: Install AIchor CLI
+        run: |
+          uv tool install --python 3.13 "https://europe-west4-python.pkg.dev/aichor-prod-aitl/aichor-public-pypi/aichor-cli/aichor_cli-${AICHOR_CLI_VERSION}-py3-none-any.whl"
+          uv tool dir --bin >> "$GITHUB_PATH"
+
       - name: Authenticate with AIchor
-        run: aichor auth key --apikey ${{ secrets.AICHOR_API_KEY }}
+        run: aichor auth key --apikey "$AICHOR_API_KEY"
         env:
           AICHOR_API_KEY: ${{ secrets.AICHOR_API_KEY }}
 
+      # Run with its own inline dependencies: the tool bin dir added above can put a Python without
+      # the project's packages first on PATH.
       - name: Update manifest.yaml command
-        run: python scripts/update_manifest.py --command "make tests" --gpu 1
+        run: uv run --script scripts/update_manifest.py --command "INSTANOVO_REQUIRE_CUDA=1 make tests-gpu" --gpu 1
 
+      # The CLI prints progress and errors to stderr and only {"experiment_id": ...} to stdout.
       - name: Submit GPU experiment to AIchor
         run: |
           COMMIT_SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
-          if [ "${{ github.event_name }}" == "pull_request" ]; then
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
             MESSAGE="exp: CI GPU test - PR #${{ github.event.pull_request.number }} - $COMMIT_SHORT"
           else
             MESSAGE="exp: CI GPU test - $COMMIT_SHORT"
           fi
           echo "Submitting experiment with message: $MESSAGE"
-          EXPERIMENT_OUTPUT=$(aichor submit local experiment \
+          if ! EXPERIMENT_OUTPUT=$(aichor experiments submit local \
             --repo-dir . \
+            --manifest-path manifest.yaml \
             --message "$MESSAGE" \
-            --project-name "DTU Denovo Sequencing")
+            --project-name "$AICHOR_PROJECT" \
+            --engine-name "$AICHOR_ENGINE"); then
+            echo "$EXPERIMENT_OUTPUT"
+            exit 1
+          fi
           echo "$EXPERIMENT_OUTPUT"
-          EXPERIMENT_ID=$(echo "$EXPERIMENT_OUTPUT" | grep "Experiment ID:" | awk '{print $4}')
+          EXPERIMENT_ID=$(echo "$EXPERIMENT_OUTPUT" | python -c 'import json, sys; print(json.load(sys.stdin)["experiment_id"])')
           echo "EXPERIMENT_ID=$EXPERIMENT_ID" >> $GITHUB_ENV
 
       - name: Monitor experiment status

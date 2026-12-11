@@ -1,60 +1,18 @@
-# Data paths and output location
-data_path: /mnt/instanovo-data-kyber/ac_pt_shards/valid_shard_*.ipc # type: .mgf, .mzml or any other filetype supported by SpectrumDataFrame
-instanovo_model: instanovo-v1.2.0 # type: model id or path to a *.ckpt file
-instanovo_plus_model: instanovoplus-v1.1.0 # type: model id or path to a *.ckpt file
-output_path: instanovoplus_predictions.csv # type: .csv
-knapsack_path: # type: directory
+defaults:
+  - base
+  - _self_
 
-# Data type only used if data_path is a directory.
-data_type: # .csv, .mgf, .mzml, .mzxml
+# Data paths and output location
+
+output_path: instanovoplus_predictions.csv # type: .csv
+refine: True # InstaNovo+ refines the transformer's predictions.
 
 # Inference mode
-denovo: True
-max_length: 40
-max_charge: 10 # Must be <= model max charge
-isotope_error_range: [0, 1]
-subset: 1 # Subset of dataset to perform inference on, useful for debugging. Represented as a float between 0 and 1.
-use_knapsack: False
-save_beams: False
-n_preds: 5 # Number of diffusion predictions to sample per spectrum
 
-# Refine mode
-refine: True
-instanovo_predictions_path: # type: .csv
-pred_refine_col: preds_tokenised
-refine_all: False # If True, all predictions will be refined
-refine_threshold: 0.9 # Only predictions with a confidence score less than this will be refined
-
-# Prediction columns
-pred_tok_col: "preds_tokenised"
-pred_col: "preds"
-instanovo_id_col: "spectrum_id"
-instanovoplus_id_col: "spectrum_id"
-log_probs_col: "log_probs"
-token_log_probs_col: "token_log_probs"
-
-# These two only work in greedy search
-# Residues whose log probability will be set to -inf
-suppressed_residues: ["(+25.98)"] # legacy
-# Stop model from predicting n-terminal modifications anywhere along the sequence
-disable_terminal_residues_anywhere: True
-
-# Run config
-num_workers: 16
-batch_size: 128
-device: auto
-fp16: True
-
-# Logging
-log_interval: 50
-use_basic_logging: True
-
-# Metrics config, does not affect saved results
-filter_precursor_ppm: 20
-filter_confidence: 1e-4
-filter_fdr_threshold: 0.05
+subset: 1
 
 # Dataset specific configs
+
 residue_remapping:
   "M(ox)": "M[UNIMOD:35]" # Oxidation or Hydroxylation
   "M(+15.99)": "M[UNIMOD:35]"
@@ -73,31 +31,6 @@ residue_remapping:
   "(+43.01)": "[UNIMOD:5]" # Carbamylation
   "(-17.03)": "[UNIMOD:385]" # Loss of ammonia
 
+# Maps column names of the input data onto the names InstaNovo reads, for files with other names.
 column_map:
-  "Modified sequence": "modified_sequence"
-  "MS/MS m/z": "precursor_mz"
-  # "m/z": "precursor_mz"
-  "Mass": "precursor_mass"
-  "Charge": "precursor_charge"
-  "Mass values": "mz_array"
-  "Mass spectrum": "mz_array"
-  "Intensity": "intensity_array"
-  "Raw intensity spectrum": "intensity_array"
   "Scan number": "scan_number"
-
-# A list of columns that (if found) will be retained in output csv
-index_columns:
-  - "id"
-  - "experiment_name"
-  - "evidence_index"
-  - "scan_number"
-  - "spectrum_id"
-  - "global_index"
-  - "spectrum_index"
-  - "file_index"
-  - "sample"
-  - "file"
-  - "index"
-  - "fileno"
-  - "precursor_mz"
-  - "precursor_charge"

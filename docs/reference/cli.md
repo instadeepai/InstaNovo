@@ -33,7 +33,12 @@ instanovo version
 
 ### `instanovo predict`
 
-This is the default prediction command that first makes a prediction with the transformer-based InstaNovo model and then iteratively refines the result with the diffusion-based InstaNovo+ model.
+This is the default prediction command. It predicts with the transformer-based InstaNovo model. With `--with-refinement`, the diffusion-based InstaNovo+ model then iteratively refines the result.
+
+!!! warning "Refinement is off by default from v1.3.0"
+
+    Up to v1.2.2, this command refined with InstaNovo+ by default. From v1.3.0 it refines only with
+    `--with-refinement`. See [Basic Prediction](../how-to/predicting.md#basic-prediction).
 
 ```
 instanovo predict --help

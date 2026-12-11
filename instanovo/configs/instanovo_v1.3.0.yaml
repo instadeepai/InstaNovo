@@ -1,0 +1,12 @@
+# Recipe of the InstaNovo v1.3.0 transformer checkpoints: the settings in instanovo.yaml with the
+# v1.3.0 model, data and residues. `make train_instanovo_v1.3.0` runs it once per seed, each run is one
+# member of the ensemble and the best on validation ships as the default model.
+defaults:
+  - instanovo
+  - _self_
+  - override model: instanovo_base_v1.3.0
+  - override dataset: v1.3.0
+  - override residues: v1.3.0
+
+run_name: instanovo_v1.3.0
+model_save_folder_path: "checkpoints/instanovo-v1.3.0"

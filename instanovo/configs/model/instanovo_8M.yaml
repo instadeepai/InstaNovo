@@ -1,10 +1,11 @@
 defaults:
-  - instanovo_base
+  - instanovo_base_v1.3.0
   - _self_
 
 # Model parameters
 dim_model: 320
 n_head: 20
 dim_feedforward: 1280
-n_layers: 6
+encoder_layers: 6
+decoder_layers: 6
 dropout: 0.

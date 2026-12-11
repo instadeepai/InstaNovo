@@ -1,0 +1,12 @@
+# Stage 2 of the InstaNovo+ shipped in release 1.2.x: distil instanovoplus_v1.2.0.yaml's model to
+# 20 diffusion steps. The released instanovoplus-v1.1.0 checkpoint is step 556,259 of a 4-GPU run,
+# in its fifth epoch.
+defaults:
+  - instanovoplus_distill
+  - _self_
+  - override model: instanovoplus_base_v1.2.0
+  - override dataset: v1.2.0
+  - override residues: v1.2.0
+
+run_name: instanovoplus_distill_v1.2.0
+model_save_folder_path: "checkpoints/instanovoplus-v1.2.0"

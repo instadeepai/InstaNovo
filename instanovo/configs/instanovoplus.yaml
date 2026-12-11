@@ -1,66 +1,39 @@
+# Stage 1 of InstaNovo+ training: the 200-step noise schedule of the model config.
+# Stage 2, instanovoplus_distill.yaml, fine-tunes the result on 20 steps, starting from the
+# model_best.ckpt kept by checkpoint_metric (validation loss).
 defaults:
+  - train_base
   - _self_
-  - model: instanovoplus_base
-  - dataset: default
-  - residues: default
+  - model: instanovoplus_base_v1.3.0
+  - dataset: v1.3.0
+  - residues: v1.3.0
 
-run_name: instanovoplus
+run_name: instanovoplus # Name of the run in the logs and in MLflow.
+# Free-form descriptive metadata for MLflow filtering/grouping. Use params
+# (mlflow.log_param) for the values that *produce* the run, tags are for
+# labels that describe it (variant, owner, etc).
 tags:
-  - diffusion
-
-# Overwritten when using Aichor
-tb_summarywriter: "./logs/instanovo/instanovplus-base"
+  variant: diffusion
 
 # Training parameters
-seed: 101
-warmup_iters: 50_000
-learning_rate: 5e-5
-weight_decay: 0.0
-train_batch_size: 128
-grad_accumulation: 1
-gradient_clip_val: 10.0
-predict_batch_size: 128
-lr_scheduler: "cosine"
+
+warmup_iters: 50_000 # Steps over which the learning rate rises linearly from zero to learning_rate. [steps]
 
 # Data loading parameters
-num_workers: 6
-pin_memory: True
-prefetch_factor:
 
-compile_model: True
-fp16: True
-force_cpu: False
-mps: False
-force_fp32: False
+num_workers: 6 # DataLoader worker processes, 0 loads data in the main process.
+pin_memory: True # Copies batches into pinned memory for faster transfer to the GPU, ignored on the CPU and MPS.
 
 # Logging parameters
-# epochs: 30 #10
-training_steps: 10_000_000
-num_sanity_val_steps: 10
-console_logging_steps: 2000
-tensorboard_logging_steps: 500
-# x-axis for validation metrics on tensorboard/neptune
-# validation_axis_type: "epoch" # "epoch" or "step"
-use_neptune: True
 
-enable_verbose_logging: False
-enable_verbose_accelerate: True
-enable_verbose_s3: True
-
-# Training data parameters
-train_subset: 1.0
-valid_subset: 1.0
-
-# Number of model updates between validations
-validation_interval: 100_000 # roughly half an epoch
+training_steps: 10_000_000 # Optimizer steps to train for. [steps]
 
 # Checkpointing parameters
-save_model: True
-model_save_folder_path: "checkpoints/instanovoplus-base"
-save_weights_only: False
-# Number of model updates between checkpoints
-checkpoint_interval: 100_000
-# Accelerate checkpoint
-resume_accelerator_state:
-# Model checkpoint
+
+model_save_folder_path: "checkpoints/instanovoplus-base" # Directory the checkpoints are written to.
+
+# Not in train_base.yaml: a `???` merged over a value keeps the value, so instanovoplus_distill.yaml could
+# not require it.
+
+# Model checkpoint to start from, for fine-tuning, unset trains from scratch.
 resume_checkpoint_path:

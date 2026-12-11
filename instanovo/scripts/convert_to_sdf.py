@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #     "instanovo",
 #     "typer",
@@ -8,12 +8,11 @@
 from __future__ import annotations
 
 import logging
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
-from typing import Optional
+from typing import Annotated
 
 import typer
-from typing_extensions import Annotated
 
 from instanovo.__init__ import console
 from instanovo.utils.colorlogging import ColorLog
@@ -23,7 +22,7 @@ logger = ColorLog(console, __name__).logger
 app = typer.Typer()
 
 
-class Partition(str, Enum):
+class Partition(StrEnum):
     """Partition of saved dataset."""
 
     train = "train"
@@ -38,7 +37,7 @@ def convert(
         Path,
         typer.Argument(exists=True, file_okay=False, dir_okay=True, help="Target folder to save data shards"),
     ],
-    name: Annotated[Optional[str], typer.Option(help="Name of saved dataset")],
+    name: Annotated[str | None, typer.Option(help="Name of saved dataset")],
     partition: Annotated[Partition, typer.Option(help="Partition of saved dataset")],
     max_charge: Annotated[int, typer.Option(help="Maximum charge to filter out")] = 10,
     shard_size: Annotated[int, typer.Option(help="Length of saved data shards")] = 1_000_000,

@@ -46,5 +46,5 @@ def test_knapsack(instanovo_model: tuple[Any, Any], knapsack_dir: str, tmp_path:
 
     knapsack = knapsack.from_file(trial_str)
 
-    feasible_masses = knapsack.get_feasible_masses(target_mass=46.76, tolerance=1.0)
+    feasible_masses = knapsack.get_feasible_masses(target_mass=46.76, tolerance_da=1.0)
     assert feasible_masses == [458367, 462600, 464134, 464367, 466634, 469300, 470000, 470400, 471800, 472634, 474167, 474900, 476667]

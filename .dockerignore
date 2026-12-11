@@ -1,0 +1,34 @@
+# Ignore all by default to reduce build context as much as possible
+*
+
+# Allow to use the repository as a package
+!setup.py
+!setup.cfg
+!README.md
+
+# To run the linters in the CI job
+!.pre-commit-config.yaml
+
+# To be able to run the tests
+!tests
+!instanovo
+!notebooks
+
+# To run scripts
+!scripts
+
+# To run Make commands
+!Makefile
+
+# Logged to MLflow with each training and prediction run
+!aichor_manifests
+
+# To be able to install InstaNovo
+!pyproject.toml
+!uv.lock
+
+# Ensure environment is kept from build
+.venv
+
+# To build the documentation
+!docs

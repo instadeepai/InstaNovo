@@ -1,0 +1,2 @@
+experiment_name,evidence_index,scan_number,spectrum_id,precursor_mz,precursor_charge,prediction_id,predictions,targets,log_probs,token_log_probs,group,predictions_tokenised,confidence,delta_mass_ppm
+fake_exp,1,1,fake_exp:1,27.90414266666667,3,0,CCEB,DDCA,-0.0043764617294073105,,no_group,"C, C, E, B",0.9956331010237998,21024.357339151447

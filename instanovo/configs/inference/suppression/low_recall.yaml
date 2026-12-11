@@ -1,0 +1,19 @@
+# @package _global_
+# (+25.98), and the residues the instanovo-v1.3.0 checkpoint mostly gets wrong on the v1.3.0 validation set: precision
+# or recall below 0.1, at 80% confidence. Residues with too few examples to judge keep their previous setting.
+# scripts/derive_suppressed_residues.py rewrites this list for each new checkpoint.
+# Written for the v1.3.0 vocabulary: residues a checkpoint doesn't have are skipped, without a warning.
+
+# True silently skips the suppressed residues a checkpoint doesn't have, False warns about them, which catches typos.
+suppress_only_known_residues: true
+# Residues the decoders never predict: their log probability is set to -inf. Choose a list with
+# suppression=low_recall, new_in_v1_3_0 or none, or set your own.
+suppressed_residues:
+  - "(+25.98)"
+  - "E[UNIMOD:299]" # Carboxylation
+  - "N[UNIMOD:170]" # glycosylated asparagine 18O labeling (Delta:H(-1)N(-1)18O(1))
+  - "R[UNIMOD:188]" # 13C(6) Silac label
+  - "S[UNIMOD:5]" # Carbamylation
+  - "U" # Selenocysteine
+  - "Y[UNIMOD:275]" # nitrosylation
+  - "[UNIMOD:403]" # lactic acid from N-term Ser

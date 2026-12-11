@@ -1,22 +1,23 @@
 from __future__ import annotations
 
-from typing import Optional
+from typing import cast
 
 import torch
 from jaxtyping import Bool, Float, Integer
-from omegaconf import DictConfig
+from omegaconf import DictConfig, open_dict
 from torch import Tensor, nn
 from transfusion.model import Pogfuse, TransFusion, timestep_embedding
 
 from instanovo.diffusion.layers import TransformerEncoder
 from instanovo.types import (
+    EncodedSpectrum,
+    EncodedSpectrumMask,
     Peptide,
     PeptideEmbedding,
     PeptideMask,
     PrecursorFeatures,
     ResidueLogits,
     Spectrum,
-    SpectrumEmbedding,
     SpectrumMask,
     TimeEmbedding,
     TimeStep,
@@ -26,30 +27,32 @@ from instanovo.types import (
 class MassSpectrumTransformer(Pogfuse):
     """A transformer model specialised for encoding mass spectra."""
 
-    def forward(
+    def forward(  # ty: ignore[incompatible-method-override]  # takes the precursor embedding where Pogfuse takes a pooled one
         self,
         x: Float[PeptideEmbedding, " batch"],
         t_emb: Float[TimeEmbedding, " batch"],
         precursor_emb: Float[Tensor, "..."],
-        cond_emb: Optional[Float[SpectrumEmbedding, " batch"]] = None,
-        x_padding_mask: Optional[Bool[PeptideMask, " batch"]] = None,
-        cond_padding_mask: Optional[Bool[SpectrumMask, " batch"]] = None,
-        pos_bias: Optional[Float[Tensor, "..."]] = None,
-    ) -> Float[Tensor, "batch token embedding"]:
-        """Compute encodings with the model.
+        cond_emb: Float[EncodedSpectrum, " batch"] | None = None,
+        x_padding_mask: Bool[PeptideMask, " batch"] | None = None,
+        cond_padding_mask: Bool[EncodedSpectrumMask, " batch"] | None = None,
+        pos_bias: Float[Tensor, "..."] | None = None,
+    ) -> tuple[Float[PeptideEmbedding, " batch"], Float[Tensor, "..."] | None]:
+        """Run one decoder layer on the peptide embeddings.
 
-        Forward with `x` (bs, seq_len, dim), summing `t_emb` (bs, dim) before the transformer layer,
-        and appending `conditioning_emb` (bs, seq_len2, dim) to the key/value pairs of the
-        attention. Also `pooled_conv_emb` (bs, 1, dim) is summed with the timestep embeddings
+        The timestep and precursor embeddings are added to `x` before the self-attention. With
+        `add_cond_seq`, the layer also attends to the spectrum embedding `cond_emb`.
 
-        Optionally specify key/value padding for input `x` with `x_padding_mask` (bs, seq_len), and
-        optionally specify key/value padding mask for conditional embedding with `cond_padding_mask`
-        (bs, seq_len2). By default no padding is used. Good idea to use cond padding but not x
-        padding.
+        Args:
+            x: The peptide embeddings, (bs, seq_len, dim).
+            t_emb: The timestep embedding, (bs, t_emb_dim).
+            precursor_emb: The precursor embedding, (bs, 1, dim).
+            cond_emb: The spectrum embedding, (bs, seq_len2, cond_emb_dim).
+            x_padding_mask: True at padded positions of `x`, (bs, seq_len). Defaults to no padding.
+            cond_padding_mask: True at padded positions of `cond_emb`, (bs, seq_len2). Defaults to no padding.
+            pos_bias: The relative position bias of WavLM-style attention, passed from layer to layer.
 
-        `pos_bias` is positional bias for wavlm-style attention gated relative position bias.
-
-        Returns `x` of same shape (bs, seq_len, dim)
+        Returns:
+            `x` with the same shape, (bs, seq_len, dim), and `pos_bias`.
         """
         # -----------------------
         # 1. Get and add timestep embedding
@@ -82,6 +85,20 @@ class MassSpectrumTransformer(Pogfuse):
         return x, pos_bias
 
 
+def _transfusion_config(cfg: DictConfig) -> DictConfig:
+    """A copy of `cfg` that also holds the width, heads and decoder depth under TransFusion's names.
+
+    TransFusion, from the transfusion package, builds its layers from ``dim``, ``nheads`` and ``layers``.
+    InstaNovo+ configs name these ``dim_model``, ``n_head`` and ``decoder_layers``, as the transformer's do.
+    """
+    transfusion_cfg = cfg.copy()
+    with open_dict(transfusion_cfg):
+        transfusion_cfg.dim = cfg.dim_model
+        transfusion_cfg.nheads = cfg.n_head
+        transfusion_cfg.layers = cfg.decoder_layers
+    return transfusion_cfg
+
+
 class MassSpectrumTransFusion(TransFusion):
     """Diffusion reconstruction model conditioned on mass spectra."""
 
@@ -90,15 +107,17 @@ class MassSpectrumTransFusion(TransFusion):
         cfg: DictConfig,  # ModelConfig,
         max_transcript_len: int = 200,
     ) -> None:
-        super().__init__(cfg, max_transcript_len)
+        # TransFusion reads its config by attribute, which a DictConfig provides.
+        super().__init__(_transfusion_config(cfg), max_transcript_len)  # ty: ignore[invalid-argument-type]
+        self.cfg = cfg
         layers = []
-        for i in range(cfg.layers):
+        for i in range(cfg.decoder_layers):
             add_cond_cross_attn = i in list(self.cfg.cond_cross_attn_layers)
             layer = MassSpectrumTransformer(
-                self.cfg.dim,
+                self.cfg.dim_model,
                 self.cfg.t_emb_dim,
                 self.cfg.cond_emb_dim,
-                self.cfg.nheads,
+                self.cfg.n_head,
                 add_cond_seq=add_cond_cross_attn,
                 dropout=self.cfg.dropout,
                 use_wavlm_attn=cfg.attention_type == "wavlm" and not add_cond_cross_attn,
@@ -111,46 +130,52 @@ class MassSpectrumTransFusion(TransFusion):
             layers.append(layer)
         self.layers = nn.ModuleList(layers)
 
+        # Drops the base class's convolutional positional encoder, which this model never uses
+        # and its checkpoints don't contain.
         self.conditioning_pos_emb = None
 
+        if cfg.get("conv_peak_encoder", False):
+            raise ValueError("This model config enables the convolutional peak encoder, which InstaNovo no longer supports.")
+
         self.encoder = TransformerEncoder(
-            dim_model=cfg.dim,
-            n_head=cfg.nheads,
+            dim_model=cfg.dim_model,
+            n_head=cfg.n_head,
             dim_feedforward=cfg.dim_feedforward,
-            n_layers=cfg.get("encoder_layers", cfg.get("layers", None)),
+            n_layers=cfg.encoder_layers,
             dropout=cfg.dropout,
             use_flash_attention=cfg.get("use_flash_attention", False),
-            conv_peak_encoder=cfg.get("conv_peak_encoder", False),
             peak_embedding_dtype=cfg.get("peak_embedding_dtype", torch.float64),
         )
 
         # precursor embedding
-        self.charge_encoder = torch.nn.Embedding(cfg.max_charge, cfg.dim)
+        self.charge_encoder = torch.nn.Embedding(cfg.max_charge, cfg.dim_model)
         self.peak_encoder = self.encoder.peak_encoder
 
-        self.cache_spectra = None
-        self.cache_cond_emb = None
-        self.cache_cond_padding_mask = None
+        self.cache_spectra: Tensor | None = None
+        self.cache_cond_emb: Tensor | None = None
+        self.cache_cond_padding_mask: Tensor | None = None
 
-    def forward(
+    def forward(  # ty: ignore[incompatible-method-override]  # conditions on spectra and precursors instead of an embedding
         self,
         x: Integer[Peptide, " batch"],
         t: Integer[TimeStep, " batch"],
         spectra: Float[Spectrum, " batch"],
         spectra_padding_mask: Bool[SpectrumMask, " batch"],
         precursors: Float[PrecursorFeatures, " batch"],
-        x_padding_mask: Optional[Bool[PeptideMask, " batch"]] = None,
+        x_padding_mask: Bool[PeptideMask, " batch"] | None = None,
     ) -> Float[ResidueLogits, "batch token"]:
-        """Transformer with conditioning cross attention.
+        """Predict the residue at every position of the noised peptides.
 
-        - `x`: (bs, seq_len) long tensor of character indices
-            or (bs, seq_len, vocab_size) if cfg.diffusion_type == 'continuous'
-        - `t`: (bs, ) long tensor of timestep indices
-        - `cond_emb`: (bs, seq_len2, cond_emb_dim) if using wavlm encoder, else (bs, T)
-        - `x_padding_mask`: (bs, seq_len) if using wavlm encoder, else (bs, T)
-        - `cond_padding_mask`: (bs, seq_len2)
+        Args:
+            x: The noised peptides as residue indices, (bs, seq_len).
+            t: The diffusion timestep of each peptide, (bs,).
+            spectra: The peaks of each spectrum as (m/z, intensity) pairs, (bs, n_peaks, 2).
+            spectra_padding_mask: True at padded peaks, (bs, n_peaks).
+            precursors: The precursor mass, charge and m/z of each spectrum, (bs, 3).
+            x_padding_mask: True at padded positions of `x`, (bs, seq_len).
 
-        Returns logits (bs, seq_len, vocab_size)
+        Returns:
+            The residue logits, (bs, seq_len, vocab_size).
         """
         # 1. Base: character, timestep embeddings and zeroing
         bs = x.shape[0]
@@ -159,7 +184,7 @@ class MassSpectrumTransFusion(TransFusion):
         if self.cfg.pos_encoding == "relative":
             x = self.pos_embedding(x)
         else:
-            pos_emb = self.pos_embedding.weight[None].expand(bs, -1, -1)  # (seq_len, dim) --> (bs, seq_len, dim)
+            pos_emb = cast(nn.Embedding, self.pos_embedding).weight[None].expand(bs, -1, -1)  # (seq_len, dim) --> (bs, seq_len, dim)
             x = x + pos_emb
 
         t_emb = timestep_embedding(t, self.cfg.t_emb_dim, self.cfg.t_emb_max_period, dtype=spectra.dtype)  # (bs, t_dim)
@@ -180,7 +205,12 @@ class MassSpectrumTransFusion(TransFusion):
         if self.training:
             cond_emb, cond_padding_mask = self.encoder(spectra, spectra_padding_mask)
         else:
-            if self.cache_spectra is not None and torch.equal(self.cache_spectra, spectra):
+            if (
+                self.cache_spectra is not None
+                and self.cache_cond_emb is not None
+                and self.cache_cond_padding_mask is not None
+                and torch.equal(self.cache_spectra, spectra)
+            ):
                 cond_emb, cond_padding_mask = (
                     self.cache_cond_emb,
                     self.cache_cond_padding_mask,

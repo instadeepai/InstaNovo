@@ -1,0 +1,6 @@
+# InstaNovo+ of the 1.2.x release, whose checkpoint is instanovoplus-v1.1.0.
+defaults:
+  - instanovoplus_base
+  - _self_
+
+min_intensity: 0.01 # Peaks below this fraction of the most intense peak are removed.

@@ -1,0 +1,36 @@
+# InstaNovo v1.3.0 training data: the dataset configuration the v1.3.0 transformer checkpoints are trained on. The
+# train splits of ProteomeTools (AC-PT, `acpt`), InstaNovo-P (`phospho`), CompOmics PRIDE (`pride`), Massive-KB
+# (`massivekb`) and LCFM (`lcfm`) shuffled together, without the rows the v1.3.0 cleaning leaves out (labels flagged as
+# wrong, copies of one spectrum, training spectra like an evaluation spectrum, the backbones moved to validation and
+# test, and spectra above 100 per precursor), validated on six groups of about 20,000 spectra: one per source and
+# one spread over the modification tokens.
+# The files of the validation groups and the exclusion list come from scripts/data_pipeline (v1.3.0.yaml), which
+# builds them from pinned inputs.
+# Use with residues/v1.3.0.yaml: residue_remapping maps onto its residues.
+
+defaults:
+  - base
+  # How labels written another way map onto residues/v1.3.0.yaml: inference/residue_remapping/v1.3.0.yaml, one file
+  # that the inference configs, whose config root is inference/, can select too.
+  - /inference/residue_remapping@residue_remapping: v1.3.0
+  - _self_
+
+# Training spectra: a file, a glob, a directory of SpectrumDataFrame shards or a list of them
+train_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/acpt_phospho_pride_massivekb_lcfm_shuffled/train_*.parquet
+# Validation spectra, as for train_path. A mapping of names to paths reports the validation metrics of each
+# separately. Unset splits the validation set off the training set, see valid_subset_of_train.
+valid_path:
+  "acpt": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/acpt_valid.parquet
+  "phospho": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/phospho_valid.parquet
+  "pride": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/pride_valid.parquet
+  "massivekb": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/massivekb_valid.parquet
+  "lcfm": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/lcfm_valid.parquet
+  "modifications": ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/validation/modifications_valid.parquet
+# The training rows to leave out, by their position in the training files: one list that holds every row the cleaning
+# leaves out.
+exclude_rows_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/v1.3.0_retrain/exclusions/exclude_train_rows.parquet
+
+# The registry of the v1.3.0 release, in InstaDeepAI/InstaNovo-data at the commit behind its tag instanovo-v1.3.0.
+# `training_releases` lists the releases that trained on each peptide, v1.3.0 trains on the `train` peptides that list
+# 1.3.0.
+peptide_registry: hf://datasets/InstaDeepAI/InstaNovo-data@c0f12a4305fed80c3052a76a5c47e35ef6f40091/peptide_registry.parquet

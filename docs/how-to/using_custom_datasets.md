@@ -22,6 +22,24 @@ instanovo predict --data-path /path/to/your/data.mgf
 instanovo predict --data-path /path/to/your/experiment/*.mgf
 ```
 
+## What each spectrum needs
+
+InstaNovo sequences MS2 spectra from data-dependent acquisition (DDA). Each spectrum needs:
+
+- **Its peaks:** an m/z and an intensity array.
+- **The precursor m/z.**
+- **The precursor charge,** from 1 to `max_charge` (10 by default). InstaNovo uses it to compute the peptide mass a prediction must match.
+
+Spectra without a precursor charge are skipped, and the log says how many. Data-independent acquisition (DIA) data has no precursor charges, so it is not supported. Some DDA files lack the charge for a few spectra, where the instrument or the converter could not assign one. Such files leave the charge out or write it as 0, and InstaNovo reads both as missing. To remove those spectra before predicting, OpenMS's `FileFilter` can drop the scans whose precursor charge is unknown:
+
+```bash
+FileFilter -in run.mzML -out run.charged.mzML -peak_options:rm_pc_charge 0
+```
+
+Profile-mode spectra are centroided before prediction. Set `centroid_profile_spectra: False` in the inference config to turn this off. Centroiding while converting the raw files, for example with msconvert's `--filter "peakPicking vendor"`, may work better.
+
+InstaNovo reads MGF, mzML and mzXML files, not vendor raw files. Convert those first, for example Thermo `.raw` files with [ThermoRawFileParser](https://github.com/CompOmics/ThermoRawFileParser) or [msconvert](https://proteowizard.sourceforge.io/), and Bruker timsTOF `.d` folders with msconvert or [TIMSconvert](https://github.com/gtluu/timsconvert). Check that the converted spectra carry precursor charges.
+
 ## Creating a custom dataset from a DataFrame
 
 If your data is not in a standard file format, you can create a `SpectrumDataFrame` from a Pandas or Polars DataFrame.
@@ -51,7 +69,7 @@ data = {
 df = pd.DataFrame(data)
 
 # Create a SpectrumDataFrame
-sdf = SpectrumDataFrame(df)
+sdf = SpectrumDataFrame.from_pandas(df, is_annotated=True)
 
 # You can now use this sdf for training or prediction
 ```
@@ -63,20 +81,20 @@ For very large datasets, it can be more efficient to convert your data to InstaN
 You can convert your data using the `SpectrumDataFrame.save` method:
 
 ```python
-from instanovo.utils import SpectrumDataFrame
+from instanovo.utils.data_handler import SpectrumDataFrame
 
 # Load your data from MGF files
-sdf = SpectrumDataFrame.load("/path/to/data.mgf", lazy=False, is_annotated=True)
+sdf = SpectrumDataFrame.load("data.mgf", lazy=False, is_annotated=True)
 
 # Save it in the native Parquet format
-sdf.save("path/to/parquet/folder", partition="train", chunk_size=1e6)
+sdf.save("parquet_data", partition="train", max_shard_size=1_000_000)
 ```
 
 You can then load this native dataset for training:
 
 ```python
 # Load the native Parquet dataset
-sdf = SpectrumDataFrame.load("path/to/parquet/folder", partition="train", shuffle=True, lazy=True, is_annotated=True)
+sdf = SpectrumDataFrame.load("parquet_data", partition="train", shuffle=True, lazy=True, is_annotated=True)
 ```
 
 InstaNovo also provides a command-line script for converting data:

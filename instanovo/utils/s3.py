@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import os
 import tempfile
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import urlparse
 
 import s3fs
-from tensorboard.compat.tensorflow_stub.io.gfile import _REGISTERED_FILESYSTEMS, register_filesystem
 
 from instanovo.__init__ import console
 from instanovo.utils.colorlogging import ColorLog
@@ -19,22 +19,26 @@ class S3FileHandler:
     """A utility class for handling files stored locally or on S3.
 
     Attributes:
-        temp_dir (tempfile.TemporaryDirectory): A temporary directory
+        temp_dir: A temporary directory
             for storing downloaded S3 files.
     """
 
     def __init__(
-        self, s3_endpoint: str | None = None, aws_access_key_id: str | None = None, aws_secret_access_key: str | None = None, verbose: bool = True
+        self,
+        s3_endpoint: str | None = None,
+        aws_access_key_id: str | None = None,
+        aws_secret_access_key: str | None = None,
+        verbose: bool = True,
     ) -> None:
         """Initializes the S3FileHandler.
 
         Args:
-            s3_endpoint: Optional S3 endpoint to use. If not provided,
-                the S3_ENDPOINT environment variable will be used.
-            aws_access_key_id: Optional AWS access key ID to use. If not provided,
-                the AWS_ACCESS_KEY_ID environment variable will be used.
-            aws_secret_access_key: Optional AWS secret access key to use. If not provided,
-                the AWS_SECRET_ACCESS_KEY environment variable will be used.
+            s3_endpoint: Optional S3 endpoint to use. Defaults to
+                ``AWS_ENDPOINT_URL``.
+            aws_access_key_id: Optional AWS access key ID. Defaults to
+                ``AWS_ACCESS_KEY_ID``.
+            aws_secret_access_key: Optional AWS secret access key. Defaults
+                to ``AWS_SECRET_ACCESS_KEY``.
             verbose: Whether to log verbose messages.
         """
         self.s3 = S3FileHandler._create_s3fs(
@@ -48,8 +52,8 @@ class S3FileHandler:
 
     @staticmethod
     def s3_enabled() -> bool:
-        """Check if s3 is environment variable is present."""
-        return "S3_ENDPOINT" in os.environ
+        """Check whether an S3 endpoint is configured in the environment."""
+        return "AWS_ENDPOINT_URL" in os.environ
 
     @staticmethod
     def _create_s3fs(
@@ -62,18 +66,21 @@ class S3FileHandler:
             return None
 
         if s3_endpoint is None:
-            assert "S3_ENDPOINT" in os.environ
+            s3_endpoint = os.environ["AWS_ENDPOINT_URL"]
         if aws_access_key_id is None:
-            assert "AWS_ACCESS_KEY_ID" in os.environ
+            aws_access_key_id = os.environ["AWS_ACCESS_KEY_ID"]
         if aws_secret_access_key is None:
-            assert "AWS_SECRET_ACCESS_KEY" in os.environ
+            aws_secret_access_key = os.environ["AWS_SECRET_ACCESS_KEY"]
 
-        url = s3_endpoint or os.environ.get("S3_ENDPOINT")
         if verbose:
-            logger.info(f"Creating s3fs.core.S3FileSystem, Endpoint: {url}")
-        s3 = s3fs.core.S3FileSystem(key=aws_access_key_id, secret=aws_secret_access_key, client_kwargs={"endpoint_url": url})
+            logger.info(f"Creating s3fs.core.S3FileSystem, Endpoint: {s3_endpoint}")
+        s3 = s3fs.core.S3FileSystem(
+            key=aws_access_key_id,
+            secret=aws_secret_access_key,
+            client_kwargs={"endpoint_url": s3_endpoint},
+        )
         if verbose:
-            logger.info(f"Created s3fs.core.S3FileSystem: {s3}")
+            logger.info("Created s3fs.core.S3FileSystem")
 
         return s3
 
@@ -81,36 +88,17 @@ class S3FileHandler:
         """Log a message if verbose logging is enabled.
 
         Args:
-            message (str): The message to log.
+            message: The message to log.
         """
         if self.verbose:
             logger.info(message)
-
-    def _download_from_s3(self, s3_path: str) -> str:
-        """Downloads a file from S3 to a temporary directory.
-
-        Args:
-            s3_path (str): The S3 path of the file.
-
-        Returns:
-            str: The local file path where the file is saved.
-        """
-        if self.s3 is None:
-            return s3_path
-        parsed = urlparse(s3_path)
-        bucket, key = parsed.netloc, parsed.path.lstrip("/")
-        local_path = os.path.join(self.temp_dir.name, os.path.basename(s3_path))
-
-        self._log_if_verbose(f"Downloading {bucket}/{key} to {local_path}")
-        self.s3.get(f"{bucket}/{key}", local_path)
-        return local_path
 
     def download(self, s3_path: str, local_path: str) -> None:
         """Downloads a local from S3.
 
         Args:
-            s3_path (str): The source S3 path (e.g., s3://bucket/key).
-            local_path (str): The path to the local file to be written.
+            s3_path: The source S3 path (e.g., s3://bucket/key).
+            local_path: The path to the local file to be written.
         """
         if not s3_path.startswith("s3://") or self.s3 is None:
             return
@@ -126,10 +114,11 @@ class S3FileHandler:
         """Returns a local file path. If the input path is an S3 path, the file is downloaded first.
 
         Args:
-            path (str): The local or S3 path.
+            path: The local or S3 path.
+            missing_ok: Return None instead of raising when the S3 file does not exist.
 
         Returns:
-            str: The local file path.
+            The local file path, or None for a missing S3 file with `missing_ok`.
         """
         if path.startswith("s3://") and self.s3 is not None:
             if not self.s3.exists(path):
@@ -147,8 +136,8 @@ class S3FileHandler:
         """Uploads a local file to S3.
 
         Args:
-            local_path (str): The path to the local file.
-            s3_path (str): The destination S3 path (e.g., s3://bucket/key).
+            local_path: The path to the local file.
+            s3_path: The destination S3 path (e.g., s3://bucket/key).
         """
         if not s3_path.startswith("s3://") or self.s3 is None:
             return
@@ -162,10 +151,13 @@ class S3FileHandler:
         """Calls a save function and uploads the resulting file to S3.
 
         Args:
-            save_func (Callable[..., Any]): The function to save a file (e.g., torch.save).
-            s3_path (str): The destination S3 path.
+            save_func: The function to save a file (e.g., torch.save).
+            s3_path: The destination S3 path.
             *args: Additional positional arguments for the save function.
             **kwargs: Additional keyword arguments for the save function.
+
+        Returns:
+            What the save function returns.
         """
         if not s3_path.startswith("s3://") or self.s3 is None:
             if os.path.dirname(s3_path):
@@ -181,49 +173,39 @@ class S3FileHandler:
         """List the contents of a directory on S3.
 
         Args:
-            path (str): The path to the directory.
+            path: The path to the directory.
+
+        Returns:
+            The paths in the directory, or an empty list for a local path or without S3.
         """
         if not path.startswith("s3://") or self.s3 is None:
             return []
 
         parsed = urlparse(path)
         bucket, key = parsed.netloc, parsed.path.lstrip("/")
-        return self.s3.listdir(f"{bucket}/{key}", detail=False)  # type: ignore[no-any-return]
+        return self.s3.listdir(f"{bucket}/{key}", detail=False)
 
     @staticmethod
     def _aichor_enabled() -> bool:
-        """Check if Aichor is enabled."""
-        if "AICHOR_LOGS_PATH" in os.environ:
-            assert "S3_ENDPOINT" in os.environ
+        """Check if Aichor is enabled.
+
+        Detected from ``AICHOR_EXPERIMENT_ID``, which is set for every AIchor experiment.
+        Reaching S3 from there also needs an endpoint, so ``AWS_ENDPOINT_URL`` must be set.
+        """
+        if "AICHOR_EXPERIMENT_ID" in os.environ:
+            assert "AWS_ENDPOINT_URL" in os.environ, "AICHOR_EXPERIMENT_ID is set but AWS_ENDPOINT_URL is not"
             return True
         return False
-
-    @staticmethod
-    def register_tb() -> bool:
-        """Register s3 filesystem to tensorboard.
-
-        Returns:
-            bool: Whether the registration was successful.
-        """
-        if not S3FileHandler._aichor_enabled():
-            return False
-        fs = _REGISTERED_FILESYSTEMS["s3"]
-        if fs._s3_endpoint is None:
-            # Set custom S3 endpoint explicitly. Not sure why this isn't picked up here:
-            # https://github.com/tensorflow/tensorboard/blob/153cc747fdbeca3545c81947d4880d139a185c52/tensorboard/compat/tensorflow_stub/io/gfile.py#L227
-            fs._s3_endpoint = os.environ["S3_ENDPOINT"]
-        register_filesystem("s3", fs)
-        return True
 
     @staticmethod
     def convert_to_s3_output(path: str) -> str:
         """Convert local directory to s3 output path if possible.
 
         Args:
-            path (str): The local path to convert.
+            path: The local path to convert.
 
         Returns:
-            str: The s3 output path.
+            The s3 output path.
         """
         if S3FileHandler._aichor_enabled():
             # Environment variable specific to Aichor compute platform

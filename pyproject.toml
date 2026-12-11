@@ -19,57 +19,57 @@ keywords = [
     "de novo peptide sequencing"
 ]
 description = "InstaNovo enables diffusion-powered de novo peptide sequencing in large scale proteomics experiments"
-requires-python = " >=3.10,<3.14"
+requires-python = ">=3.11,<3.15"
 license = "Apache-2.0"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
-dynamic = ["version", "readme"]
+dynamic = ["readme", "version"]
 dependencies = [
-    "accelerate>=1.6.0",
-    "datasets>=3.5.0",
-    "gitpython>=3.1.44",
-    "hydra-core>=1.3.2",
+    "accelerate>=1.15.0",
+    "boto3>=1.35.0",
+    "datasets>=5.0.1",
+    "gitpython>=3.2.1",
+    "huggingface-hub>=1.0.0",
+    "hydra-core>=1.3.8",
     "jaxtyping>=0.2.34",
-    "jiwer>=3.0.5",
-    "matchms>=0.28.1",
-    "neptune>=1.13.0",
+    "matchms>=1.0.0",
+    "mlflow>=3.15.0",
+    "nvidia-ml-py>=11.5.0",
     "numpy>=2.0.2",
     "omegaconf>=2.3.0",
     "pandas>=2.2.3",
-    "polars>=1.12.0",
+    "polars>=1.36.1",
+    "psims>=1.4.0",
     "pubchempy>=1.0.4",
-    "pyteomics>=4.7.5",
+    "pyteomics[xml]>=5.0",
+    "psutil>=5.9.0",
     "python-dotenv>=1.0.1",
     "pyyaml>=6.0.2",
+    "rapidfuzz>=3.9.7",
     "requests>=2.32.3",
     "s3fs>=2024.12.0",
     "scikit-learn>=1.5.2",
-    "signalrcore",
     "spectrum-utils>=0.4.2",
-    "tensorboard>=2.18.0",
     "tqdm>=4.67.0",
     "transfusion-asr>=0.1.0",
-    "typer>=0.15.1",
+    "typer>=0.29.3",
 ]
 
 [dependency-groups]
-aichor = [
-    "aichor-cli>=2.8.2; python_version >= '3.11'",
-]
 dev = [
     "allure-pytest>=2.13.5",
+    "beartype>=0.23.1",
     "coverage>=7.6.4",
     "genbadge[coverage]>=1.1.1",
-    "gsutil>=5.31",
     "ipykernel>=6.29.5",
     "ipywidgets>=8.1.5",
     "jupyter>=1.1.1",
     "matplotlib-venn>=1.1.2",
     "mkdocs-include-markdown-plugin>=7.2.0",
     "nbmake>=1.5.5",
-    "pip>=25.0.1",
+    "pip>=26.2.2",
     "pre-commit>=4.0.1",
     "pyopenms-viz>=0.1.5",
     "pytest>=8.2.0",
@@ -81,8 +81,9 @@ dev = [
     "pytest-xdist>=3.6.1",
     "rich-codex>=1.2.7",
     "seaborn>=0.13.2",
+    "sybil>=10.1.0",
     "testfixtures>=8.3.0",
-    "tomli>=2.2.1",
+    "ty>=1.0.0",
 ]
 docs = [
     "mkdocs>=1.6.1",
@@ -90,54 +91,52 @@ docs = [
     "mkdocs-gen-files>=0.5.0",
     "mkdocs-git-revision-date-plugin>=0.3.2",
     "mkdocs-include-markdown-plugin>=7.0.0",
-    "mkdocs-material>=9.5.42",
+    "mkdocs-material>=9.7.7",
     "mkdocs-pymdownx-material-extras>=2.6",
-    "mkdocstrings>=0.26.2",
+    "mkdocstrings>=1.0.7",
     "mkdocstrings-python>=1.12.2",
-    "pymdown-extensions>=10.11.2",
+    "pymdown-extensions>=11.0.1",
     "mkdocs-jupyter>=0.24.6",
 ]
 
 # See https://docs.astral.sh/uv/guides/integration/pytorch/
 [project.optional-dependencies]
+# The extras pick a PyTorch build only for uv in this repository ([tool.uv.sources] below). Installed from PyPI,
+# each is just torch, and pip takes PyPI's build (CUDA 13 on Linux), the installation guide says how to choose.
+# cu126 runs on drivers 525 and newer and GPUs up to Hopper, cu130 needs driver 580 or newer and adds Blackwell but
+# drops GPUs older than Turing. download.pytorch.org/whl/cu126 has no torch after 2.14, and cpu and cu130 stay on the
+# same range so that CI tests the torch that AIchor trains with.
 cpu = [
-    "torch>2.5,<2.8; sys_platform == 'darwin'",
-    "torch>2.5,<2.9; sys_platform == 'linux' or sys_platform == 'win32'",
-]
-cu124 = [
-    "torch>=2.4.1,<2.5",
+    "torch>=2.13,<2.15",
 ]
 cu126 = [
-    "torch>=2.5,<2.8; sys_platform == 'darwin'",
-    "torch>=2.5,<2.9; sys_platform == 'linux' or sys_platform == 'win32'",
+    "torch>=2.13,<2.15",
+]
+cu130 = [
+    "torch>=2.13,<2.15",
 ]
 
 [tool.uv]
-required-version = ">=0.6.5"
+# Earlier certifi, pip and uv releases trust the compromised eMudhra emSign CA intermediates.
+required-version = ">=0.13.4"
+constraint-dependencies = ["certifi>=2026.10.19"]
 conflicts = [
   [
     { extra = "cpu" },
-    { extra = "cu124" },
     { extra = "cu126" },
+    { extra = "cu130" },
   ],
 ]
 
 [tool.uv.sources]
 torch = [
   { index = "pytorch-cpu", extra = "cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
-  { index = "pytorch-cu124", extra = "cu124", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
   { index = "pytorch-cu126", extra = "cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+  { index = "pytorch-cu130", extra = "cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
-aichor-cli = { index = "aichor" }
-signalrcore = { git = "https://github.com/mandrewcito/signalrcore.git" }
 
 [project.scripts]
 instanovo = "instanovo.cli:instanovo_entrypoint"
-
-[[tool.uv.index]]
-name = "aichor"
-url = "https://client-python-package.aichor.ai/"
-explicit = true
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
@@ -145,13 +144,13 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [[tool.uv.index]]
-name = "pytorch-cu126"
-url = "https://download.pytorch.org/whl/cu126"
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.setuptools.dynamic]
@@ -162,7 +161,7 @@ version = { attr = "instanovo.__version__" }
 include = ["instanovo*"]
 
 [tool.setuptools.package-data]
-instanovo = ["py.typed", "models.json", "configs/*.yaml"]
+instanovo = ["py.typed", "models.json", "configs/**/*.yaml"]
 
 [tool.coverage.run]
 source = ["instanovo"]
@@ -188,6 +187,8 @@ exclude_lines = [
     # Don't complain if tests don't hit defensive assertion code:
     "raise AssertionError",
     "raise NotImplementedError",
+    # Branches the type checker proves unreachable:
+    "assert_never\\(",
 
     # Don't complain if non-runnable code isn't run:
     "if 0:",
@@ -197,43 +198,83 @@ exclude_lines = [
 directory = "docs/coverage"
 
 [tool.codespell]
-skip = "*.js,*.html,*.css, *.svg, *.csv"
-ignore-words-list = ["abck", "fOf", "fals", "te", "woh", "ges", "fpt", "filll", "inro", "nd", "fo", "nd"]
+# Peptide sequences are not prose: any run of residue letters can read as a misspelling,
+# which is why *.csv is skipped too. The parity fixtures hold predicted sequences, and one
+# of them is read as a misspelling of a common English word.
+skip = "*.js,*.html,*.css, *.svg, *.csv,*/predictor_parity/*.json"
+ignore-words-list = ["abck", "darw", "fOf", "te", "woh", "ges", "fpt", "filll", "inro", "nd", "fo", "nd", "ser", "hava"]
 
-[tool.mypy]
-python_version = "3.10"
-namespace_packages = true
-incremental = false
-cache_dir = ".mypy_cache"
-warn_redundant_casts = true
-warn_return_any = true
-warn_unused_configs = true
-warn_unused_ignores = false
-allow_redefinition = true
-disallow_untyped_calls = true
-disallow_untyped_defs = true
-disallow_incomplete_defs = true
-check_untyped_defs = true
-disallow_untyped_decorators = false
-strict_optional = true
-strict_equality = true
-explicit_package_bases = true
-follow_imports = "skip"
+[tool.ty.environment]
+# "." resolves the in-tree package from files with PEP 723 script metadata, which ty checks in an
+# environment of their own. The scripts directories hold modules their siblings and tests import by name.
+extra-paths = [".", "scripts", "scripts/data_pipeline"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+# A name or member that only some paths define fails at runtime on the others.
+[tool.ty.rules]
+possibly-unresolved-reference = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+
+# The tutorials hand Hugging Face datasets to torch's DataLoader, which accepts them at runtime but
+# whose annotation names torch's own Dataset class. A cast in every tutorial cell would only distract.
+[[tool.ty.overrides]]
+include = ["**/*.ipynb"]
+
+[tool.ty.overrides.rules]
+invalid-argument-type = "ignore"
+
+# mlflow re-exports its fluent API from a module that defines some names conditionally. The tracker
+# calls it through `mlflow.*`, which is the path the tests patch.
+[[tool.ty.overrides]]
+include = ["instanovo/common/tracking.py"]
+[tool.ty.overrides.rules]
+possibly-missing-attribute = "ignore"
 
 [tool.ruff]
 line-length = 150
 
 [tool.ruff.lint]
-extend-select = ["A", "B", "C", "D", "E", "F", "G", "I", "N", "T", "W"]
-ignore = ["B008", "C901", "D100", "D103", "D104", "D105", "D107", "D417", "F722", "G004", "N812"]
+# ERA001: commented-out code. FIX002: TODO comments, deferred work goes in an issue instead.
+# UP: syntax of the oldest supported Python, such as builtin generics and `X | None`.
+# ANN: every function annotates its arguments and return type. ANN401 would also forbid an explicit Any.
+# UP037 would unquote jaxtyping shapes such as "...", which jaxtyping needs as strings.
+extend-select = ["A", "ANN", "B", "C", "D", "E", "F", "G", "I", "N", "T", "UP", "W", "ERA001", "FIX002"]
+ignore = ["ANN401", "UP037", "B008", "C901", "D100", "D103", "D104", "D105", "D107", "D417", "F722", "G004", "N812"]
+
+[tool.ruff.lint.flake8-annotations]
+# An __init__ whose arguments are annotated may leave out `-> None`.
+mypy-init-return = true
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"  # Accepts: "google", "numpy", or "pep257"
 
+# Docstrings describe arguments and return values, their types come from the type hints, which are checked.
+[tool.pydoclint]
+style = "google"
+arg-type-hints-in-docstring = false
+check-return-types = false
+check-yield-types = false
+# A docstring with only a summary needs no Args section.
+skip-checking-short-docstrings = true
+# Undocumented Raises sections are not yet fixed.
+skip-checking-raises = true
+# Arguments go in the __init__ docstring, or in the class docstring when __init__ has none.
+allow-init-docstring = true
+check-class-attributes = false
+
 [tool.ruff.lint.per-file-ignores]
 # Ignore `D104` (missing docstring) in all `__init__.py` files
 "__init__.py" = ["D104"]
-"*.ipynb" = ["T201"]  # Ignore T201 (`print` found) in Jupyter Notebooks
+# Tutorials may print and leave their helper functions unannotated. They import `display`, which ruff
+# counts as a notebook builtin, because ty does not.
+"*.ipynb" = ["A004", "ANN", "T201"]
+# A release gate that runs outside the package and reports to the CI log.
+".github/scripts/*.py" = ["T201"]
+# These files still hold TODOs or commented-out code, drop each entry once its file is clean.
+"instanovo/common/predictor.py" = ["FIX002"]
 
 [tool.pytest.ini_options]
 filterwarnings = [
@@ -251,6 +292,9 @@ filterwarnings = [
     "ignore:`torch.nn.utils.weight_norm` is deprecated:FutureWarning",
     # Suppress PyTorch mask type mismatch warning (from PyTorch's internal handling, also transfusion-asr)
     "ignore:Support for mismatched key_padding_mask and attn_mask is deprecated:UserWarning",
+    # omegaconf declares DictConfig a subclass of typing.MutableMapping[Any, Any], so beartype flags every DictConfig hint.
+    # Ruff's UP035 keeps the deprecated typing aliases out of InstaNovo's own hints.
+    "ignore:.*type hint typing\\.(Mutable)?Mapping\\[typing\\.Any, typing\\.Any\\]:beartype.roar.BeartypeDecorHintPep585DeprecationWarning",
 ]
 
 [project.urls]

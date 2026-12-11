@@ -31,11 +31,11 @@ def test_train_model(
     tmp_path: Path,
     instanovoplus_config: DictConfig,
     instanovoplus_inference_config: DictConfig,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test training an InstaNovo model and doing inference end-to-end."""
-    # Monkey patch _aichor_enabled to always return False in tests
-    # to prevent PermissionErrors when trying to write to s3 bucket
-    S3FileHandler._aichor_enabled = lambda: False  # type: ignore[method-assign]
+    # Keep checkpoints local: writing to the s3 bucket raises PermissionError in tests.
+    monkeypatch.setattr(S3FileHandler, "_aichor_enabled", staticmethod(lambda: False))
 
     assert instanovoplus_config.residues.residues == {
         "A": 10.5,
@@ -45,7 +45,6 @@ def test_train_model(
         "E": 12.33,
     }
     assert instanovoplus_config.learning_rate == 1e-3
-    # assert instanovoplus_config.training_steps == 481
 
     temp_train_config = copy.deepcopy(instanovoplus_config)
     temp_inference_config = copy.deepcopy(instanovoplus_inference_config)

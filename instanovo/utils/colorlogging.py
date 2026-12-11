@@ -24,10 +24,10 @@ class DynamicRankFormatter(logging.Formatter):
         """Format a log record.
 
         Args:
-            record (logging.LogRecord): The log record to format.
+            record: The log record to format.
 
         Returns:
-            str: The formatted log record
+            The formatted log record
         """
         rank = get_rank()
 
@@ -47,7 +47,7 @@ class ColorLog:
     def __init__(self, console: Console, name: str) -> None:
         message_format = "%(message)s"  # Include logger name in format
 
-        aichor_enabled = "AICHOR_LOGS_PATH" in os.environ
+        aichor_enabled = "AICHOR_EXPERIMENT_ID" in os.environ
 
         rich_handler = RichHandler(
             console=console,
@@ -72,5 +72,8 @@ class ColorLog:
 
         # Suppress INFO logs from the datasets package
         logging.getLogger("datasets").setLevel(logging.ERROR)
+        # Matplotlib logs "generated new fontManager" at INFO whenever it builds its font cache, so at the start of
+        # every run in a fresh container. Its warnings still show.
+        logging.getLogger("matplotlib").setLevel(logging.WARNING)
 
         self.logger = logging.getLogger(name)

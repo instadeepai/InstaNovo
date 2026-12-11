@@ -1,11 +1,10 @@
 # MassiveKB dataset
+# Paths are rooted at INSTANOVO_DATA_ROOT so this file carries no site-specific
+# location. Set it to wherever the corpus lives, it falls back to /data.
 
 defaults:
-  - default
+  - v1.3.0
   - _self_
 
-# train_path: /mnt/instanovo-ceph/identity_splits_parquet/massivekb/*-train-*.parquet # Unshuffled
-train_path: /mnt/instanovo-ceph/shuffled/massivekb/*.parquet # Shuffled
-valid_path: /mnt/instanovo-ceph/identity_splits_parquet/validation_subsets/dataset-massivekb-valid-0000-0001.parquet
-
-preshuffle_across_shards: False
+train_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/shuffled/massivekb/*.parquet # Shuffled
+valid_path: ${oc.env:INSTANOVO_DATA_ROOT,/data}/identity_splits_parquet/validation_subsets/dataset-massivekb-valid-0000-0001.parquet
