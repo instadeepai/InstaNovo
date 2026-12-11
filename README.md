@@ -7,7 +7,7 @@
 
 # _De novo_ peptide sequencing with InstaNovo
 
-[![PyPI version](https://badge.fury.io/py/instanovo.svg)](https://badge.fury.io/py/instanovo) [![code coverage](https://raw.githubusercontent.com/instadeepai/InstaNovo/main/docs/assets/coverage.svg?raw=true)](https://instadeepai.github.io/InstaNovo/development/coverage/) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.14712453-blue)](https://doi.org/10.5281/zenodo.14712453) <a target="_blank" href="https://colab.research.google.com/github/instadeepai/InstaNovo/blob/main/notebooks/getting_started_with_instanovo.ipynb">
+[![PyPI version](https://badge.fury.io/py/instanovo.svg)](https://badge.fury.io/py/instanovo) [![code coverage](https://raw.githubusercontent.com/instadeepai/InstaNovo/main/docs/assets/coverage.svg?raw=true)](https://instadeepai.github.io/InstaNovo/development/coverage/) [![DOI](https://img.shields.io/badge/DOI-10.1038%2Fs42256--025--01019--5-blue)](https://doi.org/10.1038/s42256-025-01019-5) <a target="_blank" href="https://colab.research.google.com/github/instadeepai/InstaNovo/blob/main/notebooks/getting_started_with_instanovo.ipynb">
 <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/> </a>
 
 The official code repository for InstaNovo. This repo contains the code for training and inference
