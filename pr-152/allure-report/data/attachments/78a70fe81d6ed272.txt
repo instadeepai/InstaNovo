@@ -1,0 +1,6 @@
+INFO     instanovo.utils.file_downloader:file_downloader.py:77 Downloading model model-v1 from https://example.com/model.ckpt
+WARNING  instanovo.utils.file_downloader:file_downloader.py:161 Downloading model model-v1 got 429 Error; retrying in 2s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:161 Downloading model model-v1 got 429 Error; retrying in 4s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:161 Downloading model model-v1 got 429 Error; retrying in 8s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:161 Downloading model model-v1 got 429 Error; retrying in 16s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:161 Downloading model model-v1 got 429 Error; retrying in 32s

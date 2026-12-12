@@ -1,0 +1,13 @@
+2026-12-12 11:52:22,078 S1: 1 rows, 1 new, 1 in total
+2026-12-12 11:52:22,081 S4: 1 rows, 1 new, 2 in total
+2026-12-12 11:52:22,083 S4_pride_gt1000: 1 rows, 1 new, 3 in total
+2026-12-12 11:52:22,088 P: 1 rows, 1 new, 4 in total
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/__w/InstaNovo/InstaNovo/scripts/data_pipeline/build_removal_list.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/__w/InstaNovo/InstaNovo/scripts/data_pipeline/build_removal_list.py", line 132, in main
+    raise ValueError(f"{len(unknown)} files of the list are not among the training files, e.g. {unknown[0]}")
+ValueError: 1 files of the list are not among the training files, e.g. train_9.parquet

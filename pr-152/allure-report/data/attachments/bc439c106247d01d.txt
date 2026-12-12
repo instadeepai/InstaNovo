@@ -1,0 +1,6 @@
+INFO     instanovo.utils.file_downloader:file_downloader.py:77 Downloading model model-v1 from https://example.com/model.ckpt
+WARNING  instanovo.utils.file_downloader:file_downloader.py:114 Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 2s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:114 Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 4s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:114 Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 8s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:114 Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 16s
+WARNING  instanovo.utils.file_downloader:file_downloader.py:114 Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 32s

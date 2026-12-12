@@ -1,0 +1,6 @@
+                    INFO     Scaling masses.                                                                                                                                   
+                    INFO     Initializing chart.                                                                                                                               
+                    INFO     Performing search.                                                                                                                                
+                    INFO     Scaling masses.                                                                                                                                   
+                    INFO     Initializing chart.                                                                                                                               
+                    INFO     Performing search.                                                                                                                                

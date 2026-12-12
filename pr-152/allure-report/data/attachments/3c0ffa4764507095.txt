@@ -1,0 +1,4 @@
+INFO     instanovo.common.predictor:predictor.py:960 What the spectra can tell apart:
+INFO     instanovo.common.predictor:predictor.py:962   cleavage_coverage           0.92857
+INFO     instanovo.common.predictor:predictor.py:962   fully_determined_rate       0.50000
+INFO     instanovo.common.predictor:predictor.py:962   pep_recall_up_to_ambiguity  1.00000

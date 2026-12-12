@@ -1,0 +1,2 @@
+                    INFO     Saved registry (1 peptides) to /tmp/pytest-of-root/pytest-0/test_output_dir_with_earlier_s0/registry/peptide_registry.parquet                     
+                    INFO     Found 1 parquet files across 1 dir(s)                                                                                                             

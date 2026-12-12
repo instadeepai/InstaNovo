@@ -1,0 +1,4 @@
+                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
+                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 2s                                                                                 
+[12/12/26 11:14:15] WARNING  Downloading model model-v1 failed (read timed out); retrying in 4s                                                                                
+                    INFO     Cached model model-v1 at /tmp/pytest-of-root/pytest-0/test_dropped_connections_are_r0/model.ckpt                                                  

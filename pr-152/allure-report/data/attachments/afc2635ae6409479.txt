@@ -1,0 +1,1 @@
+INFO     instanovo.transformer.predict:predict.py:168 Using Beam Search with 5 beam(s)
