@@ -173,6 +173,10 @@ class GreedyDecoder(MassConstrainedDecoder):
 
                 # Step 5: Select next token:
                 next_token = next_token_probabilities_filtered.argmax(-1).unsqueeze(1)  # (sub_batch_size, 1)
+                # A sequence with no residue left that fits the mass ends here, with what it has so far.
+                # argmax over a row of -inf would otherwise pick index 0, PAD, and add PAD's score.
+                no_token_left = next_token_probabilities_filtered.isinf().all(-1)
+                next_token[no_token_left] = self.model.residue_set.EOS_INDEX
                 next_token[remaining_meets_precursor] = self.model.residue_set.EOS_INDEX
 
                 # Update sequences

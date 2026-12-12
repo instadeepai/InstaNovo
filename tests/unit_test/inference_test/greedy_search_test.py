@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 import torch
 
-from instanovo.constants import MASS_SCALE
+from instanovo.constants import H2O_MASS, MASS_SCALE, PROTON_MASS_AMU
 from instanovo.inference.greedy_search import GreedyDecoder
 from instanovo.utils.device_handler import check_device
 from instanovo.utils.residues import ResidueSet
@@ -130,3 +130,66 @@ def test_greedy_decode_keeps_n_terminal_tokens_at_the_n_terminus(n_terminal_bias
 
     tokens = GreedyDecoder(n_terminal_biased_model).decode(spectra, precursors, beam_size=1, max_length=10)["predictions"][0]
     assert _n_terminal_tokens_lead(tokens), tokens
+
+
+def _pad_biased_model() -> Any:
+    """A tiny InstaNovo with A as its only residue, whose fixed logits prefer PAD over A."""
+    from instanovo.transformer.model import InstaNovo
+
+    residue_set = ResidueSet({"A": 71.037114})
+    torch.manual_seed(0)
+    model = InstaNovo(
+        residue_set=residue_set,
+        dim_model=16,
+        n_head=2,
+        dim_feedforward=16,
+        encoder_layers=1,
+        decoder_layers=1,
+        dropout=0.0,
+        peak_embedding_dtype=torch.float32,
+    )
+    with torch.no_grad():
+        model.head.weight.zero_()
+        model.head.bias.zero_()
+        model.head.bias[residue_set.PAD_INDEX] = 10.0
+        model.head.bias[residue_set.residue_to_index["A"]] = 5.0
+    model.eval()
+    return model
+
+
+def _precursor(mass: float) -> torch.Tensor:
+    """One singly charged precursor of `mass`, as [mass, charge, m/z]."""
+    return torch.tensor([[mass, 1.0, mass + PROTON_MASS_AMU]])
+
+
+def test_greedy_decode_never_picks_padding() -> None:
+    """PAD scores highest, but the residue that fits the precursor is chosen and scored."""
+    model = _pad_biased_model()
+    out = GreedyDecoder(model).decode(
+        spectra=torch.ones((1, 3, 2)),
+        precursors=_precursor(71.037114 + H2O_MASS),
+        max_length=3,
+        max_isotope=0,
+        precursor_tolerance_ppm=20,
+    )
+    assert out["predictions"] == [["A"]]
+    assert out["prediction_log_probability"][0] > -float("inf")
+    assert len(out["prediction_token_log_probabilities"][0]) == 1
+
+
+def test_greedy_decode_ends_where_no_residue_fits() -> None:
+    """Where no residue fits the precursor any more, the sequence ends with EOS, not a run of PAD.
+
+    Here no residue fits from the start, so the prediction is empty and its score is EOS's alone.
+    """
+    model = _pad_biased_model()
+    out = GreedyDecoder(model).decode(
+        spectra=torch.ones((1, 3, 2)),
+        precursors=_precursor(30.0 + H2O_MASS),
+        max_length=3,
+        max_isotope=0,
+        precursor_tolerance_ppm=20,
+    )
+    assert out["predictions"] == [[]]
+    log_probabilities = torch.log_softmax(model.head.bias.detach(), dim=-1)
+    assert out["prediction_log_probability"][0] == pytest.approx(log_probabilities[model.residue_set.EOS_INDEX].item(), abs=1e-4)

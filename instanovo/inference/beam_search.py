@@ -221,7 +221,6 @@ class BeamSearchDecoder(MassConstrainedDecoder):
                 next_token_probabilities_filtered = self._filter_next_tokens(
                     next_token_probabilities, remaining_mass, tolerance_da, max_isotope
                 )  # (effective_batch_size, vocab_size)
-                next_token_probabilities_filtered[:, self.model.residue_set.PAD_INDEX] = -float("inf")
 
                 # Beams with no residue left that fits the mass, with keep_invalid_mass_sequences they may end
                 next_beam_no_predictions = next_token_probabilities_filtered.isinf().all(-1)

@@ -218,7 +218,7 @@ class MassConstrainedDecoder(Decoder):
         """The next-token log-probabilities with every forbidden token set to -inf.
 
         Forbidden: residues that would leave the precursor mass out of reach, EOS and SOS (a
-        decoder allows EOS itself once a sequence is complete), suppressed residues, and
+        decoder allows EOS itself once a sequence is complete), PAD, suppressed residues, and
         N-terminal modifications anywhere but the N-terminus.
 
         Args:
@@ -234,6 +234,7 @@ class MassConstrainedDecoder(Decoder):
         filtered[~self._valid_mass(remaining_mass, tolerance_da, max_isotope)] = -float("inf")
         filtered[:, self.model.residue_set.EOS_INDEX] = -float("inf")
         filtered[:, self.model.residue_set.SOS_INDEX] = -float("inf")
+        filtered[:, self.model.residue_set.PAD_INDEX] = -float("inf")
         filtered[:, self.suppressed_residue_indices] = -float("inf")
         filtered[~self._n_terminal_allowed(remaining_mass, tolerance_da, max_isotope)] = -float("inf")
         return filtered
