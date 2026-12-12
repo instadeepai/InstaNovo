@@ -1,0 +1,2 @@
+WARNING  instanovo.utils.device_handler:device_handler.py:293 bf16 needs an Ampere or newer GPU, which this one is not, using fp16 instead.
+INFO     instanovo.utils.device_handler:device_handler.py:297 Mixed precision: fp16

@@ -1,0 +1,4 @@
+INFO     average_checkpoints:average_checkpoints.py:78 Loaded /tmp/pytest-of-root/pytest-0/test_cli_averages_the_last_n0/model_step_300.ckpt (step 300)
+INFO     average_checkpoints:average_checkpoints.py:78 Loaded /tmp/pytest-of-root/pytest-0/test_cli_averages_the_last_n0/model_step_100.ckpt (step 100)
+INFO     average_checkpoints:average_checkpoints.py:78 Loaded /tmp/pytest-of-root/pytest-0/test_cli_averages_the_last_n0/model_step_200.ckpt (step 200)
+INFO     average_checkpoints:average_checkpoints.py:88 Averaged steps [200, 300] into /tmp/pytest-of-root/pytest-0/test_cli_averages_the_last_n0/averaged.ckpt

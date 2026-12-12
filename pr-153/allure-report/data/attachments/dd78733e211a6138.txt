@@ -1,0 +1,4 @@
+                    INFO     Split proportions for this dataset (128 unique peptides):                                                                                         
+                    INFO       train: 102 (79.7%)  [target: 80.0%]                                                                                                             
+                    INFO       test: 13 (10.2%)  [target: 10.0%]                                                                                                               
+                    INFO       valid: 13 (10.2%)  [target: 10.0%]                                                                                                              

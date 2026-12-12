@@ -1,0 +1,1 @@
+                    INFO     promoted: {'from': 'staged', 'target': 'main', 'commit': 'promoted', 'files': 2}                                                                  

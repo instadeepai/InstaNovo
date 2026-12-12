@@ -1,0 +1,6 @@
+INFO     instanovo.inference.knapsack:knapsack.py:156 Scaling masses.
+INFO     instanovo.inference.knapsack:knapsack.py:172 Initializing chart.
+INFO     instanovo.inference.knapsack:knapsack.py:186 Performing search.
+INFO     instanovo.inference.knapsack:knapsack.py:156 Scaling masses.
+INFO     instanovo.inference.knapsack:knapsack.py:172 Initializing chart.
+INFO     instanovo.inference.knapsack:knapsack.py:186 Performing search.

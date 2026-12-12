@@ -1,0 +1,2 @@
+INFO     instanovo.diffusion.cli:cli.py:126 Initializing InstaNovo+ inference.
+INFO     instanovo.utils.cli_utils:cli_utils.py:62 Reading config from '/__w/InstaNovo/InstaNovo/instanovo/configs/inference' with name 'v1.2.0'.

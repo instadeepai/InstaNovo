@@ -1,0 +1,1 @@
+INFO     instanovo.utils.pretrained:pretrained.py:96 Loading model model-v9 (remote)

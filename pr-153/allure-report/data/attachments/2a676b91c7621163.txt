@@ -1,0 +1,2 @@
+WARNING  instanovo:interfaces.py:264 Some suppressed residues not found in vocabulary: ['not-a-real-residue']
+WARNING  instanovo:interfaces.py:264 Some suppressed residues not found in vocabulary: ['not-a-real-residue']

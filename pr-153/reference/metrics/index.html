@@ -1,0 +1,3305 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for InstaNovo">
+      
+      
+        <meta name="author" content="InstaDeep Developers">
+      
+      
+        <link rel="canonical" href="https://instadeepai.github.io/InstaNovo/reference/metrics/">
+      
+      
+        <link rel="prev" href="../prediction_output/">
+      
+      
+        <link rel="next" href="../residue_matching/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/instanovo_logo_square.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Evaluation Metrics - InstaNovo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Avenir+Next:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Avenir Next";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#reference-evaluation-metrics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="InstaNovo" class="md-header__button md-logo" aria-label="InstaNovo" data-md-component="logo">
+      
+  <img src="../../assets/instanovo_logo_square.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            InstaNovo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Evaluation Metrics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/instadeepai/InstaNovo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    instadeepai/InstaNovo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorials/getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../how-to/predicting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How-to guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../cli/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../explanation/performance/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Explanation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../blog/introducing_instanovo_v1.3.0/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Blog
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development/setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  For developers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../community/tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../citation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How to cite
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../license/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  License
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="InstaNovo" class="md-nav__button md-logo" aria-label="InstaNovo" data-md-component="logo">
+      
+  <img src="../../assets/instanovo_logo_square.svg" alt="logo">
+
+    </a>
+    InstaNovo
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/instadeepai/InstaNovo" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    instadeepai/InstaNovo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/getting_started_with_instanovo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started with InstaNovo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/introducing_instanovo_v1.3.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo v1.3.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/introducing_instanovo_v1.1.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo v1.1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebooks/introducing_instanovo-p/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo-P, a de novo sequencing model for phosphoproteomics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-to guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How-to guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/predicting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predicting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/using_custom_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Using Custom Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/fine_tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/experiment_tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Experiment Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported Modifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prediction_output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prediction Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation Metrics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#precision-and-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precision and recall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Precision and recall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#labels-are-a-proxy-not-ground-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labels are a proxy, not ground truth
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#precision-coverage-curves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precision–coverage curves
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Precision–coverage curves">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-auc-is-calculated" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the AUC is calculated
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-between-coverage-and-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing between coverage and recall
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curve-files-and-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curve files and logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluation tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recall-by-peptide-length-and-by-charge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recall by peptide length and by charge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Calibration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#refinement-flips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refinement flips
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-to-find-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to find them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#peptide-level-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Peptide-level metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residue-level-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residue-level metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#matching-residues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matching residues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#residue-substitutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residue substitutions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Residue substitutions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-to-find-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to find it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recall-against-training-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recall against training data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-spectra-can-tell-apart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the spectra can tell apart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recall-per-peptide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recall per peptide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modified-residues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modified residues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-with-casanovo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing with Casanovo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparing-with-v120-and-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparing with v1.2.0 and before
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../residue_matching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Residue Matching Tolerance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explanation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Explanation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explanation/spectrum_data_frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SpectrumDataFrame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blog
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/introducing_instanovo_v1.3.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo v1.3.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/introducing_instanovo_v1.1.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo v1.1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/introducing_instanovo-p/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducing InstaNovo-P
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/calibrated-confidence-and-fdr-control-for-de-novo-sequencing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Winnow: calibrated confidence and FDR control for de novo sequencing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    For developers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    For developers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up a development environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/extension_types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Types for Mass Spectrometry Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/allure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Community
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Community
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../community/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools that use InstaNovo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../community/applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../citation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to cite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="reference-evaluation-metrics">Reference: Evaluation Metrics</h1>
+<p>When predictions are scored against known peptides (<code>instanovo predict --evaluation</code>, validation during
+training, and the results CSV), InstaNovo reports the metrics below. They are computed by
+<code>instanovo.utils.metrics.Metrics</code>.</p>
+<p>Every metric is computed once over the whole set: residues and peptides are counted across all
+spectra and divided once. Validation during training does the same over the whole validation set, so
+a validation number equals the number a prediction run reports for the same predictions. Only
+<code>valid_loss</code> is a mean of per-batch losses.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Overall</th>
+<th>Per group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation during training (MLflow)</td>
+<td><code>eval/&lt;metric&gt;</code></td>
+<td><code>eval_&lt;group&gt;/&lt;metric&gt;</code></td>
+</tr>
+<tr>
+<td>Prediction runs with targets (MLflow)</td>
+<td><code>predict/&lt;metric&gt;</code></td>
+<td><code>predict_&lt;group&gt;/&lt;metric&gt;</code></td>
+</tr>
+<tr>
+<td>Results CSV of a grouped prediction run</td>
+<td></td>
+<td><code>&lt;group&gt;_&lt;metric&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>MLflow groups its charts into sections by the part of a name before the first <code>/</code>, so each validation or
+prediction group gets its own section, with the same metric names as the whole set. A metric of one of the
+<a href="#sequence-identity">extra evaluations</a> carries the evaluation's name before a dot: <code>eval/identity.pep_recall_il</code>
+overall, <code>eval_&lt;group&gt;/identity.pep_recall_il</code> per group.</p>
+<p>A metric with nothing to count, such as an AUC over fewer than two distinct confidences or the
+precursor-match rate of a group without predictions, is NaN. It is kept in the results CSV but not
+logged to MLflow.</p>
+<div class="admonition warning">
+<p class="admonition-title">Residue-level metrics changed in v1.3.0</p>
+<p>From release v1.3.0 on, residues are matched from both ends of a peptide (see
+<a href="#matching-residues">Matching residues</a>). Versions v1.2.0 and before matched from the N-terminus
+only, so one wrong residue or modification voided every residue after it, even residues the model
+had predicted correctly. The residue-level metrics therefore undercounted correct residues.</p>
+<p>The change is in how predictions are scored, not in the predictions: the same predictions now get
+credit for every residue they got right. The new matching follows Casanovo's
+(<code>aa_match_prefix_suffix</code>), with a stricter per-residue threshold: 20 ppm, where Casanovo uses
+0.1 Da. See <a href="#comparing-with-casanovo">Comparing with Casanovo</a>.</p>
+<p><strong><code>aa_prec</code> and <code>aa_recall</code> are therefore higher in v1.3.0 than in v1.2.0 and before for the same
+predictions, and are not comparable with numbers reported by those versions</strong>, including those in
+papers, MLflow runs and older results files. To reproduce numbers comparable with v1.2.0, see
+<a href="#comparing-with-v120-and-before">Comparing with v1.2.0 and before</a>. Matching from both ends leaves
+the peptide-level metrics and <code>aa_er</code> unchanged. The 20 ppm threshold lowers the peptide-level metrics
+slightly: on ProteoBench, 72.80% of peptides match at 0.1 Da and 72.78% at 20 ppm.</p>
+</div>
+<h2 id="precision-and-recall">Precision and recall</h2>
+<p>Both are reported at the peptide and the residue level, and they answer different questions:</p>
+<ul>
+<li><strong>Precision: how reliable are the predictions you keep?</strong> Of the predictions reported, the fraction
+  that is correct. High precision means few false identifications. It matters when predictions are
+  used as identifications, for example to infer proteins or to quantify, and when you filter by
+  confidence or at a false discovery rate.</li>
+<li><strong>Recall: how much of the sample is identified?</strong> Of all spectra (or all target residues), the
+  fraction predicted correctly. High recall means few spectra missed. It matters for discovery, and
+  for comparing models over the same spectra.</li>
+</ul>
+<p>InstaNovo predicts a peptide for nearly every spectrum, so without a confidence threshold peptide
+precision and recall are almost equal. They separate once you keep only confident predictions: raising
+the threshold raises precision and lowers recall. The <a href="#precision-coverage-curves">precision–coverage curve</a>
+(<code>pep_precision_coverage_auc</code>) summarises that trade-off over all thresholds, and recall at a fixed FDR
+(<code>pep_recall_at_0.050_fdr</code>) gives the recall you keep when you require 95% precision. To set that
+threshold on your own data, see <a href="https://github.com/instadeepai/winnow">Winnow</a>.</p>
+<h3 id="labels-are-a-proxy-not-ground-truth">Labels are a proxy, not ground truth</h3>
+<p>No one knows for certain which peptide produced a spectrum. The labels InstaNovo is evaluated against
+come from database search. A search engine matches each spectrum against the peptides of a protein
+database and keeps the matches that pass a false discovery rate (FDR) threshold, usually 1%. These
+labels are the best reference available, but they are not the truth:</p>
+<ul>
+<li><strong>Some labels are wrong.</strong> At a 1% FDR, about one label in a hundred is expected to be wrong, and the
+  FDR itself is only an estimate. A spectrum whose true peptide is not in the database can still be
+  matched to the closest peptide that is. This happens for a sequence variant, an unexpected
+  modification or a contaminant.</li>
+<li><strong>Some spectra fit more than one sequence.</strong> Two answers can explain a spectrum about equally well:</li>
+<li>sequences of equal mass, such as <code>GG</code> and <code>N</code>,</li>
+<li>modification sites that the fragments cannot tell apart.</li>
+</ul>
+<p>The search engine reports one of them, and a de novo prediction may reasonably report the other.
+  Residues are matched by mass, so residues of identical mass, such as I and L, or deamidated N and D,
+  still count as correct. Residues of nearly the same mass, such as K and Q (284 ppm apart), count as
+  wrong, because they differ by more than the 20 ppm per-residue tolerance (see
+  <a href="#matching-residues">Matching residues</a>). Alternatives of the same mass but different lengths, such
+  as <code>GG</code> and <code>N</code> (both 114.043 Da), count as wrong at the peptide level. A peptide matches only when
+  each of its residues pairs up with one residue of the prediction.
+- <strong>Only identified spectra are labelled.</strong> An evaluation set holds only the spectra a database search
+  identified, and these tend to be the better-quality ones. Many spectra in a typical run are never
+  identified, so they are never evaluated.</p>
+<p>This shapes how to read the numbers:</p>
+<ul>
+<li><strong>Precision is close to a lower bound.</strong> A correct prediction scored against a wrong label counts as
+  an error. So even the most confident predictions do not reach a precision of 1, and a measured FDR
+  includes the labels' own error rate.</li>
+<li><strong>Recall is relative to the identified spectra,</strong> not to every spectrum acquired. It describes the
+  spectra a database search could already explain.</li>
+<li><strong>Comparisons are fairer than absolute values.</strong> Models evaluated on the same labels face the same
+  label errors. Even so, agreeing more with the search engine is not the same as being more correct. A
+  model trained on labels from the same kind of search can learn its systematic choices, such as which
+  of two equal-mass alternatives to report.</li>
+</ul>
+<h2 id="precision-coverage-curves">Precision–coverage curves</h2>
+<p>A precision–coverage curve shows how precision changes as the confidence threshold is lowered. At each
+threshold, keep all predictions with confidence at or above it. Precision is the fraction of retained
+predictions that are correct. Coverage measures how much of the dataset those predictions represent.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Coverage</th>
+<th>Confidence used for filtering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peptide</td>
+<td>Number of spectra with a retained prediction / total number of spectra</td>
+<td>Peptide confidence</td>
+</tr>
+<tr>
+<td>Residue</td>
+<td>Number of predicted residues in retained peptides / total number of target residues</td>
+<td>Confidence of the parent peptide</td>
+</tr>
+</tbody>
+</table>
+<p>Each distinct confidence score gives one point on the curve. Predictions with the same score enter
+together, so their order has no effect. At the peptide level, maximum coverage is the fraction of
+spectra with a prediction, which is close to 1 for InstaNovo. At the residue level, coverage can exceed
+1 if predictions contain more residues in total than the targets.</p>
+<h3 id="how-the-auc-is-calculated">How the AUC is calculated</h3>
+<p><code>pep_precision_coverage_auc</code> and <code>aa_precision_coverage_auc</code> measure the area under the peptide and
+residue curves. InstaNovo follows <a href="https://proteobench.readthedocs.io/">ProteoBench</a> and applies the
+trapezoidal rule to every point, starting at the first observed coverage. The metrics are directly
+comparable with ProteoBench's. At the residue level, each residue takes its peptide's confidence, the
+convention ProteoBench uses for tools without per-residue scores.</p>
+<p>Higher AUC means the model maintains higher precision over more coverage. The starting point matters.
+For example, if all <code>n</code> spectra have correct predictions with distinct scores, precision is 1
+throughout, but the first point is at coverage <code>1/n</code>, giving an AUC of <code>1 − 1/n</code>. A tie for the highest
+score moves the first point to higher coverage.</p>
+<p><a href="https://github.com/Noble-Lab/casanovo/blob/main/docs/faq.md#how-can-i-generate-a-precisioncoverage-curve">Casanovo's script</a>
+also integrates peptide precision against coverage. It uses the number of spectra with a prediction as
+its denominator and adds one point per prediction, including within ties. The two implementations give
+similar values when nearly every spectrum has a prediction and ties are rare, as is typical for
+InstaNovo. Noble-Lab's <a href="https://github.com/Noble-Lab/casanovoutils">casanovoutils</a>, which recent
+Casanovo papers use, counts spectra without a prediction instead, at a score of −1.</p>
+<h3 id="choosing-between-coverage-and-recall">Choosing between coverage and recall</h3>
+<p>Use <strong><code>pep_precision_coverage_auc</code></strong> for comparisons with ProteoBench or Casanovo. For Casanovo, score with
+its per-residue threshold, see <a href="#comparing-with-casanovo">Comparing with Casanovo</a>. At the peptide level,
+coverage depends only on which spectra have a retained prediction. An incorrect reference label can
+therefore change precision while leaving coverage unchanged.</p>
+<p>Use <strong><code>pep_precision_recall_auc</code></strong> (called <code>auc</code> before v1.3.0) for comparisons with earlier InstaNovo
+runs. This metric integrates peptide precision against <strong>recall</strong>, sampled at 21 confidence quantiles.
+Because recall counts correct predictions, a label error can shift both axes. The curve ends at the
+model's achieved peptide recall, which also bounds its area. The metric therefore reflects both
+confidence ranking and the fraction of target peptides correctly predicted.</p>
+<h3 id="curve-files-and-logging">Curve files and logging</h3>
+<p>A prediction run writes <code>&lt;results file&gt;_precision_coverage.csv</code> beside the results file, or beside the
+predictions when there are no groups. The table contains <code>group</code> (<code>all</code> for the full dataset), <code>level</code>
+(<code>pep</code> or <code>aa</code>), <code>threshold</code>, <code>coverage</code>, <code>precision</code>, and <code>recall</code>. Each exported curve contains at
+most 500 points, evenly spaced in coverage. InstaNovo computes the AUC from <strong>all points before
+downsampling</strong>.</p>
+<p>MLflow logs the same table at <code>precision_coverage/precision_coverage_curves.csv</code> and a
+precision–coverage plot with one line per group at <code>figures/precision_coverage.png</code>. During training,
+InstaNovo logs both precision–coverage AUCs at each validation step, overall and per group, and omits
+the curve files.</p>
+<h2 id="evaluation-tables">Evaluation tables</h2>
+<p>Some results are tables rather than single numbers. Each has a <code>group</code> column: <code>all</code> for the whole
+evaluation set, then one block per validation group. They are computed in
+<code>instanovo.utils.evaluation_tables</code>.</p>
+<h3 id="recall-by-peptide-length-and-by-charge">Recall by peptide length and by charge</h3>
+<p><code>recall_by_length</code> has columns <code>group</code>, <code>length_bin</code>, <code>n</code>, <code>pep_recall</code> and <code>aa_recall</code>,
+<code>recall_by_charge</code> has <code>charge</code> in place of <code>length_bin</code>. <code>n</code> counts spectra, and <code>pep_recall</code> and
+<code>aa_recall</code> are defined as below, over the spectra of the bin. Length is the number of residues in the
+target, not counting N-terminal modifications, in the bins <code>1-8</code>, <code>9-10</code>, <code>11-12</code>, <code>13-15</code>, <code>16-20</code>,
+<code>21-25</code>, <code>26-30</code> and <code>31+</code>. Only bins with spectra appear. Models usually differ most on long peptides
+and high charges.</p>
+<h3 id="calibration">Calibration</h3>
+<p>A model is calibrated when its confidence is the probability that its prediction is right: of the
+predictions with confidence 0.8, 80% match their target. <code>calibration</code> puts the predictions into ten
+equal-width confidence bins, <code>[0, 0.1)</code>, <code>[0.1, 0.2)</code>, ..., <code>[0.9, 1]</code>, and has columns <code>group</code>,
+<code>bin_lower</code>, <code>bin_upper</code>, <code>n</code> (predictions in the bin), <code>mean_confidence</code> and <code>pep_precision</code> (the
+fraction of them that match). Spectra without a prediction are left out, and only bins with
+predictions appear.</p>
+<p>The <strong>expected calibration error</strong> (<code>ece</code>) summarises the table as the gap between confidence and
+precision, averaged over all predictions:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ECE = sum over bins b of (n_b / N) * |pep_precision_b - mean_confidence_b|
+</code></pre></div>
+<p>where <code>n_b</code> is the number of predictions in bin <code>b</code> and <code>N</code> the number in all bins. It is 0 for a calibrated
+model and at most 1. With bins of 0.1 a model can be off by up to 0.05 within a bin and still score 0.
+Calibration matters when a confidence threshold is used to control the false discovery rate.</p>
+<h3 id="refinement-flips">Refinement flips</h3>
+<p>In an InstaNovo+ refinement run, <code>refinement_flips</code> compares each spectrum's prediction before
+refinement (the transformer's, or the one read from <code>refinement_path</code>) with the final prediction.
+Columns: <code>group</code>, <code>n</code>, and the counts <code>wrong_to_right</code>, <code>right_to_wrong</code>, <code>right_to_right</code> and
+<code>wrong_to_wrong</code>, where right means the peptide matches its target. The last two are the predictions
+whose correctness refinement left unchanged. Two rates follow:</p>
+<ul>
+<li><code>wrong_to_right_rate</code>: of the predictions wrong before refinement, the fraction refinement made
+  right,</li>
+<li><code>right_to_wrong_rate</code>: of the predictions right before refinement, the fraction it made wrong.</li>
+</ul>
+<p>A rate is empty when no prediction was wrong (or right) before refinement. The table needs the
+predictions before refinement in the output, which <code>save_all_predictions</code> (on by default) keeps.</p>
+<h3 id="where-to-find-them">Where to find them</h3>
+<ul>
+<li><strong>Results file.</strong> When prediction writes the results file (<code>result_file_path</code>, in runs with groups),
+  it writes each table beside it, as <code>&lt;results&gt;_recall_by_length.csv</code>, <code>&lt;results&gt;_recall_by_charge.csv</code>,
+  <code>&lt;results&gt;_calibration.csv</code> and, in refinement runs, <code>&lt;results&gt;_refinement_flips.csv</code>, with a
+  <code>run_name</code> column first. Rows are appended, as in the results file, which also gets <code>&lt;group&gt;_ece</code>.</li>
+<li><strong>MLflow, prediction.</strong> Each table once, at <code>evaluation/predict_&lt;name&gt;.csv</code>, and a plot of precision
+  against confidence, one line per group, at <code>figures/predict_calibration.png</code>.</li>
+<li><strong>MLflow, training.</strong> At each validation, the tables except <code>refinement_flips</code> at
+  <code>evaluation/eval_&lt;name&gt;.csv</code>, overwritten so they hold the latest validation. The calibration plot is
+  drawn once, at the end of training, from the validation of the best checkpoint (the last validation
+  when no <code>checkpoint_metric</code> is set), at <code>figures/eval_calibration.png</code>.</li>
+<li><strong>Scalars.</strong> <code>ece</code>, overall and per group, at each validation (<code>eval/ece</code>, <code>eval_&lt;group&gt;/ece</code>) and once per
+  prediction run (<code>predict/ece</code>, <code>predict_&lt;group&gt;/ece</code>), in refinement runs, <code>predict/refinement_wrong_to_right_rate</code> and
+  <code>predict/refinement_right_to_wrong_rate</code>. A value that is undefined, such as the ECE of a group without
+  predictions, is not logged.</li>
+</ul>
+<h2 id="peptide-level-metrics">Peptide-level metrics</h2>
+<p>A prediction matches its target when both have the same number of residues and every residue matches
+(as defined below).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pep_recall</code></td>
+<td>Matching predictions / all spectra</td>
+</tr>
+<tr>
+<td><code>pep_prec</code></td>
+<td>Matching predictions / spectra with a prediction, NaN when no spectrum has one</td>
+</tr>
+<tr>
+<td><code>pep_precision_coverage_auc</code></td>
+<td>Area under peptide precision against coverage, at every confidence threshold (see <a href="#precision-coverage-curves">Precision–coverage curves</a>)</td>
+</tr>
+<tr>
+<td><code>pep_precision_recall_auc</code></td>
+<td>Area under peptide precision against peptide recall, sampled at 21 confidence quantiles, at most <code>pep_recall</code>. Called <code>auc</code> before v1.3.0</td>
+</tr>
+<tr>
+<td><code>pep_recall_at_&lt;fdr&gt;_fdr</code></td>
+<td>Peptide recall at the confidence threshold where peptide precision reaches 1 − FDR. Validation reports FDRs of 0.01 and 0.05, prediction runs report each FDR in <code>filter_fdr_threshold</code> (<code>[0.01, 0.05]</code> by default, one number also works)</td>
+</tr>
+<tr>
+<td><code>pep_prec_at_&lt;c&gt;_coverage</code></td>
+<td>Peptide precision at the first confidence threshold that keeps at least a fraction <code>c</code> of all spectra, read off the precision–coverage curve, NaN (not logged) when the model predicts fewer than that. Validation reports <code>c</code> = 0.5 and 0.9, prediction runs each value in <code>report_precision_at_coverage</code> (<code>[0.5, 0.9]</code> by default)</td>
+</tr>
+<tr>
+<td><code>pep_recall_group_mean</code></td>
+<td>Validation only: the unweighted mean of the per-group <code>pep_recall</code>, so each group counts the same whatever its size, without validation groups, <code>pep_recall</code>. Training selects the best checkpoint on it by default (<code>checkpoint_metric: pep_recall_group_mean</code>, <code>checkpoint_metric_mode: max</code>)</td>
+</tr>
+<tr>
+<td><code>pep_recall_top_&lt;k&gt;</code></td>
+<td>Spectra whose target matches one of the first <code>k</code> beams / all spectra, for <code>k</code> = 1, 3 and 5 (see <a href="#decoding">Decoding</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="residue-level-metrics">Residue-level metrics</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aa_prec</code></td>
+<td>Matched residues / residues in all predictions, NaN when there are no predictions</td>
+</tr>
+<tr>
+<td><code>aa_recall</code></td>
+<td>Matched residues / residues in all targets</td>
+</tr>
+<tr>
+<td><code>aa_precision_coverage_auc</code></td>
+<td>Area under residue precision against coverage, at every confidence threshold (see <a href="#precision-coverage-curves">Precision–coverage curves</a>)</td>
+</tr>
+<tr>
+<td><code>aa_er</code></td>
+<td>Residue error rate: edits (substitutions, insertions and deletions) needed to turn each prediction into its target, summed over all spectra and divided by the total number of target tokens</td>
+</tr>
+</tbody>
+</table>
+<p><code>aa_er</code> compares token sequences directly, <code>aa_prec</code> and <code>aa_recall</code> use the mass-based matching below.
+A token is a residue together with its modification, such as <code>M[UNIMOD:35]</code>, or an N-terminal
+modification on its own, such as <code>[UNIMOD:1]</code>. Tokens must match exactly, except that I and L count
+as the same residue. So, unlike <code>aa_recall</code>, <code>aa_er</code> counts these as errors:</p>
+<ul>
+<li>a missing, extra or misplaced modification: a missing oxidation is one substitution, and a
+  phosphorylation on the neighbouring residue is two,</li>
+<li>a missing N-terminal modification: one deletion, since it is a token of the target,</li>
+<li>a mass-equivalent alternative: K for Q is one substitution, and GG for N is two edits.</li>
+</ul>
+<h2 id="decoding">Decoding</h2>
+<p>These describe what the decoder returned rather than how well it matches the labels.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+<th>Reported in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no_prediction_rate</code></td>
+<td>Spectra without a prediction / all spectra</td>
+<td>Validation and prediction runs</td>
+</tr>
+<tr>
+<td><code>precursor_match_rate</code></td>
+<td>Predictions whose mass is within the precursor tolerance of the precursor / spectra with a prediction</td>
+<td>Validation and prediction runs</td>
+</tr>
+<tr>
+<td><code>pep_recall_top_&lt;k&gt;</code></td>
+<td>Spectra whose target matches one of the first <code>k</code> beams / all spectra</td>
+<td>Prediction runs that decode with beams (<code>num_beams</code> &gt; 1)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>No prediction</strong> is an empty sequence, as from a beam search that finished no beam. Prediction runs
+  also report a prediction of N-terminal modifications without a residue as empty, so it counts too.</li>
+<li><strong>The precursor match</strong> compares <code>delta_mass_ppm</code>, the prediction's mass error at the closest
+  isotope that <code>isotope_error_range</code> allows, with the decoder's tolerance: <code>precursor_tolerance_ppm</code> in
+  prediction runs and the model's <code>precursor_tolerance_ppm</code> in validation. A match is strictly within the
+  tolerance, as the decoders apply it. Spectra without a prediction are left out, so read it beside
+  <code>no_prediction_rate</code>. A rate below 1 means the decoder fell back to sequences outside the tolerance.</li>
+<li><strong>Recall over the top beams</strong> counts a spectrum once any of its first <code>k</code> beams matches its target.
+  <code>pep_recall_top_1</code> is the recall of the best beam, normally <code>pep_recall</code>. The gap between it and
+  <code>pep_recall_top_5</code> is the recall a better reranking of the beams could still gain. Only values of <code>k</code>
+  up to the number of beams are reported.</li>
+</ul>
+<h2 id="matching-residues">Matching residues</h2>
+<p>Residues are matched by mass, not by name, in the way Novor and Casanovo do. So I and L match, and so do
+two spellings of the same modification.</p>
+<ol>
+<li><strong>From the N-terminus.</strong> Both peptides are walked residue by residue, keeping their cumulative masses
+   in step. When the two cumulative masses agree within 0.5 Da, the residues at that point are aligned,
+   an aligned pair counts as a match if their own masses agree within 20 ppm of the predicted residue's
+   mass. Before v1.3.0 this was 0.1 Da, see <a href="../residue_matching/">Residue matching tolerance</a>.</li>
+<li><strong>From the C-terminus.</strong> The residues from the C-terminus back to the first position the N-terminal
+   pass did not match are walked the same way, from the other end.</li>
+</ol>
+<p>The second pass is new in v1.3.0, v1.2.0 and before stopped after the first. A single mass error (a substitution, a missing or extra residue, or a
+wrong N-terminal modification) used to shift every later cumulative mass and void all residues after it.
+Now the residues on the far side of it are matched from the C-terminus:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Prediction</th>
+<th>Matched residues, N-terminus only</th>
+<th>Matched residues, both ends</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ABCDE</code></td>
+<td><code>ACCDE</code></td>
+<td>1</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>GEPTIDEK</code></td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>PEPTDEK</code></td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>[UNIMOD:5][UNIMOD:385]-PEPTIDEK</code></td>
+<td><code>[UNIMOD:1]-PEPTIDEK</code></td>
+<td>0</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>The second pass follows Casanovo's <code>aa_match_prefix_suffix</code>. A peptide still matches only if every
+residue pairs up, which the N-terminal pass already finds, so the peptide-level metrics don't change.</p>
+<p>Residues between two errors of different mass are not matched from either end: <code>PEPTIDEK</code> against
+<code>GEPTIDEG</code> matches no residues.</p>
+<p>Each residue matches at most once. When the prediction repeats a residue next to an error, both passes can
+reach the same residue: in <code>SNMTCF</code> against <code>SGGMTCCF</code>, each pass matches the target <code>C</code> with a different
+predicted <code>C</code>. It counts once, so 5 of the 6 target residues match.</p>
+<h2 id="residue-substitutions">Residue substitutions</h2>
+<p><code>aa_prec</code> and <code>aa_recall</code> say how many residues are right, not which residue was predicted for which.
+Residues match by mass, so a swap between two residues of the same mass counts as correct there and doesn't
+show at all: I for L, deamidated N (<code>N[UNIMOD:7]</code>) for D, and deamidated Q (<code>Q[UNIMOD:7]</code>) for E, which
+have the same elemental composition. Swaps that are close in mass but not equal, such as K for Q (284 ppm
+apart) and F for oxidised M (<code>M[UNIMOD:35]</code>, 224 ppm), fall outside the 20 ppm tolerance and count as wrong,
+but <code>aa_prec</code> and <code>aa_recall</code> don't say which residue replaced which. The residue substitution table names
+both kinds.</p>
+<p><code>Metrics.residue_substitutions(targets, predictions)</code> pairs residues with the same alignment as
+<code>aa_recall</code> (both passes above) and counts each pair by token, so <code>I</code> predicted as <code>L</code> is its own entry.
+A residue of a different mass breaks the cumulative mass, so the alignment leaves it unpaired. When the
+only unpaired residues between two aligned pairs, or between a pair and an end of the peptide, are one
+target and one predicted residue that don't match, they are counted as a substitution. Any other unpaired
+residue is an insertion or a deletion, written with <code>-</code> on the missing side:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Prediction</th>
+<th>Counted, besides the identical pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>PEPTLDEK</code></td>
+<td><code>I</code> → <code>L</code></td>
+</tr>
+<tr>
+<td><code>PEPKA</code></td>
+<td><code>PEPQA</code></td>
+<td><code>K</code> → <code>Q</code></td>
+</tr>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>PEPWIDEK</code></td>
+<td><code>T</code> → <code>W</code></td>
+</tr>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>PEPTWIDEK</code></td>
+<td><code>-</code> → <code>W</code> (insertion)</td>
+</tr>
+<tr>
+<td><code>PEPTIDEK</code></td>
+<td><code>PEPTDEK</code></td>
+<td><code>I</code> → <code>-</code> (deletion)</td>
+</tr>
+<tr>
+<td><code>[UNIMOD:1]-PEPK</code></td>
+<td><code>[UNIMOD:5]-PEPK</code></td>
+<td><code>[UNIMOD:1]</code> → <code>[UNIMOD:5]</code></td>
+</tr>
+<tr>
+<td><code>PEPNK</code></td>
+<td><code>PEPGGK</code></td>
+<td><code>N</code> → <code>G</code>, <code>-</code> → <code>G</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every target residue and every predicted residue is counted once. In a block of several residues against
+a different number of the same total mass, such as <code>N</code> against <code>GG</code>, the walks from the two ends pair <code>N</code>
+with a different <code>G</code>. The table keeps the first pair by position and counts the other <code>G</code> as an insertion.</p>
+<p>The pairs of matching residues are exactly the matches <code>aa_recall</code> counts.</p>
+<h3 id="where-to-find-it">Where to find it</h3>
+<ul>
+<li><strong>Results file.</strong> When prediction writes the results file (<code>result_file_path</code>, in runs with
+  groups), it writes the table beside it, as <code>&lt;results&gt;_residue_substitutions.csv</code>, with columns <code>run_name</code>, <code>group</code>, <code>target</code>, <code>predicted</code> and
+  <code>count</code>. Each validation group has its rows, and the group <code>all</code> counts every prediction. Rows are
+  appended, as in the results file.</li>
+<li><strong>MLflow, prediction.</strong> The table, at <code>evaluation/predict_residue_substitutions.csv</code>, per-residue
+  precision and recall, at <code>evaluation/predict_residue_precision_recall.csv</code>, and a heatmap of the most
+  frequent substitutions, insertions and deletions, at <code>figures/predict_residue_substitutions.png</code>.</li>
+<li><strong>MLflow, training.</strong> At each validation, the same two tables at <code>evaluation/eval_residue_substitutions.csv</code>
+  and <code>evaluation/eval_residue_precision_recall.csv</code>, overwritten so they hold the latest validation. The
+  heatmap is drawn once, at the end of training, from the validation of the best checkpoint (the last
+  validation when no <code>checkpoint_metric</code> is set), at <code>figures/eval_residue_substitutions.png</code>.</li>
+<li><strong>Scalars.</strong> At each validation and once per prediction run, the rates of the tracked confusions,
+  as <code>eval/substitutions.&lt;name&gt;</code> or <code>predict/substitutions.&lt;name&gt;</code> overall, and in the group's section
+  (<code>eval_&lt;group&gt;/substitutions.&lt;name&gt;</code>) per group:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i_to_l</code>, <code>l_to_i</code></td>
+<td>Target I predicted as L, and L as I</td>
+</tr>
+<tr>
+<td><code>k_to_q</code>, <code>q_to_k</code></td>
+<td>Target K predicted as Q, and Q as K</td>
+</tr>
+<tr>
+<td><code>f_to_m_ox</code>, <code>m_ox_to_f</code></td>
+<td>Target F predicted as <code>M[UNIMOD:35]</code>, and <code>M[UNIMOD:35]</code> as F</td>
+</tr>
+</tbody>
+</table>
+<p>Each rate is the count of the pair over every count with that target residue, deletions included. A
+  rate is left out when that residue is in no target.</p>
+<h3 id="reading-the-table">Reading the table</h3>
+<p><code>Metrics.substitution_table(targets, predictions, groups)</code> builds the table, per group and overall.</p>
+<p>Rows where <code>target</code> equals <code>predicted</code> are correct by name. A row with <code>-</code> as <code>predicted</code> counts target
+residues the prediction missed, and one with <code>-</code> as <code>target</code> predicted residues with no target residue.
+Every other row is a substitution, those of the same mass were counted as correct by <code>aa_recall</code>.</p>
+<p>The per-residue table derives, for each token, <code>n_target</code>, <code>n_predicted</code> and <code>n_correct</code> (pairs with
+both sides that token), with <code>recall = n_correct / n_target</code> and <code>precision = n_correct / n_predicted</code>.
+Unlike <code>aa_prec</code> and <code>aa_recall</code>, these score by name: an I predicted as L lowers the recall of I and
+the precision of L. They come from <code>instanovo.utils.metrics.residue_precision_recall</code>.</p>
+<h2 id="recall-against-training-data">Recall against training data</h2>
+<p>Per-residue recall goes up with how much training data carries the residue, but not for every residue.
+Some have plenty of training data and stay poor: their mass is ambiguous (deamidation adds 0.984 Da,
+almost one isotope) or their labels are wrong. Others are learned from little data because their mass
+is distinctive. Plotting each residue's recall against its training data shows which is which.</p>
+<p><strong>Training counts.</strong> At the start of training, the trainer counts, for each residue of the vocabulary,
+the training spectra and the distinct training peptides that carry it
+(<code>instanovo.utils.metrics.residue_training_counts</code>). It counts the spectra of each distinct label
+(<code>SpectrumDataFrame.get_sequence_counts</code>) and tokenizes each label once, remapped to the vocabulary. A
+residue that occurs twice in a label counts once for it. Set <code>count_training_residues: false</code> to skip
+this.
+- The counts are logged once, at <code>evaluation/train_residue_counts.csv</code>.
+- They are stored in every checkpoint, under <code>train_residue_counts</code>. Prediction runs read them from there
+  (<code>AccelerateDeNovoPredictor.load_train_residue_counts</code>), so they can draw the plot for that model without
+  its training data. A checkpoint without them, or a pretrained model loaded by name, gets no plot.</p>
+<p><strong>Trend and outliers.</strong> <code>recall_against_training</code> pairs each residue's recall (from the per-residue table
+above) with its training spectra.
+- <strong>The trend</strong> is a logistic fit of recall on log10 training spectra, each residue weighted by its target
+  sites, over the residues with at least 20 sites (<code>RECALL_TREND_MIN_SITES</code>).
+- <strong>Position:</strong> a residue is <code>above</code> or <code>below</code> the trend when its 95% Wilson interval lies entirely on
+  that side. With many sites even a small gap counts, so the plain amino acids often fall on one side or
+  the other. Residues with fewer than 20 sites have no position.</p>
+<p><strong>Where to find it</strong>
+- <strong>Table:</strong> <code>evaluation/&lt;prefix&gt;_recall_vs_training.csv</code>, with columns <code>residue</code>, <code>n_target</code>,
+  <code>n_correct</code>, <code>recall</code>, <code>recall_low</code>, <code>recall_high</code>, <code>spectra</code>, <code>peptides</code>, <code>trend</code> and <code>position</code>.
+  <code>&lt;prefix&gt;</code> is <code>eval</code> during training, overwritten at each validation, and <code>predict</code> in prediction runs.
+- <strong>Scalars:</strong> at each validation and once per prediction run, under <code>&lt;prefix&gt;/recall_vs_training/</code>:
+  - <code>spearman</code>: the rank correlation between training spectra and recall, over residues with at least 20
+    sites,
+  - <code>residues</code>: how many residues have at least 20 sites,
+  - <code>above_trend</code> and <code>below_trend</code>: how many of them sit clearly above or below the trend.
+- <strong>Plot:</strong> <code>figures/&lt;prefix&gt;_recall_vs_training.png</code>, drawn once:
+  - during training, at the end, from the best checkpoint's validation (the last validation when no
+    <code>checkpoint_metric</code> is set),
+  - in prediction runs, at the end.</p>
+<p>Plain amino acids, modifications and suppressed modifications have their own colours. Residues with
+  fewer than 20 sites are hollow. The residues farthest from the trend are labelled, at most 15.</p>
+<h2 id="what-the-spectra-can-tell-apart">What the spectra can tell apart</h2>
+<p>A spectrum fixes a peptide's sequence only where it holds fragment ions. Between two cleavage sites with
+no b or y ion, any reordering of the residues, or any composition of the same mass (GG for N, a swapped
+pair), explains the observed fragments equally well. Part of what <code>pep_recall</code> counts as wrong is a
+choice the spectrum does not make. Prediction runs with targets report, overall and per group
+(<code>predict/fragment.&lt;metric&gt;</code>, and <code>fragment_&lt;metric&gt;</code> in the results):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cleavage_coverage</code></td>
+<td>Mean share of a label's cleavage sites with a b or y fragment observed</td>
+</tr>
+<tr>
+<td><code>fully_determined_rate</code></td>
+<td>Share of labelled spectra with a fragment at every cleavage site</td>
+</tr>
+<tr>
+<td><code>pep_recall_up_to_ambiguity</code></td>
+<td>Share of labelled spectra whose prediction no observed fragment tells apart from the label: the label's total mass, and a cleavage at the label's prefix mass at every supported site</td>
+</tr>
+</tbody>
+</table>
+<p>How to read them:</p>
+<ul>
+<li><strong><code>pep_recall_up_to_ambiguity</code> − <code>pep_recall</code></strong> is the part of the error the spectra could not have
+  settled. A model is not expected to close it from fragments alone.</li>
+<li><strong><code>fully_determined_rate</code> is not a ceiling on <code>pep_recall</code>.</strong> Few spectra have a fragment at every site
+  (the first site needs a b1 ion, which is rarely observed), and a model still gets many of the others
+  right from what it has learned about peptides. It says how much of a set the fragments alone pin down.</li>
+<li><strong>Comparing sets:</strong> a set with low coverage has more of its error in ambiguity, so its recall gap is
+  not all model.</li>
+</ul>
+<p>Fragments are b and y ions, singly charged, and doubly charged when the precursor is 3+ or more, matched
+within <code>fragment_tolerance_ppm</code> (20 ppm by default, null to skip). Neutral losses, a ions and internal
+fragments are not counted, so coverage is a lower bound and the forgiven recall an upper bound. All three
+are measured against the label, which is a database-search identification and can itself be wrong.</p>
+<h2 id="sequence-identity">Sequence identity</h2>
+<p>The metrics above match residues by mass, so they say whether a prediction has the right masses, not
+the right residues. However tight the per-residue tolerance, residues of identical mass always match:
+I and L, and deamidated N and Q against D and E. At 0.1 Da, K and Q (284 ppm apart) and F and oxidised
+M (224 ppm) match too, at 20 ppm they do not.
+The <code>identity</code> evaluation scores the same predictions by identity. It aligns them on cumulative mass
+exactly as above, from both ends, but counts an aligned pair only when the two tokens are the same
+residue with the same modification. A peptide matches when it has as many tokens as its target and
+every one is the same.</p>
+<p>It reports peptide and residue precision and recall in two variants, overall and per group, in the
+results of prediction runs (<code>identity_&lt;metric&gt;</code>). To keep MLflow readable, only the two peptide
+recalls, <code>pep_recall_strict</code> and <code>pep_recall_il</code>, are logged as metrics (<code>predict/identity.&lt;metric&gt;</code>,
+<code>eval/identity.&lt;metric&gt;</code>), all eight values go into the evaluation's table,
+<code>evaluation/&lt;prefix&gt;_identity.csv</code>, one row per group:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>I and L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pep_recall_strict</code>, <code>pep_prec_strict</code>, <code>aa_recall_strict</code>, <code>aa_prec_strict</code></td>
+<td>different residues</td>
+</tr>
+<tr>
+<td><code>pep_recall_il</code>, <code>pep_prec_il</code>, <code>aa_recall_il</code>, <code>aa_prec_il</code></td>
+<td>the same residue</td>
+</tr>
+</tbody>
+</table>
+<p>Denominators are as for the mass-based metrics. A precision with no prediction is left out rather than
+reported. Deamidated N and Q always count as different from D and E here, <code>identity_metrics(...,
+deamidation_equal=True)</code> merges them, as ProteoBench's deamidation switch does.</p>
+<p>The gap between <code>pep_recall</code> and <code>pep_recall_il</code> is the share of spectra the mass rule credits for a
+residue that is not the label's: deamidation against D/E at any tolerance, and K/Q and F/M(ox) at a
+tolerance loose enough to accept them. The gap between <code>pep_recall_il</code> and <code>pep_recall_strict</code> is I/L.</p>
+<h2 id="recall-per-peptide">Recall per peptide</h2>
+<p><code>pep_recall</code> counts spectra, so a peptide measured a thousand times weighs a thousand times more than
+one measured once. In a set dominated by a few repeated peptides, recall moves with those few: on one
+validation set, two training seeds differed by 7.9 points of peptide recall because one predicted two
+heavily repeated peptides and the other did not, and by 0.3 points per peptide.</p>
+<p>The <code>per_peptide</code> evaluation reports, overall and per group, in prediction runs and at each validation.
+Only <code>pep_recall_per_peptide</code> is logged as an MLflow metric (<code>predict/per_peptide.pep_recall_per_peptide</code>,
+<code>eval/per_peptide.pep_recall_per_peptide</code>), the other two describe the data rather than the model, and are in the results
+and the evaluation's table, <code>evaluation/&lt;prefix&gt;_per_peptide.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pep_recall_per_peptide</code></td>
+<td>For each distinct target peptide, the share of its spectra predicted correctly (as for <code>pep_recall</code>), averaged over peptides</td>
+</tr>
+<tr>
+<td><code>n_peptides</code></td>
+<td>Distinct target peptides, peptides that differ only by I/L are one</td>
+</tr>
+<tr>
+<td><code>top_peptide_share</code></td>
+<td>Share of spectra held by the most frequent target peptide</td>
+</tr>
+</tbody>
+</table>
+<p>When <code>top_peptide_share</code> is large, <code>pep_recall</code> and <code>pep_recall_per_peptide</code> can disagree by points,
+compare models on both.</p>
+<h2 id="modified-residues">Modified residues</h2>
+<p>The <code>ptm</code> evaluation reports how well modifications are placed, overall and per group, in prediction
+runs (<code>predict/ptm.&lt;metric&gt;</code>) and at each validation (<code>eval/ptm.&lt;metric&gt;</code>). Residues are aligned as for
+<a href="#sequence-identity">sequence identity</a>, with I and L the same residue. A modified target residue is
+recovered when it is paired with the same residue carrying the same modification, so a phosphate on
+the neighbouring residue, or F in place of oxidised M, does not count.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ptm_recall</code></td>
+<td>Recovered modified residues / modified residues in all targets</td>
+</tr>
+<tr>
+<td><code>ptm_prec</code></td>
+<td>Recovered modified residues / modified residues in all predictions</td>
+</tr>
+</tbody>
+</table>
+<p>N-terminal modifications count, the fixed carbamidomethylation of C does not. A table with one row per
+modified residue (<code>token</code>, <code>modification</code>, <code>n_target</code>, <code>n_predicted</code>, <code>n_matched</code>, <code>recall</code>, <code>precision</code>)
+is logged to MLflow as <code>evaluation/&lt;prefix&gt;_ptm.csv</code>. A modification on different residues, such as
+oxidised M and hydroxyproline (<code>UNIMOD:35</code>), gets a row each, sum the rows of a <code>modification</code> to pool
+them.</p>
+<h2 id="comparing-with-casanovo">Comparing with Casanovo</h2>
+<p>To decide which predicted residues are correct, InstaNovo lines the predicted peptide up against the
+target by mass. The rule goes back to Novor (<a href="https://doi.org/10.1007/s13361-015-1204-0">Ma, 2015</a>): a predicted
+residue is correct when its mass is within 0.1 Da of the target residue's, and the residues before each of them add
+up to masses within 0.5 Da of each other. DeepNovo (<a href="https://doi.org/10.1073/pnas.1705691114">Tran et al., 2017</a>)
+used the same rule. Casanovo (<a href="https://proceedings.mlr.press/v162/yilmaz22a.html">Yilmaz et al., 2022</a>) took it from
+DeepNovo and added a second comparison, from the other end of the peptide. InstaNovo, Casanovo and
+<a href="https://github.com/Noble-Lab/casanovoutils">casanovoutils</a> (Noble-Lab's evaluation scripts) all compare the two
+peptides twice:</p>
+<ol>
+<li><strong>From the start (the N-terminus).</strong> Residue masses are added up along both peptides. Wherever the two
+   running totals agree within 0.5 Da (the cumulative threshold), the residues at that point line up. Two
+   residues that line up count as a match when their own masses are close enough (the per-residue
+   threshold).</li>
+<li><strong>From the end (the C-terminus).</strong> The residues after the first one that failed to match are compared
+   the same way, starting from the other end. So one wrong residue does not make every residue after it
+   wrong too.</li>
+</ol>
+<p><a href="#matching-residues">Matching residues</a> shows examples. InstaNovo differs from Casanovo and casanovoutils
+in the following ways:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>InstaNovo (default)</th>
+<th>Casanovo and casanovoutils</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-residue threshold</td>
+<td>20 ppm</td>
+<td>0.1 Da</td>
+</tr>
+<tr>
+<td>Cumulative threshold</td>
+<td>0.5 Da</td>
+<td>0.5 Da</td>
+</tr>
+<tr>
+<td>K for Q (284 ppm apart), F for M(ox) (224 ppm)</td>
+<td>wrong</td>
+<td>right, both are within 0.1 Da</td>
+</tr>
+<tr>
+<td>A target residue that both comparisons match, each time to a different predicted residue (example below)</td>
+<td>counts once</td>
+<td>counts twice</td>
+</tr>
+<tr>
+<td>Spectra without a prediction</td>
+<td>in the coverage denominator, ranked last</td>
+<td>casanovoutils: in the denominator, at a score of −1</td>
+</tr>
+<tr>
+<td>Residue-level curve</td>
+<td>each residue takes its peptide's confidence</td>
+<td>casanovoutils: tokens aligned by inserting gaps, each residue ranked by its own score</td>
+</tr>
+</tbody>
+</table>
+<p>InstaNovo's default is stricter than Casanovo's. Both differences that change a score point the same way:
+the 20 ppm threshold counts the K/Q and F/M(ox) swaps as wrong, and each residue is counted once. A peptide
+that matches under InstaNovo's rule always matches under Casanovo's, so for the same predictions
+InstaNovo's peptide-level numbers are never higher than Casanovo's.</p>
+<p>Novor, DeepNovo and InstaNovo up to v1.2.0 also used 0.1 Da per residue, and compared from the start only.
+The 20 ppm threshold is stricter than all of them. Comparing from both ends is more lenient: it credits the
+residues after an error, so v1.3.0's residue-level numbers come out higher than theirs for the same
+predictions (see <a href="#comparing-with-v120-and-before">Comparing with v1.2.0 and before</a>). Its peptide-level
+numbers are never higher.</p>
+<p>InstaNovo's default counts the K/Q and F/M(ox) swaps as errors, where Casanovo counts them as correct.
+Numbers computed with casanovoutils, including published comparisons that score InstaNovo with it, use
+Casanovo's convention. On the ProteoBench benchmark the difference is small. Of 12.2 million residues, Casanovo's
+threshold counts 1,016 more as correct, all of them K/Q or F/M(ox) swaps. Peptides that match exactly go from
+72.78% with InstaNovo's default to 72.80% with Casanovo's threshold (see
+<a href="../residue_matching/">Residue matching tolerance</a>).
+It can be larger on data with more lysine, glutamine or oxidised methionine.</p>
+<p>A residue counts twice in Casanovo when the prediction repeats a residue next to an error. Take the
+target <code>SNMTCF</code> and the prediction <code>SGGMTCCF</code>. The prediction has <code>GG</code> in place of <code>N</code>, which weighs the
+same, and an extra <code>C</code>. Solid lines join residues that match. The dashed bracket joins <code>N</code> to the <code>GG</code> of
+the same mass, which aligns the two without a match:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>From the start   target       S     N     M   T   C       F
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                              │   ┌╌┴╌┐   │   │   │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                 prediction   S   G   G   M   T   C   C   F
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>From the end     target       S     N     M   T   C       F
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>                                                  └───┐   │
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>                 prediction   S   G   G   M   T   C   C   F
+</code></pre></div>
+<p>The comparison from the start pairs the target's <code>C</code> with the first predicted <code>C</code>. The comparison from the
+end pairs it with the second. Casanovo counts both pairs, so it reports 6 matched residues out of 6. The
+second count for <code>C</code> takes the place of <code>N</code>, which has no match. InstaNovo counts the target's <code>C</code> once, so
+it reports 5 out of 6.</p>
+<p>To score with Casanovo's thresholds, set the per-residue threshold to 0.1 Da:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>instanovo<span class="w"> </span>predict<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nv">data_path</span><span class="o">=</span>...<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nv">residue_ind_mass_units</span><span class="o">=</span>da<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nv">residue_ind_mass_threshold</span><span class="o">=</span><span class="m">0</span>.1
+</code></pre></div>
+<p>This makes the peptide-level metrics and <code>pep_precision_coverage_auc</code> comparable with Casanovo's. Counting
+each residue once never changes whether a whole peptide matches. It changes <code>aa_prec</code> and <code>aa_recall</code> only
+for predictions whose mass differs from the target's. The
+residue-level curve still differs in alignment and in which score ranks each residue, so compare
+<code>aa_precision_coverage_auc</code> with casanovoutils' residue-level numbers with care.</p>
+<h2 id="comparing-with-v120-and-before">Comparing with v1.2.0 and before</h2>
+<p>The change raises <code>aa_prec</code> and <code>aa_recall</code> for the same predictions. On the 779,879 spectra of
+ProteoBench's nine-species v2 benchmark, with the 133-residue model:</p>
+<table>
+<thead>
+<tr>
+<th>Decoding</th>
+<th><code>aa_prec</code>, v1.2.0 matching → v1.3.0</th>
+<th><code>aa_recall</code>, v1.2.0 matching → v1.3.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knapsack beam search (10 beams)</td>
+<td>0.820 → 0.855 (+3.6)</td>
+<td>0.820 → 0.855 (+3.6)</td>
+</tr>
+<tr>
+<td>Beam search (10 beams)</td>
+<td>0.815 → 0.861 (+4.6)</td>
+<td>0.815 → 0.860 (+4.6)</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>0.750 → 0.834 (+8.4)</td>
+<td>0.748 → 0.832 (+8.4)</td>
+</tr>
+</tbody>
+</table>
+<p>Peptide recall and precision are identical under both. Greedy gains most, because it makes more single
+errors, and v1.2.0's matching counted every residue after an error as wrong. Both columns use the 0.1 Da
+per-residue threshold, so they show the change in matching alone, the 20 ppm default changes <code>aa_*</code> further, as
+<a href="../residue_matching/">Residue matching tolerance</a> describes.</p>
+<p>To compute residue-level numbers comparable with v1.2.0 and before, match from the N-terminus only, with
+v1.2.0's 0.1 Da per-residue threshold:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">instanovo.utils.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Metrics</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">instanovo.utils.residues</span><span class="w"> </span><span class="kn">import</span> <span class="n">ResidueSet</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">residue_set</span> <span class="o">=</span> <span class="n">ResidueSet</span><span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">residue_masses</span><span class="o">=</span><span class="p">{</span><span class="s2">"P"</span><span class="p">:</span> <span class="mf">97.052764</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">:</span> <span class="mf">129.042593</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">:</span> <span class="mf">101.047679</span><span class="p">,</span> <span class="s2">"I"</span><span class="p">:</span> <span class="mf">113.084064</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">:</span> <span class="mf">115.026943</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">:</span> <span class="mf">128.094963</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">:</span> <span class="mf">57.021464</span><span class="p">}</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">targets</span><span class="p">,</span> <span class="n">predictions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PEPTIDEK"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"GEPTIDEK"</span><span class="p">]</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="n">aa_prec</span><span class="p">,</span> <span class="n">aa_recall</span><span class="p">,</span> <span class="n">pep_recall</span><span class="p">,</span> <span class="n">pep_prec</span> <span class="o">=</span> <span class="n">Metrics</span><span class="p">(</span><span class="n">residue_set</span><span class="p">)</span><span class="o">.</span><span class="n">compute_precision_recall</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">predictions</span><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">assert</span> <span class="n">aa_recall</span> <span class="o">==</span> <span class="mi">7</span> <span class="o">/</span> <span class="mi">8</span>  <span class="c1"># v1.3.0 and later</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">v1_2</span> <span class="o">=</span> <span class="n">Metrics</span><span class="p">(</span><span class="n">residue_set</span><span class="p">,</span> <span class="n">prefix_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ind_mass_threshold</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">ind_mass_units</span><span class="o">=</span><span class="s2">"da"</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="n">aa_prec</span><span class="p">,</span> <span class="n">aa_recall</span><span class="p">,</span> <span class="n">pep_recall</span><span class="p">,</span> <span class="n">pep_prec</span> <span class="o">=</span> <span class="n">v1_2</span><span class="o">.</span><span class="n">compute_precision_recall</span><span class="p">(</span><span class="n">targets</span><span class="p">,</span> <span class="n">predictions</span><span class="p">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="k">assert</span> <span class="n">aa_recall</span> <span class="o">==</span> <span class="mf">0.0</span>  <span class="c1"># v1.2.0 and before</span>
+</code></pre></div>
+<p>Every training and evaluation run records the rule it used, as MLflow parameters:</p>
+<ul>
+<li><code>metrics.matching</code>: <code>mass, both ends</code> or <code>mass, N-terminus only</code>;</li>
+<li><code>metrics.ind_mass_threshold</code> and <code>metrics.ind_mass_units</code>: the per-residue tolerance, such as 20 and <code>ppm</code>;</li>
+<li><code>metrics.cum_mass_threshold</code> and <code>metrics.cum_mass_units</code>: the cumulative tolerance, such as 0.5 and <code>da</code>;</li>
+<li><code>metrics.prefix_only</code> and <code>metrics.il_equal</code>.</li>
+</ul>
+<p>Prediction runs also write them as columns of the grouped results file.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "search.highlight", "search.share", "search.suggest", "toc.integrate", "toc.follow", "content.code.annotate", "navigation.top"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+WARNING  cap_per_precursor:cap_per_precursor.py:88 /tmp/pytest-of-root/pytest-0/test_file_without_a_stratum_co0/a.parquet has no column frag; its rows count as missing
+INFO     cap_per_precursor:cap_per_precursor.py:104 1/2 files read
+WARNING  cap_per_precursor:cap_per_precursor.py:88 /tmp/pytest-of-root/pytest-0/test_file_without_a_stratum_co0/b.parquet has no column run; its rows count as missing

@@ -1,0 +1,37 @@
+INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (3 peptides) to /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/registry/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:1103 Found 1 parquet files across 1 dir(s)
+INFO     split_labelled_data:split_labelled_data.py:425 Loading registry from /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/registry/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:445 Loaded registry with 3 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   train: 1 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   test: 1 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   valid: 1 peptides
+INFO     split_labelled_data:split_labelled_data.py:1024 === UPDATE-SPLITS ===
+INFO     split_labelled_data:split_labelled_data.py:705 Collecting peptides: 1/1 (100.0%) elapsed=0:00:00 eta=0:00:00
+INFO     split_labelled_data:split_labelled_data.py:1027 Found 129 unique peptides
+INFO     split_labelled_data:split_labelled_data.py:1029 Labels link 0 pairs of backbones (deamidation, pyro-glu)
+INFO     split_labelled_data:split_labelled_data.py:1038 New peptides: 126
+INFO     split_labelled_data:split_labelled_data.py:813 Split proportions for this dataset (129 unique peptides):
+INFO     split_labelled_data:split_labelled_data.py:818   train: 103 (79.8%)  [target: 80.0%]
+INFO     split_labelled_data:split_labelled_data.py:818   test: 13 (10.1%)  [target: 10.0%]
+INFO     split_labelled_data:split_labelled_data.py:818   valid: 13 (10.1%)  [target: 10.0%]
+INFO     split_labelled_data:split_labelled_data.py:1045 Added 126: train=102, test=12, valid=12
+INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (129 peptides) to /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/output/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:1076 === SPLIT-ONLY ===
+INFO     split_labelled_data:split_labelled_data.py:965 Pre-split verification passed: all peptides are in the registry
+INFO     split_labelled_data:split_labelled_data.py:244 Splitting: 1/1 (100.0%) elapsed=0:00:00 eta=0:00:00
+INFO     split_labelled_data:split_labelled_data.py:839 Wrote 103 rows to /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/output/train_0.parquet
+INFO     split_labelled_data:split_labelled_data.py:839 Wrote 13 rows to /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/output/test_0.parquet
+INFO     split_labelled_data:split_labelled_data.py:839 Wrote 13 rows to /tmp/pytest-of-root/pytest-0/test_split_output_passes_the_t0/output/valid_0.parquet
+INFO     split_labelled_data:split_labelled_data.py:976 Final peptide distribution:
+INFO     split_labelled_data:split_labelled_data.py:981   train: 103 (79.8%)  [target: 80.0%]
+INFO     split_labelled_data:split_labelled_data.py:981   test: 13 (10.1%)  [target: 10.0%]
+INFO     split_labelled_data:split_labelled_data.py:981   valid: 13 (10.1%)  [target: 10.0%]
+INFO     split_labelled_data:split_labelled_data.py:989 Final spectral distribution:
+INFO     split_labelled_data:split_labelled_data.py:992   train: 103 (79.8%)
+INFO     split_labelled_data:split_labelled_data.py:992   test: 13 (10.1%)
+INFO     split_labelled_data:split_labelled_data.py:992   valid: 13 (10.1%)
+INFO     split_labelled_data:split_labelled_data.py:994 Total input (pre-filter): 129
+INFO     split_labelled_data:split_labelled_data.py:995 Total output:             129
+INFO     split_labelled_data:split_labelled_data.py:996 Filtered:                 0
+INFO     split_labelled_data:split_labelled_data.py:999 Verification passed
+INFO     split_labelled_data:split_labelled_data.py:1141 Processing complete

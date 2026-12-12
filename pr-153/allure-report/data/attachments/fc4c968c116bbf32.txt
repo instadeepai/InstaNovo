@@ -1,0 +1,4 @@
+INFO     derive_suppressed_residues:derive_suppressed_residues.py:208 30 targets scored, 0 skipped for tokens outside the vocabulary
+INFO     derive_suppressed_residues:derive_suppressed_residues.py:209 1 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_unmodified_amino_acids_ar0/out.yaml; per-residue report: /tmp/pytest-of-root/pytest-0/test_unmodified_amino_acids_ar0/eval_per_residue.csv
+INFO     derive_suppressed_residues:derive_suppressed_residues.py:211 newly suppressed: none
+INFO     derive_suppressed_residues:derive_suppressed_residues.py:212 no longer suppressed: none

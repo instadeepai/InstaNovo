@@ -1,0 +1,6 @@
+                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
+                    WARNING  Downloading model model-v1 got 503 Error; retrying in 2s                                                                                          
+                    WARNING  Downloading model model-v1 got 503 Error; retrying in 4s                                                                                          
+                    WARNING  Downloading model model-v1 got 503 Error; retrying in 8s                                                                                          
+                    WARNING  Downloading model model-v1 got 503 Error; retrying in 16s                                                                                         
+                    WARNING  Downloading model model-v1 got 503 Error; retrying in 32s                                                                                         

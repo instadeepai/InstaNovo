@@ -1,0 +1,5 @@
+INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (1 peptides) to /tmp/pytest-of-root/pytest-0/test_upload_reports_the_commit0/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:497 Uploading registry to InstaDeepAI/InstaNovo-data
+INFO     split_labelled_data:split_labelled_data.py:507 Upload successful: commit abc123
+INFO     split_labelled_data:split_labelled_data.py:508 Check training against it with, in the dataset config:
+peptide_registry: hf://datasets/InstaDeepAI/InstaNovo-data@abc123/peptide_registry.parquet

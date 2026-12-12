@@ -1,0 +1,2 @@
+                    WARNING  bf16 needs an Ampere or newer GPU, which this one is not, using fp16 instead.                                                                     
+                    INFO     Mixed precision: fp16                                                                                                                             

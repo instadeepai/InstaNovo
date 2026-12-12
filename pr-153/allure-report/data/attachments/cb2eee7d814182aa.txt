@@ -1,0 +1,6 @@
+                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
+                    WARNING  Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 2s    
+                    WARNING  Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 4s    
+                    WARNING  Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 8s    
+                    WARNING  Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 16s   
+                    WARNING  Downloading model model-v1 stopped at byte 1000 (('Connection broken', ConnectionResetError(104, 'Connection reset by peer'))); resuming in 32s   

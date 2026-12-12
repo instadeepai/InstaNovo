@@ -1,0 +1,6 @@
+INFO     scan_spike_ins:scan_spike_ins.py:246 1 standards, 972.50 to 972.50 Da
+INFO     scan_spike_ins:scan_spike_ins.py:273 valid: 1 files, 2 matches (0 s)
+INFO     scan_spike_ins:scan_spike_ins.py:294 SET valid: 2 spectra, 2 precursor matches, 1 mislabelled, 0 more labelled as another standard
+INFO     scan_spike_ins:scan_spike_ins.py:299   SPIKE valid LGGNEQVTR (iRT) 1
+INFO     scan_spike_ins:scan_spike_ins.py:301   LABEL valid GGLNEQVTR <- LGGNEQVTR 1
+INFO     scan_spike_ins:scan_spike_ins.py:303   EXPERIMENT valid run 1

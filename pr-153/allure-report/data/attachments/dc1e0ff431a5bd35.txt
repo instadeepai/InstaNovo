@@ -1,0 +1,4 @@
+INFO     instanovo.common.scheduler:scheduler.py:92 Freezing model parameters
+INFO     instanovo.common.scheduler:scheduler.py:99 Frozen 10 parameters in 5 layers
+INFO     instanovo.common.scheduler:scheduler.py:102 Unfreezing parameters: ['head.*']
+INFO     instanovo.common.scheduler:scheduler.py:112 Unfrozen 4 parameters in 2 layers
