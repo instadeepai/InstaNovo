@@ -1,0 +1,2 @@
+[12/12/26 09:48:30] WARNING  /tmp/pytest-of-root/pytest-0/test_the_root_element_names_th6/spectra.xml is named as mzml but holds mzxml (root element <mzXML>); reading it as   
+                             mzxml.                                                                                                                                            

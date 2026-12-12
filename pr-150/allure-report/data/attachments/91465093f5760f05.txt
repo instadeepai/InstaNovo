@@ -1,4 +1,0 @@
-                    INFO     Saved registry (1 peptides) to /tmp/pytest-of-root/pytest-0/test_failed_upload_raises0/peptide_registry.parquet                                   
-                    INFO     Uploading registry to InstaDeepAI/InstaNovo-data                                                                                                  
-                    ERROR    Upload failed: network down                                                                                                                       
-                    INFO     Local file preserved at /tmp/pytest-of-root/pytest-0/test_failed_upload_raises0/peptide_registry.parquet                                          

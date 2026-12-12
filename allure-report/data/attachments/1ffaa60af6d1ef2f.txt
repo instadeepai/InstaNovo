@@ -1,0 +1,1 @@
+[12/12/26 09:11:34] INFO     Keeping a moving average of the weights (decay 0.5, every 1 steps)                                                                                

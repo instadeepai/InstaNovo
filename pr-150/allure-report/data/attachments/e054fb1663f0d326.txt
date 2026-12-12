@@ -1,8 +1,0 @@
-INFO     instanovo.common.trainer:trainer.py:709 Keeping a moving average of the weights (decay 0.5, every 1 steps)
-INFO     instanovo.common.trainer:trainer.py:1493 Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest
-INFO     instanovo.common.trainer:trainer.py:709 Keeping a moving average of the weights (decay 0.5, every 1 steps)
-INFO     instanovo.common.trainer:trainer.py:1604 Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest
-INFO     instanovo.common.trainer:trainer.py:1611 Loaded the moving average of the weights from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest/ema_state.pt
-INFO     instanovo.common.trainer:trainer.py:709 Keeping a moving average of the weights (decay 0.5, every 1 steps)
-INFO     instanovo.common.trainer:trainer.py:1604 Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest
-WARNING  instanovo.common.trainer:trainer.py:1613 No ema_state.pt in /tmp/pytest-of-root/pytest-0/test_ema_survives_a_resume0/accelerator_state/latest: the moving average restarts from the resumed weights
