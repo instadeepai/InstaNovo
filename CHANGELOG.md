@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Greedy search never picks the padding token. A sequence with no residue left that fits the precursor mass ends with what it has, instead of taking padding and its score.
 - A checkpoint download whose connection drops partway through, such as one that stops with `ChunkedEncodingError: Connection broken: ConnectionResetError(104, 'Connection reset by peer')`, picks up where it stopped. The bytes already written are kept and the rest is requested with a `Range` header, with the same backoff as the first request. A server that sends the whole file again is read from the start. The download fails, and leaves nothing in the cache, after six drops in a row that bring no new bytes, or when the server gives a different size for the file. A server that gives no size no longer fails the size check. Downloads read 1 MiB at a time instead of 1 KiB.
 
 ### Changed
