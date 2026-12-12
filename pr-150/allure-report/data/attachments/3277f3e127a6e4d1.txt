@@ -1,0 +1,14 @@
+[12/12/26 08:37:22] INFO     1 tokens on 11 backbones, 0 links                                                                                                                 
+                    INFO     Stratified 1 tokens: moved 7 backbones out of train ([('test', 4), ('valid', 3)])                                                                 
+                    INFO     {'before': {'train': 13, 'validation': 2, 'test': 0}, 'after_calibration': {'train': 12, 'validation': 2, 'test': 2}, 'calibration_changes':      
+                             [{'before': 'not registered', 'len': 1}, {'before': 'train', 'len': 1}], 'spellings': 1, 'tokens': 1, 'moved_twice': 0, 'after_stratify':         
+                             {'train': 5, 'validation': 5, 'test': 6}, 'moved_backbones': [{'split': 'test', 'len': 4}, {'split': 'valid', 'len': 3}], 'tokens_with_moves': 1, 
+                             'links': 0, 'files': 3, 'registry': '/tmp/pytest-of-root/pytest-0/test_only_residue_set_tokens_m0/peptide_registry.parquet', 'shares': {'valid':  
+                             0.3, 'test': 0.3}, 'min_backbones': 5, 'max_target': None, 'seed': 42}                                                                            
+                    INFO     0 tokens on 0 backbones, 0 links                                                                                                                  
+                    INFO     Stratified 0 tokens: moved 0 backbones out of train ([])                                                                                          
+                    INFO     {'before': {'train': 13, 'validation': 2, 'test': 0}, 'after_calibration': {'train': 12, 'validation': 2, 'test': 2}, 'calibration_changes':      
+                             [{'before': 'not registered', 'len': 1}, {'before': 'train', 'len': 1}], 'spellings': 1, 'tokens': 0, 'moved_twice': 0, 'after_stratify':         
+                             {'train': 12, 'validation': 2, 'test': 2}, 'moved_backbones': [], 'tokens_with_moves': 0, 'links': 0, 'files': 3, 'registry':                     
+                             '/tmp/pytest-of-root/pytest-0/test_only_residue_set_tokens_m0/peptide_registry.parquet', 'shares': {'valid': 0.3, 'test': 0.3}, 'min_backbones':  
+                             5, 'max_target': None, 'seed': 42}                                                                                                                

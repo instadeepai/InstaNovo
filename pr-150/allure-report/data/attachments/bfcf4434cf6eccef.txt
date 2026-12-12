@@ -1,0 +1,2 @@
+INFO     scripts.splitting.check_registry_agreement:check_registry_agreement.py:187 Registry /tmp/pytest-of-root/pytest-0/test_a_registry_with_another_s0/peptide_registry.parquet: revision None, sha256 e9c7c86facbe56d492e44ccf1f6e2c15ca28c7c45ef17930135e0546ac97a828
+INFO     scripts.splitting.check_registry_agreement:check_registry_agreement.py:189 Registry labels: {'train': 1, 'reserved': 1}

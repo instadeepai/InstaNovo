@@ -1,0 +1,288 @@
+                    INFO     corpus: 3 files, 120 rows, sources ['acpt', 'lcfm', 'phospho']                                                                                    
+                    INFO     row list: 120 rows, per source {'lcfm': 38, 'phospho': 42, 'acpt': 40}                                                                            
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/removal.parquet: 3 rows, {'S1': 2, 'S12_deamidation_spelling': 1, 'calibration': 1}     
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/moved.parquet: 5 rows, {'moved_to_test': 4, 'moved_to_validation': 1}                   
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/similar.parquet: 1 rows, {'P_similar_to_eval_ge095_standards': 1}                       
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/repeated.parquet: 1 rows, {'repeated': 1}                                               
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/dedup.parquet: 2 rows, {'dedup': 2}                                                     
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/lists/final.parquet: 12 rows, {'cap100': 12}                                                  
+                    INFO     removed_by: {'base_rows': 10, 'final_rows': 12, 'cap_only_rows': 2, 'rows_per_rule': {'spike_in_other_label': 2, 'deamidation_spelling': 1,       
+                             'calibration_standard': 1, 'similar_to_eval': 1, 'moved_to_eval': 5, 'repeated_spectrum': 1, 'duplicate': 2, 'cap_100': 2}}                       
+                    INFO     validation/acpt: {'rows': 2, 'sha256': 'ca996c410623387f2efa30e2d0a9a9c22d0caffe200c36cff5a5f17951bb6aa1', 'per_source': {'acpt': 2},             
+                             'from_corpus': 0, 'no_scan_number': 0, 'retention_time': {'acpt': [600.0, 660.0]}}                                                                
+                    INFO     validation/modifications: {'rows': 2, 'sha256': '83e70af7fd6c3bbd2437a485a80de2a22c7d5bd5d156460f34a2f0a97f9f300a', 'per_source': {'lcfm': 1,     
+                             'phospho': 1}, 'from_corpus': 1, 'no_scan_number': 1, 'retention_time': {'lcfm': [None, None], 'phospho': [None, None]}}                          
+                    INFO     test/acpt: {'rows': 2, 'sha256': '02300de3006011faca34edce412b5bfe9ca503daaf5a22a372468a8d87b89eb7', 'per_source': {'acpt': 2}, 'from_corpus': 0, 
+                             'no_scan_number': 0, 'retention_time': {'acpt': [None, None]}}                                                                                    
+                    INFO     test/moved: {'rows': 3, 'sha256': '43aa548556c0c8091617a734ed0a253b0781698e587b2b9001bcfaa4683508b2', 'per_source': {'acpt': 2, 'phospho': 1},    
+                             'from_corpus': 3, 'no_scan_number': 1, 'retention_time': {'acpt': [750.0, 750.0], 'phospho': [None, None]}}                                       
+                    INFO     test/calibration: {'rows': 2, 'sha256': '968f4dd16e912286fa10496435cc96ababd651b6df70b09e682b397c2f1691b4', 'per_source': {'acpt': 2},            
+                             'from_corpus': 1, 'no_scan_number': 0, 'retention_time': {'acpt': [600.0, 750.0]}}                                                                
+                    INFO     test/bio_gluc: {'rows': 2, 'sha256': '0d048441d80755832ea615b9d8727fb92440c392fb6f06f41ad02abe464dce03', 'per_source': {'biological': 2},         
+                             'from_corpus': 0, 'no_scan_number': 0, 'retention_time': {'biological': [2418.0, 2424.0]}}                                                        
+                    INFO     test/9spv2_human: {'rows': 1, 'sha256': '7508e60af60589e678618713454d11fa6639d36cd7ea351cfb8c5b81099c9ce0', 'per_source': {'ninespecies_v2': 1},  
+                             'from_corpus': 0, 'no_scan_number': 0, 'retention_time': {'ninespecies_v2': [None, None]}}                                                        
+                    INFO     /tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/registry/old_train.parquet: 1 files, 3 rows, 3 peptides                                       
+                    INFO     registry: {'release': '1.3.0', 'registry_before': {'reserved': 2, 'test': 2, 'train': 4, 'validation': 1}, 'peptides': 13, 'split': {'test': 5,   
+                             'train': 7, 'validation': 1}, 'added_from_earlier_releases': 1, 'added_as_test_per_benchmark': {'9spv2_human': 1, 'acpt': 0, 'bio_gluc': 2,       
+                             'calibration': 0, 'moved': 0}, 'train_no_release_trained_on': 1, 'per_release': {'1.2.0': {'peptides': 3, 'split': {'train': 3}}, '1.3.0':        
+                             {'peptides': 4, 'split': {'train': 4}}}, 'training_releases_combinations': {'none': 7, '1.3.0': 3, '1.2.0': 2, '1.2.0,1.3.0': 1}, 'registry':     
+                             '/tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/registry/registry.parquet', 'registry_sha256':                                               
+                             'da8fc4996bb20d1dba19f8fb1bb35fbb9f07e947e404b0b6bd0ed9764f2c90d4'}                                                                               
+                    INFO     dry run, not uploaded: Add the validation and test sets and the peptide registry of InstaNovo v1.3.0                                              
+                    INFO     parts: 0 corpus files already uploaded, 3 to go                                                                                                   
+[12/12/26 08:37:06] INFO     chunk 1/2 written, 90 corpus rows so far                                                                                                          
+                    INFO     dry run, not uploaded: Add the train and excluded parts of corpus files 0 to 1                                                                    
+                    INFO     chunk 2/2 written, 120 corpus rows so far                                                                                                         
+                    INFO     dry run, not uploaded: Add the train and excluded parts of corpus files 10 to 10                                                                  
+                    INFO     dry run, not uploaded: Add the card of InstaNovo v1.3.0                                                                                           
+                    INFO     {                                                                                                                                                 
+                               "config": "/tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/config.yaml",                                                                    
+                               "repo": "InstaDeepAI/InstaNovo-data",                                                                                                           
+                               "revision": "main",                                                                                                                             
+                               "row_list_per_source": {                                                                                                                        
+                                 "lcfm": 38,                                                                                                                                   
+                                 "phospho": 42,                                                                                                                                
+                                 "acpt": 40                                                                                                                                    
+                               },                                                                                                                                              
+                               "removed_by": {                                                                                                                                 
+                                 "base_rows": 10,                                                                                                                              
+                                 "final_rows": 12,                                                                                                                             
+                                 "cap_only_rows": 2,                                                                                                                           
+                                 "rows_per_rule": {                                                                                                                            
+                                   "spike_in_other_label": 2,                                                                                                                  
+                                   "deamidation_spelling": 1,                                                                                                                  
+                                   "calibration_standard": 1,                                                                                                                  
+                                   "similar_to_eval": 1,                                                                                                                       
+                                   "moved_to_eval": 5,                                                                                                                         
+                                   "repeated_spectrum": 1,                                                                                                                     
+                                   "duplicate": 2,                                                                                                                             
+                                   "cap_100": 2                                                                                                                                
+                                 }                                                                                                                                             
+                               },                                                                                                                                              
+                               "evaluation": {                                                                                                                                 
+                                 "validation": {                                                                                                                               
+                                   "acpt": {                                                                                                                                   
+                                     "rows": 2,                                                                                                                                
+                                     "sha256": "ca996c410623387f2efa30e2d0a9a9c22d0caffe200c36cff5a5f17951bb6aa1",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "acpt": 2                                                                                                                               
+                                     },                                                                                                                                        
+                                     "from_corpus": 0,                                                                                                                         
+                                     "no_scan_number": 0,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "acpt": [                                                                                                                               
+                                         600.0,                                                                                                                                
+                                         660.0                                                                                                                                 
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "modifications": {                                                                                                                          
+                                     "rows": 2,                                                                                                                                
+                                     "sha256": "83e70af7fd6c3bbd2437a485a80de2a22c7d5bd5d156460f34a2f0a97f9f300a",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "lcfm": 1,                                                                                                                              
+                                       "phospho": 1                                                                                                                            
+                                     },                                                                                                                                        
+                                     "from_corpus": 1,                                                                                                                         
+                                     "no_scan_number": 1,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "lcfm": [                                                                                                                               
+                                         null,                                                                                                                                 
+                                         null                                                                                                                                  
+                                       ],                                                                                                                                      
+                                       "phospho": [                                                                                                                            
+                                         null,                                                                                                                                 
+                                         null                                                                                                                                  
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   }                                                                                                                                           
+                                 },                                                                                                                                            
+                                 "test": {                                                                                                                                     
+                                   "acpt": {                                                                                                                                   
+                                     "rows": 2,                                                                                                                                
+                                     "sha256": "02300de3006011faca34edce412b5bfe9ca503daaf5a22a372468a8d87b89eb7",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "acpt": 2                                                                                                                               
+                                     },                                                                                                                                        
+                                     "from_corpus": 0,                                                                                                                         
+                                     "no_scan_number": 0,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "acpt": [                                                                                                                               
+                                         null,                                                                                                                                 
+                                         null                                                                                                                                  
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "moved": {                                                                                                                                  
+                                     "rows": 3,                                                                                                                                
+                                     "sha256": "43aa548556c0c8091617a734ed0a253b0781698e587b2b9001bcfaa4683508b2",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "acpt": 2,                                                                                                                              
+                                       "phospho": 1                                                                                                                            
+                                     },                                                                                                                                        
+                                     "from_corpus": 3,                                                                                                                         
+                                     "no_scan_number": 1,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "acpt": [                                                                                                                               
+                                         750.0,                                                                                                                                
+                                         750.0                                                                                                                                 
+                                       ],                                                                                                                                      
+                                       "phospho": [                                                                                                                            
+                                         null,                                                                                                                                 
+                                         null                                                                                                                                  
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "calibration": {                                                                                                                            
+                                     "rows": 2,                                                                                                                                
+                                     "sha256": "968f4dd16e912286fa10496435cc96ababd651b6df70b09e682b397c2f1691b4",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "acpt": 2                                                                                                                               
+                                     },                                                                                                                                        
+                                     "from_corpus": 1,                                                                                                                         
+                                     "no_scan_number": 0,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "acpt": [                                                                                                                               
+                                         600.0,                                                                                                                                
+                                         750.0                                                                                                                                 
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "bio_gluc": {                                                                                                                               
+                                     "rows": 2,                                                                                                                                
+                                     "sha256": "0d048441d80755832ea615b9d8727fb92440c392fb6f06f41ad02abe464dce03",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "biological": 2                                                                                                                         
+                                     },                                                                                                                                        
+                                     "from_corpus": 0,                                                                                                                         
+                                     "no_scan_number": 0,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "biological": [                                                                                                                         
+                                         2418.0,                                                                                                                               
+                                         2424.0                                                                                                                                
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "9spv2_human": {                                                                                                                            
+                                     "rows": 1,                                                                                                                                
+                                     "sha256": "7508e60af60589e678618713454d11fa6639d36cd7ea351cfb8c5b81099c9ce0",                                                             
+                                     "per_source": {                                                                                                                           
+                                       "ninespecies_v2": 1                                                                                                                     
+                                     },                                                                                                                                        
+                                     "from_corpus": 0,                                                                                                                         
+                                     "no_scan_number": 0,                                                                                                                      
+                                     "retention_time": {                                                                                                                       
+                                       "ninespecies_v2": [                                                                                                                     
+                                         null,                                                                                                                                 
+                                         null                                                                                                                                  
+                                       ]                                                                                                                                       
+                                     }                                                                                                                                         
+                                   }                                                                                                                                           
+                                 }                                                                                                                                             
+                               },                                                                                                                                              
+                               "registry": {                                                                                                                                   
+                                 "release": "1.3.0",                                                                                                                           
+                                 "registry_before": {                                                                                                                          
+                                   "reserved": 2,                                                                                                                              
+                                   "test": 2,                                                                                                                                  
+                                   "train": 4,                                                                                                                                 
+                                   "validation": 1                                                                                                                             
+                                 },                                                                                                                                            
+                                 "peptides": 13,                                                                                                                               
+                                 "split": {                                                                                                                                    
+                                   "test": 5,                                                                                                                                  
+                                   "train": 7,                                                                                                                                 
+                                   "validation": 1                                                                                                                             
+                                 },                                                                                                                                            
+                                 "added_from_earlier_releases": 1,                                                                                                             
+                                 "added_as_test_per_benchmark": {                                                                                                              
+                                   "9spv2_human": 1,                                                                                                                           
+                                   "acpt": 0,                                                                                                                                  
+                                   "bio_gluc": 2,                                                                                                                              
+                                   "calibration": 0,                                                                                                                           
+                                   "moved": 0                                                                                                                                  
+                                 },                                                                                                                                            
+                                 "train_no_release_trained_on": 1,                                                                                                             
+                                 "per_release": {                                                                                                                              
+                                   "1.2.0": {                                                                                                                                  
+                                     "peptides": 3,                                                                                                                            
+                                     "split": {                                                                                                                                
+                                       "train": 3                                                                                                                              
+                                     }                                                                                                                                         
+                                   },                                                                                                                                          
+                                   "1.3.0": {                                                                                                                                  
+                                     "peptides": 4,                                                                                                                            
+                                     "split": {                                                                                                                                
+                                       "train": 4                                                                                                                              
+                                     }                                                                                                                                         
+                                   }                                                                                                                                           
+                                 },                                                                                                                                            
+                                 "training_releases_combinations": {                                                                                                           
+                                   "none": 7,                                                                                                                                  
+                                   "1.3.0": 3,                                                                                                                                 
+                                   "1.2.0": 2,                                                                                                                                 
+                                   "1.2.0,1.3.0": 1                                                                                                                            
+                                 },                                                                                                                                            
+                                 "registry": "/tmp/pytest-of-root/pytest-0/instanovo_data0/inputs/registry/registry.parquet",                                                  
+                                 "registry_sha256": "da8fc4996bb20d1dba19f8fb1bb35fbb9f07e947e404b0b6bd0ed9764f2c90d4"                                                         
+                               },                                                                                                                                              
+                               "evaluation_commit": null,                                                                                                                      
+                               "parts_built": 3,                                                                                                                               
+                               "parts": {                                                                                                                                      
+                                 "train": 108,                                                                                                                                 
+                                 "excluded": 12,                                                                                                                               
+                                 "per_source": {                                                                                                                               
+                                   "acpt": 40,                                                                                                                                 
+                                   "phospho": 42,                                                                                                                              
+                                   "lcfm": 38                                                                                                                                  
+                                 },                                                                                                                                            
+                                 "per_rule": {                                                                                                                                 
+                                   "similar_to_eval": 1,                                                                                                                       
+                                   "calibration_standard": 1,                                                                                                                  
+                                   "duplicate": 2,                                                                                                                             
+                                   "spike_in_other_label": 2,                                                                                                                  
+                                   "cap_100": 2,                                                                                                                               
+                                   "moved_to_eval": 5,                                                                                                                         
+                                   "repeated_spectrum": 1,                                                                                                                     
+                                   "deamidation_spelling": 1                                                                                                                   
+                                 },                                                                                                                                            
+                                 "no_scan_number": {                                                                                                                           
+                                   "phospho": 42                                                                                                                               
+                                 },                                                                                                                                            
+                                 "retention_time": {                                                                                                                           
+                                   "acpt": [                                                                                                                                   
+                                     750.0,                                                                                                                                    
+                                     750.0                                                                                                                                     
+                                   ],                                                                                                                                          
+                                   "lcfm": [                                                                                                                                   
+                                     null,                                                                                                                                     
+                                     null                                                                                                                                      
+                                   ],                                                                                                                                          
+                                   "phospho": [                                                                                                                                
+                                     null,                                                                                                                                     
+                                     null                                                                                                                                      
+                                   ]                                                                                                                                           
+                                 }                                                                                                                                             
+                               },                                                                                                                                              
+                               "card_commit": null                                                                                                                             
+                             }                                                                                                                                                 
+[12/12/26 08:37:07] INFO     verified: {'commit': 'abc123', 'files_checked': 14, 'hashes_matched': 12, 'footers_read': 5, 'rows_per_folder': {'excluded/': 12,                 
+                             'peptide_registry.parquet/': 13, 'test/': 10, 'train/': 108, 'validation/': 4}, 'columns_per_config': {'default': ['acquisition', 'auc_intensity',
+                             'collision_energy', 'corpus_file', 'delta_mass', 'expectation', 'experiment_name', 'frag_type', 'header', 'hyperscore', 'index',                  
+                             'intensity_array', 'isolation_target', 'lower_offset', 'mz_array', 'nextscore', 'peptide_calc_mz', 'peptide_observed_mz', 'precursor_charge',     
+                             'precursor_intensity', 'precursor_mz', 'probability', 'protein', 'removed_by', 'retention', 'retention_time', 'row', 'scale_factor', 'scan',      
+                             'scan_number', 'sequence', 'set', 'source', 'unmodified_peptide', 'upper_offset', 'usi'], 'validation': ['acquisition', 'auc_intensity',          
+                             'collision_energy', 'corpus_file', 'delta_mass', 'expectation', 'experiment_name', 'frag_type', 'header', 'hyperscore', 'index',                  
+                             'intensity_array', 'isolation_target', 'lower_offset', 'mz_array', 'nextscore', 'peptide_calc_mz', 'peptide_observed_mz', 'precursor_charge',     
+                             'precursor_intensity', 'precursor_mz', 'probability', 'protein', 'removed_by', 'retention', 'retention_time', 'row', 'scale_factor', 'scan',      
+                             'scan_number', 'sequence', 'set', 'source', 'unmodified_peptide', 'upper_offset', 'usi'], 'test': ['acquisition', 'auc_intensity',                
+                             'collision_energy', 'corpus_file', 'delta_mass', 'expectation', 'experiment_name', 'frag_type', 'header', 'hyperscore', 'index',                  
+                             'intensity_array', 'isolation_target', 'lower_offset', 'mz_array', 'nextscore', 'peptide_calc_mz', 'peptide_observed_mz', 'precursor_charge',     
+                             'precursor_intensity', 'precursor_mz', 'probability', 'protein', 'removed_by', 'retention', 'retention_time', 'row', 'scale_factor', 'scan',      
+                             'scan_number', 'sequence', 'set', 'source', 'unmodified_peptide', 'upper_offset', 'usi'], 'uncleaned': ['acquisition', 'auc_intensity',           
+                             'collision_energy', 'corpus_file', 'delta_mass', 'expectation', 'experiment_name', 'frag_type', 'header', 'hyperscore', 'index',                  
+                             'intensity_array', 'isolation_target', 'lower_offset', 'mz_array', 'nextscore', 'peptide_calc_mz', 'peptide_observed_mz', 'precursor_charge',     
+                             'precursor_intensity', 'precursor_mz', 'probability', 'protein', 'removed_by', 'retention', 'retention_time', 'row', 'scale_factor', 'scan',      
+                             'scan_number', 'sequence', 'set', 'source', 'unmodified_peptide', 'upper_offset', 'usi'], 'peptide_registry': ['peptide', 'split',                
+                             'training_releases']}, 'default_config_test_split': 'refused, ValueError: Unknown split "test". Should be one of [\'train\'].'}                   

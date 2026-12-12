@@ -1,0 +1,2 @@
+[12/12/26 08:28:38] INFO     Zip file at url http://127.0.0.1:39241/instanovo_test_resources.zip downloaded to                                                                 
+                             /tmp/pytest-of-root/pytest-0/test_transient_gateway_errors_0/record.zip.                                                                          

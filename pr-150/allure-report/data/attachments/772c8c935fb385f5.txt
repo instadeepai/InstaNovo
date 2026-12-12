@@ -1,0 +1,4 @@
+                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
+                    WARNING  Downloading model model-v1 got 502 Error; retrying in 2s                                                                                          
+                    WARNING  Downloading model model-v1 got 502 Error; retrying in 4s                                                                                          
+                    INFO     Cached model model-v1 at /tmp/pytest-of-root/pytest-0/test_transient_errors_are_retr1/model.ckpt                                                  

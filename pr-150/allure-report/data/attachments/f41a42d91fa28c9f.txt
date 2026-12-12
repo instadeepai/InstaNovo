@@ -1,0 +1,1 @@
+                    INFO     Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_an_uploaded_interval_stat0/accelerator_state/latest                                  

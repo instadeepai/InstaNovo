@@ -1,0 +1,290 @@
+WARNING  instanovo.utils.device_handler:device_handler.py:235 CUDA is not available, setting force_cpu to True.
+INFO     instanovo.utils.device_handler:device_handler.py:272 Mixed precision: no
+INFO     instanovo.common.trainer:trainer.py:814 Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]
+INFO     instanovo.common.trainer:trainer.py:815 Torch version: 2.14.1+cpu
+INFO     instanovo.common.trainer:trainer.py:816 CUDA version: None
+INFO     instanovo.common.trainer:trainer.py:817 Training with 1 devices
+INFO     instanovo.common.trainer:trainer.py:818 Per-device batch size: 32
+INFO     instanovo.common.trainer:trainer.py:819 Gradient accumulation steps: 1
+INFO     instanovo.common.trainer:trainer.py:821 Effective batch size: 32
+INFO     instanovo.common.trainer:trainer.py:823 Using device: cpu
+INFO     instanovo.common.trainer:trainer.py:475 Seeded with 101
+INFO     instanovo.common.trainer:trainer.py:480 Config:
+seed: 101
+learning_rate: 0.001
+weight_decay: 0.0
+train_batch_size: 32
+grad_accumulation: 1
+gradient_clip_val: 10.0
+predict_batch_size: 128
+lr_scheduler: cosine
+compile_model: false
+compile_mode: null
+device: auto
+precision: fp16
+force_cpu: true
+mps: false
+timeout: 3600
+num_workers: 4
+dataloader_start_method: null
+pin_memory: false
+prefetch_factor: null
+use_shuffle_buffer: true
+shuffle_buffer_size: 100000
+shuffle_buffer_input_shards: 1
+num_sanity_val_steps: 10
+console_logging_steps: 50
+metrics_logging_steps: 500
+validate_before_training: false
+enable_verbose_logging: false
+enable_verbose_accelerate: true
+enable_verbose_s3: true
+mlflow_enabled: false
+mlflow_tracking_uri: ephemeral
+mlflow_experiment_name: null
+mlflow_workspace: instanovo
+mlflow_log_system_metrics: true
+mlflow_log_datasets: true
+mlflow_register_model: false
+mlflow_log_checkpoints: true
+mlflow_log_evaluations: true
+mlflow_eval_log_artifacts: true
+count_training_residues: true
+train_subset: 1.0
+valid_subset: 1.0
+validation_interval: 100000
+save_model: true
+checkpoint_interval: 480
+checkpoint_metric: null
+checkpoint_metric_mode: null
+ema_decay: null
+ema_update_interval: 1
+keep_model_every_interval: false
+save_accelerator_state: false
+keep_accelerator_every_interval: null
+resume_accelerator_state: null
+residue_conflict_resolution: name
+finetune: null
+run_name: instanovo_unit_test
+tags:
+  variant: default
+warmup_iters: 480
+n_beams: 1
+training_steps: 481
+model_save_folder_path: /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0
+resume_checkpoint_path: null
+model:
+  n_peaks: 11
+  min_mz: 1.0
+  max_mz: 1000.0
+  remove_precursor_tol_da: 2.0
+  max_charge: 3
+  precursor_tolerance_ppm: 50
+  isotope_error_range:
+  - 0
+  - 1
+  residue_ind_mass_threshold: 20
+  residue_ind_mass_units: ppm
+  residue_cum_mass_threshold: 0.5
+  residue_cum_mass_units: da
+  max_length: 6
+  dim_model: 320
+  n_head: 20
+  dim_feedforward: 1280
+  encoder_layers: 6
+  decoder_layers: 6
+  dropout: 0.0
+  use_flash_attention: false
+  peak_embedding_dtype: float64
+  min_intensity: 0.01
+dataset:
+  train_path: ./tests/instanovo_test_resources/example_data/train.mgf
+  valid_path: ./tests/instanovo_test_resources/example_data/valid.mgf
+  valid_subset_of_train: null
+  residue_remapping: {}
+residues:
+  residues:
+    A: 10.5
+    B: 20.75
+    C: 15.68
+    D: 18.25
+    E: 12.33
+
+INFO     instanovo.common.trainer:trainer.py:486 Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}
+INFO     instanovo.common.trainer:trainer.py:1100 Loading training dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/train.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmp8t48css5/temp_55de229fe91b4a999f893a5b24887b99.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1129 Loading validation dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/valid.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmp48tpmv2c/temp_91e4a1b65cc54d7fbb7e9cdd4123213e.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1182 Counted training spectra for 5 residues.
+INFO     httpx2:_client.py:1085 HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/parquet/parquet.py "HTTP/1.1 404 Not Found"
+INFO     instanovo.common.trainer:trainer.py:1233 Checking for unknown residues in 17,437 rows.
+INFO     instanovo.common.trainer:trainer.py:1283 Checking charge values...
+INFO     instanovo.common.trainer:trainer.py:506 Data loaded from 15,500 training samples and 1,937 validation samples (unfiltered values)
+INFO     instanovo.common.trainer:trainer.py:514 Data loaders built
+INFO     instanovo.common.trainer:trainer.py:1409 Sample batch:
+INFO     instanovo.common.trainer:trainer.py:1418  - spectra: torch.float32, torch.Size([32, 10, 2])
+INFO     instanovo.common.trainer:trainer.py:1418  - precursors: torch.float32, torch.Size([32, 3])
+INFO     instanovo.common.trainer:trainer.py:1418  - spectra_mask: torch.bool, torch.Size([32, 10])
+INFO     instanovo.common.trainer:trainer.py:1418  - peptides: torch.int64, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:1418  - peptides_mask: torch.bool, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:519 Setting up model...
+INFO     instanovo.common.trainer:trainer.py:523 Model has 17,682,248 parameters
+INFO     instanovo.common.trainer:trainer.py:619 Training setup complete.
+INFO     instanovo.common.trainer:trainer.py:620  - Steps per validation: 100,000 
+INFO     instanovo.common.trainer:trainer.py:621  - Steps per checkpoint: 480 
+INFO     instanovo.common.trainer:trainer.py:622  - Total training steps: 481
+INFO     instanovo.common.trainer:trainer.py:623 Estimating steps per epoch based on unfiltered training set size:
+INFO     instanovo.common.trainer:trainer.py:624  - Estimated steps per epoch: 484
+INFO     instanovo.common.trainer:trainer.py:625  - Estimated total epochs: 1.0
+WARNING  instanovo.common.trainer:trainer.py:628 Total steps is less than estimated steps per epoch, this may result in less than one epoch during training
+INFO     instanovo.transformer.train:train.py:131 Saved model to /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0/model_latest.ckpt
+INFO     instanovo.transformer.train:train.py:165 Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0/model_latest.ckpt
+WARNING  instanovo.utils.device_handler:device_handler.py:235 CUDA is not available, setting force_cpu to True.
+INFO     instanovo.utils.device_handler:device_handler.py:272 Mixed precision: no
+INFO     instanovo.common.trainer:trainer.py:814 Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]
+INFO     instanovo.common.trainer:trainer.py:815 Torch version: 2.14.1+cpu
+INFO     instanovo.common.trainer:trainer.py:816 CUDA version: None
+INFO     instanovo.common.trainer:trainer.py:817 Training with 1 devices
+INFO     instanovo.common.trainer:trainer.py:818 Per-device batch size: 32
+INFO     instanovo.common.trainer:trainer.py:819 Gradient accumulation steps: 1
+INFO     instanovo.common.trainer:trainer.py:821 Effective batch size: 32
+INFO     instanovo.common.trainer:trainer.py:823 Using device: cpu
+INFO     instanovo.common.trainer:trainer.py:475 Seeded with 101
+INFO     instanovo.common.trainer:trainer.py:480 Config:
+seed: 101
+learning_rate: 0.001
+weight_decay: 0.0
+train_batch_size: 32
+grad_accumulation: 1
+gradient_clip_val: 10.0
+predict_batch_size: 128
+lr_scheduler: cosine
+compile_model: false
+compile_mode: null
+device: auto
+precision: fp16
+force_cpu: true
+mps: false
+timeout: 3600
+num_workers: 4
+dataloader_start_method: null
+pin_memory: false
+prefetch_factor: null
+use_shuffle_buffer: true
+shuffle_buffer_size: 100000
+shuffle_buffer_input_shards: 1
+num_sanity_val_steps: 10
+console_logging_steps: 50
+metrics_logging_steps: 500
+validate_before_training: false
+enable_verbose_logging: false
+enable_verbose_accelerate: true
+enable_verbose_s3: true
+mlflow_enabled: false
+mlflow_tracking_uri: ephemeral
+mlflow_experiment_name: null
+mlflow_workspace: instanovo
+mlflow_log_system_metrics: true
+mlflow_log_datasets: true
+mlflow_register_model: false
+mlflow_log_checkpoints: true
+mlflow_log_evaluations: true
+mlflow_eval_log_artifacts: true
+count_training_residues: true
+train_subset: 1.0
+valid_subset: 1.0
+validation_interval: 100000
+save_model: true
+checkpoint_interval: 480
+checkpoint_metric: null
+checkpoint_metric_mode: null
+ema_decay: null
+ema_update_interval: 1
+keep_model_every_interval: false
+save_accelerator_state: false
+keep_accelerator_every_interval: null
+resume_accelerator_state: null
+residue_conflict_resolution: name
+finetune: null
+run_name: instanovo_unit_test
+tags:
+  variant: default
+warmup_iters: 480
+n_beams: 1
+training_steps: 481
+model_save_folder_path: /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0
+resume_checkpoint_path: /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0/model_latest.ckpt
+model:
+  n_peaks: 11
+  min_mz: 1.0
+  max_mz: 1000.0
+  remove_precursor_tol_da: 2.0
+  max_charge: 3
+  precursor_tolerance_ppm: 50
+  isotope_error_range:
+  - 0
+  - 1
+  residue_ind_mass_threshold: 20
+  residue_ind_mass_units: ppm
+  residue_cum_mass_threshold: 0.5
+  residue_cum_mass_units: da
+  max_length: 6
+  dim_model: 320
+  n_head: 20
+  dim_feedforward: 1280
+  encoder_layers: 6
+  decoder_layers: 6
+  dropout: 0.0
+  use_flash_attention: false
+  peak_embedding_dtype: float64
+  min_intensity: 0.01
+dataset:
+  train_path: ./tests/instanovo_test_resources/example_data/train.mgf
+  valid_path: ./tests/instanovo_test_resources/example_data/valid.mgf
+  valid_subset_of_train: null
+  residue_remapping: {}
+residues:
+  residues:
+    A: 10.5
+    B: 20.75
+    C: 15.68
+    D: 18.25
+    E: 12.33
+
+INFO     instanovo.common.trainer:trainer.py:486 Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}
+INFO     instanovo.common.trainer:trainer.py:1100 Loading training dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/train.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmpg9_h_5m6/temp_b8690085bfc942c095e4e961d41bd185.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1129 Loading validation dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/valid.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmp6jwvyj37/temp_2f62bdb8f44f4e44935af2419ae32605.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1182 Counted training spectra for 5 residues.
+INFO     httpx2:_client.py:1085 HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/parquet/parquet.py "HTTP/1.1 404 Not Found"
+INFO     instanovo.common.trainer:trainer.py:1233 Checking for unknown residues in 17,437 rows.
+INFO     instanovo.common.trainer:trainer.py:1283 Checking charge values...
+INFO     instanovo.common.trainer:trainer.py:506 Data loaded from 15,500 training samples and 1,937 validation samples (unfiltered values)
+INFO     instanovo.common.trainer:trainer.py:514 Data loaders built
+INFO     instanovo.common.trainer:trainer.py:1409 Sample batch:
+INFO     instanovo.common.trainer:trainer.py:1418  - spectra: torch.float32, torch.Size([32, 10, 2])
+INFO     instanovo.common.trainer:trainer.py:1418  - precursors: torch.float32, torch.Size([32, 3])
+INFO     instanovo.common.trainer:trainer.py:1418  - spectra_mask: torch.bool, torch.Size([32, 10])
+INFO     instanovo.common.trainer:trainer.py:1418  - peptides: torch.int64, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:1418  - peptides_mask: torch.bool, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:519 Setting up model...
+INFO     instanovo.common.trainer:trainer.py:523 Model has 17,682,248 parameters
+INFO     instanovo.common.trainer:trainer.py:1632 Resuming model state from /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0/model_latest.ckpt
+INFO     instanovo.common.trainer:trainer.py:1685 Loaded model state from /tmp/pytest-of-root/pytest-0/test_load_model_state_resumes_0/model_latest.ckpt
+INFO     instanovo.common.trainer:trainer.py:619 Training setup complete.
+INFO     instanovo.common.trainer:trainer.py:620  - Steps per validation: 100,000 
+INFO     instanovo.common.trainer:trainer.py:621  - Steps per checkpoint: 480 
+INFO     instanovo.common.trainer:trainer.py:622  - Total training steps: 481
+INFO     instanovo.common.trainer:trainer.py:623 Estimating steps per epoch based on unfiltered training set size:
+INFO     instanovo.common.trainer:trainer.py:624  - Estimated steps per epoch: 484
+INFO     instanovo.common.trainer:trainer.py:625  - Estimated total epochs: 1.0
+WARNING  instanovo.common.trainer:trainer.py:628 Total steps is less than estimated steps per epoch, this may result in less than one epoch during training

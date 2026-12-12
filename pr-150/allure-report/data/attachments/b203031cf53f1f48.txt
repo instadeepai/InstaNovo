@@ -1,0 +1,6 @@
+INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (3 peptides) to /tmp/pytest-of-root/pytest-0/test_registry_round_trips_in_t0/registry/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:425 Loading registry from /tmp/pytest-of-root/pytest-0/test_registry_round_trips_in_t0/registry/peptide_registry.parquet
+INFO     split_labelled_data:split_labelled_data.py:445 Loaded registry with 3 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   train: 1 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   test: 1 peptides
+INFO     split_labelled_data:split_labelled_data.py:455   valid: 1 peptides

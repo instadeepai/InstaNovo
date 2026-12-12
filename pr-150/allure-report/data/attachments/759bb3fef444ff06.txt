@@ -1,0 +1,1 @@
+[12/12/26 08:46:22] INFO     Uploading /tmp/tmpea302_xu/model.ckpt to bucket/run/model.ckpt                                                                                    
