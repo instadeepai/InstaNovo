@@ -26,6 +26,48 @@ env:
   COVERAGE_THRESHOLD: ${{ vars.COVERAGE_THRESHOLD || 80 }}
 
 jobs:
+  # Job 0: Decide whether a pull request touches anything but documentation. If it touches only
+  # documentation, linux_test runs only the tests that read the docs, and the docs job builds the site
+  # without a coverage report. Pushes and manual runs always run everything.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+    steps:
+      - name: Classify the changed files
+        id: classify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A renamed file counts under both its old and its new name. The API lists at most 3000
+          # files, so a pull request that large is treated as touching code.
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)' > changed.txt
+          count=$(wc -l < changed.txt)
+          code=false
+          if [ "$count" -ge 3000 ]; then code=true; fi
+          while IFS= read -r file; do
+            case "$file" in
+              docs/*.py) code=true ;;
+              *.md | docs/* | mkdocs.yml | .sync/allowlist.txt | .sync/internal_only.txt) ;;
+              *) code=true ;;
+            esac
+          done < changed.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "Changed files: $count. Code touched: $code."
+            [ "$code" = true ] || echo "Documentation only, so linux_test runs only the documentation tests."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   # Job 1a: Build Docker images for private repositories
   # This manually replicates the logic of 'instadeepai/mlops-reusable-ci'
   docker_build_private:
@@ -183,11 +225,14 @@ jobs:
           pre-commit run --all-files
 
   # Job 3: Run main tests on Linux (in parallel)
+  # On a documentation-only pull request it runs only the tests that read the docs. The job itself still
+  # runs: the ruleset requires "linux_test (3.11)" and the others, and a skipped matrix job reports
+  # under the bare name "linux_test", which leaves those checks waiting.
   linux_test:
     if: |
       !cancelled() &&
       (needs.docker_build_private.result == 'success' || needs.docker_build_public.result == 'success')
-    needs: [docker_build_private, docker_build_public]
+    needs: [changes, docker_build_private, docker_build_public]
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
@@ -209,7 +254,7 @@ jobs:
       # Coverage is measured once, on 3.13: the docs job publishes that report and its Allure results, and
       # its threshold check covers the same code the other versions run.
       - name: Run tests with coverage
-        if: matrix.python-version == '3.13'
+        if: matrix.python-version == '3.13' && needs.changes.outputs.code != 'false'
         run: |
           pytest -v \
             --alluredir=allure_results \
@@ -220,11 +265,20 @@ jobs:
           coverage report -m --fail-under=${COVERAGE_THRESHOLD}
 
       - name: Run tests
-        if: matrix.python-version != '3.13'
+        if: matrix.python-version != '3.13' && needs.changes.outputs.code != 'false'
         run: pytest -v --random-order
 
+      - name: Run documentation tests
+        if: needs.changes.outputs.code == 'false'
+        run: |
+          pytest -v --random-order \
+            tests/unit_test/issue_references_test.py \
+            tests/unit_test/sphinx_markup_test.py \
+            tests/unit_test/configs_test/config_reference_test.py \
+            tests/unit_test/sync_test
+
       - name: Upload coverage results
-        if: matrix.python-version == '3.13'
+        if: matrix.python-version == '3.13' && needs.changes.outputs.code != 'false'
         uses: actions/upload-artifact@v7
         with:
           name: coverage-results-py3.13
@@ -236,7 +290,7 @@ jobs:
           retention-days: 7
 
       - name: Upload Allure results
-        if: matrix.python-version == '3.13'
+        if: matrix.python-version == '3.13' && needs.changes.outputs.code != 'false'
         uses: actions/upload-artifact@v7
         with:
           name: allure-results-py${{ matrix.python-version }}
@@ -244,7 +298,7 @@ jobs:
           retention-days: 7
 
       - name: Test notebooks
-        if: matrix.python-version == '3.13'
+        if: matrix.python-version == '3.13' && needs.changes.outputs.code != 'false'
         run: |
           sed -i 's/range(1000)/range(64)/g' notebooks/getting_started_with_instanovo.ipynb
           sed -i 's/num_beams = 5/num_beams = 1/g' notebooks/getting_started_with_instanovo.ipynb
@@ -256,7 +310,7 @@ jobs:
             --nbmake-timeout=10000
   # Job 4: Build Docs, Generate Reports, and Deploy
   docs:
-    needs: linux_test
+    needs: [changes, linux_test]
     # Check for linux_test success to ignore upstream skipped jobs
     if: ${{ !cancelled() && needs.linux_test.result == 'success' }}
     runs-on: ${{ github.event.repository.private == true && 'instadeep-ci-4' || 'ubuntu-latest' }}
@@ -291,17 +345,27 @@ jobs:
             --min-pct-diff 10" /dev/null
 
       - name: Download coverage results
+        if: needs.changes.outputs.code != 'false'
         uses: actions/download-artifact@v7
         with:
           name: coverage-results-py3.13
           path: .
 
       - name: Download Allure results
+        if: needs.changes.outputs.code != 'false'
         uses: actions/download-artifact@v7
         with:
           name: allure-results-py3.13
           path: allure_results
       
+      # The coverage plugin warns when the report is missing, which fails the strict build.
+      - name: Write a placeholder coverage report
+        if: needs.changes.outputs.code == 'false'
+        run: |
+          mkdir -p docs/coverage
+          echo '<p>Coverage is not measured for a pull request that changes only documentation.</p>' \
+            > docs/coverage/index.html
+
       - name: Generate coverage badge
         run: |
           if [ -f "coverage.xml" ]; then
@@ -345,6 +409,7 @@ jobs:
       - name: Generate Allure report
         run: |
           echo "Generating Allure report..."
+          mkdir -p allure_results
           allure generate allure_results -o allure-report --clean
       
       - name: Build the MkDocs site
