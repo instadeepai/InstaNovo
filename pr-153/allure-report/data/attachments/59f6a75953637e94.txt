@@ -1,1 +1,0 @@
-INFO     instanovo.common.trainer:trainer.py:721 Keeping a moving average of the weights (decay 0.75, every 1 steps)

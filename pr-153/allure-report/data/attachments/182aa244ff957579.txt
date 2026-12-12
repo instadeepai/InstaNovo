@@ -1,1 +1,0 @@
-                    INFO     Mixed precision: bf16                                                                                                                             

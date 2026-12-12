@@ -1,3 +1,0 @@
-                    INFO     Scaling masses.                                                                                                                                   
-[12/12/26 13:09:08] INFO     Initializing chart.                                                                                                                               
-                    INFO     Performing search.                                                                                                                                

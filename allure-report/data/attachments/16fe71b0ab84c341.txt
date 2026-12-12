@@ -1,0 +1,4 @@
+[12/12/26 20:58:02] INFO     MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-c1vofg7z/mlflow.db                                                                     
+                    INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: test_run (ID: rid)                                                                                                            
+                    INFO     MLFlow evaluation dataset logged for 'eval_set' (2 rows); artifacts skipped                                                                       

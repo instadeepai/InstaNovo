@@ -1,1 +1,0 @@
-INFO     instanovo.diffusion.cli:cli.py:126 Initializing InstaNovo+ inference.

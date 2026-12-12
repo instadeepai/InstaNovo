@@ -1,2 +1,0 @@
-INFO     instanovo.common.trainer:trainer.py:1054 Logged training dataset 'train_bucket' to tracker (80,000 samples)
-INFO     instanovo.common.trainer:trainer.py:1079 Logged validation dataset 'valid_bucket' to tracker (1,000 samples)

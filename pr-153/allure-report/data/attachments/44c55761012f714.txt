@@ -1,2 +1,0 @@
-INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 002: tests/instanovo_test_resources/example_data/example.mgf
-INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 002 of 002: tests/instanovo_test_resources/example_data/example.mzML

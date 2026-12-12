@@ -1,1 +1,0 @@
-INFO     instanovo.transformer.cli:cli.py:123 Initializing InstaNovo inference.

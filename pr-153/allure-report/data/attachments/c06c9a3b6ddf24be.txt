@@ -1,1 +1,0 @@
-WARNING  instanovo.transformer.model:model.py:75 Checkpoint /tmp/pytest-of-root/pytest-0/test_a_checkpoint_without_its_0/no_head_bias.ckpt does not match the model (missing: ['transition_model.head.1.bias']). Missing parameters keep their random initialisation.

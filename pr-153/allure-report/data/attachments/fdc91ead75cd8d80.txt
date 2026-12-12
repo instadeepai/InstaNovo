@@ -1,1 +1,0 @@
-                    WARNING  Received SIGTERM, stopping.                                                                                                                       

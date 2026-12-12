@@ -1,1 +1,0 @@
-INFO     instanovo.utils.s3:s3.py:94 Downloading bucket/file.txt to /tmp/pytest-of-root/pytest-0/test_download_creates_the_loca0/a/b/file.txt

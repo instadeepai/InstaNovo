@@ -1,1 +1,0 @@
-INFO     registry_training_releases:registry_training_releases.py:78 /tmp/pytest-of-root/pytest-0/test_training_files_with_diffe0/a-*.parquet,/tmp/pytest-of-root/pytest-0/test_training_files_with_diffe0/b-*.parquet,/tmp/pytest-of-root/pytest-0/test_training_files_with_diffe0/c-*.parquet: 3 files, 5 rows, 4 peptides

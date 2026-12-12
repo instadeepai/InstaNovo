@@ -1,1 +1,0 @@
-INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (3 peptides) to /tmp/pytest-of-root/pytest-0/test_saving_keeps_the_training0/peptide_registry.parquet

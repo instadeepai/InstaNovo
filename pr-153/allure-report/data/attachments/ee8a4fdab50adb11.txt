@@ -1,2 +1,0 @@
-INFO     instanovo.transformer.train:train.py:131 Saved model to /tmp/pytest-of-root/pytest-0/test_save_model_logs_mlflow_ch0/model_latest.ckpt
-INFO     instanovo.transformer.train:train.py:165 Saved checkpoint to /tmp/pytest-of-root/pytest-0/test_save_model_logs_mlflow_ch0/model_latest.ckpt

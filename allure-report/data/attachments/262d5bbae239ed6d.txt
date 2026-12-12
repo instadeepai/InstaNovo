@@ -1,0 +1,2 @@
+[12/12/26 20:18:56] INFO     Creating s3fs.core.S3FileSystem, Endpoint: example/end_point                                                                                      
+                    INFO     Created s3fs.core.S3FileSystem                                                                                                                    

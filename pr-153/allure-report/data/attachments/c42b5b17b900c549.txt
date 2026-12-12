@@ -1,3 +1,0 @@
-INFO     instanovo.utils.pretrained:pretrained.py:91 Model model-v9 already cached at /tmp/pytest-of-root/pytest-0/test_a_complete_cache_that_fai0/model-v9.ckpt
-INFO     instanovo.utils.pretrained:pretrained.py:96 Loading model model-v9 (remote)
-ERROR    instanovo.utils.pretrained:pretrained.py:108 Failed to load cached model model-v9 from /tmp/pytest-of-root/pytest-0/test_a_complete_cache_that_fai0/model-v9.ckpt. It has the 10 bytes the server gives, so a new download would fail the same way. It is kept, delete it to download it again.

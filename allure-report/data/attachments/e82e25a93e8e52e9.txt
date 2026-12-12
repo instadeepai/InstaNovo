@@ -1,0 +1,1 @@
+WARNING  instanovo.utils.msreader:msreader.py:67 /tmp/pytest-of-root/pytest-0/test_the_root_element_names_th3/spectra.xml is named as mzml but holds mzxml (root element <mzXML>); reading it as mzxml.

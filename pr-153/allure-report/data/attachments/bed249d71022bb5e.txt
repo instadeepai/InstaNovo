@@ -1,4 +1,0 @@
-INFO     derive_suppressed_residues:derive_suppressed_residues.py:208 3 targets scored, 0 skipped for tokens outside the vocabulary
-INFO     derive_suppressed_residues:derive_suppressed_residues.py:209 1 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_a_rare_residue_predicted_0/out.yaml; per-residue report: /tmp/pytest-of-root/pytest-0/test_a_rare_residue_predicted_0/eval_per_residue.csv
-INFO     derive_suppressed_residues:derive_suppressed_residues.py:211 newly suppressed: none
-INFO     derive_suppressed_residues:derive_suppressed_residues.py:212 no longer suppressed: ['U']

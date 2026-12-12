@@ -1,0 +1,1 @@
+                    INFO     Uploading /tmp/tmpptco2chk/model.ckpt to bucket/run/model.ckpt                                                                                    

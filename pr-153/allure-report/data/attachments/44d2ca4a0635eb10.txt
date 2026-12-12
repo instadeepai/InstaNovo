@@ -1,2 +1,0 @@
-[12/12/26 18:57:58] INFO     Logged training dataset 'train_bucket' to tracker (80,000 samples)                                                                                
-                    INFO     Logged validation dataset 'valid_bucket' to tracker (5,000 samples)                                                                               

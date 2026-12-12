@@ -54,8 +54,8 @@
             </div>
         </aside>
         <h2>
-            <span class="text">82 statements &nbsp;</span>
-            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">81<span class="text"> run</span></button>
+            <span class="text">83 statements &nbsp;</span>
+            <button type="button" class="run button_toggle_run" value="run" data-shortcut="r" title="Toggle lines run">82<span class="text"> run</span></button>
             <button type="button" class="mis show_mis button_toggle_mis" value="mis" data-shortcut="m" title="Toggle lines missing">1<span class="text"> missing</span></button>
             <button type="button" class="exc show_exc button_toggle_exc" value="exc" data-shortcut="x" title="Toggle lines excluded">0<span class="text"> excluded</span></button>
         </h2>
@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_dab7b94404f457dc_convert_to_sdf_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-12 13:18 +0000
+            created at 2026-12-12 20:59 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -300,7 +300,7 @@
     <p class="pln"><span class="n"><a id="t218" href="#t218">218</a></span><span class="t">        <span class="str">&quot;&quot;&quot;The next-token log-probabilities with every forbidden token set to -inf.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t219" href="#t219">219</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t220" href="#t220">220</a></span><span class="t"><span class="str">        Forbidden: residues that would leave the precursor mass out of reach, EOS and SOS (a</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t221" href="#t221">221</a></span><span class="t"><span class="str">        decoder allows EOS itself once a sequence is complete), suppressed residues, and</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t221" href="#t221">221</a></span><span class="t"><span class="str">        decoder allows EOS itself once a sequence is complete), PAD, suppressed residues, and</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t222" href="#t222">222</a></span><span class="t"><span class="str">        N-terminal modifications anywhere but the N-terminus.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t223" href="#t223">223</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t224" href="#t224">224</a></span><span class="t"><span class="str">        Args:</span>&nbsp;</span><span class="r"></span></p>
@@ -316,9 +316,10 @@
     <p class="run"><span class="n"><a id="t234" href="#t234">234</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">~</span><span class="nam">self</span><span class="op">.</span><span class="nam">_valid_mass</span><span class="op">(</span><span class="nam">remaining_mass</span><span class="op">,</span> <span class="nam">tolerance_da</span><span class="op">,</span> <span class="nam">max_isotope</span><span class="op">)</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t235" href="#t235">235</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">:</span><span class="op">,</span> <span class="nam">self</span><span class="op">.</span><span class="nam">model</span><span class="op">.</span><span class="nam">residue_set</span><span class="op">.</span><span class="nam">EOS_INDEX</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t236" href="#t236">236</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">:</span><span class="op">,</span> <span class="nam">self</span><span class="op">.</span><span class="nam">model</span><span class="op">.</span><span class="nam">residue_set</span><span class="op">.</span><span class="nam">SOS_INDEX</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t237" href="#t237">237</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">:</span><span class="op">,</span> <span class="nam">self</span><span class="op">.</span><span class="nam">suppressed_residue_indices</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t238" href="#t238">238</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">~</span><span class="nam">self</span><span class="op">.</span><span class="nam">_n_terminal_allowed</span><span class="op">(</span><span class="nam">remaining_mass</span><span class="op">,</span> <span class="nam">tolerance_da</span><span class="op">,</span> <span class="nam">max_isotope</span><span class="op">)</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t239" href="#t239">239</a></span><span class="t">        <span class="key">return</span> <span class="nam">filtered</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t237" href="#t237">237</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">:</span><span class="op">,</span> <span class="nam">self</span><span class="op">.</span><span class="nam">model</span><span class="op">.</span><span class="nam">residue_set</span><span class="op">.</span><span class="nam">PAD_INDEX</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t238" href="#t238">238</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">:</span><span class="op">,</span> <span class="nam">self</span><span class="op">.</span><span class="nam">suppressed_residue_indices</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t239" href="#t239">239</a></span><span class="t">        <span class="nam">filtered</span><span class="op">[</span><span class="op">~</span><span class="nam">self</span><span class="op">.</span><span class="nam">_n_terminal_allowed</span><span class="op">(</span><span class="nam">remaining_mass</span><span class="op">,</span> <span class="nam">tolerance_da</span><span class="op">,</span> <span class="nam">max_isotope</span><span class="op">)</span><span class="op">]</span> <span class="op">=</span> <span class="op">-</span><span class="nam">float</span><span class="op">(</span><span class="str">&quot;inf&quot;</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t240" href="#t240">240</a></span><span class="t">        <span class="key">return</span> <span class="nam">filtered</span>&nbsp;</span><span class="r"></span></p>
 </main>
 <footer>
     <div class="content">
@@ -328,7 +329,7 @@
             <a class="nav" href="z_dab7b94404f457dc_convert_to_sdf_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-12 13:18 +0000
+            created at 2026-12-12 20:59 +0000
         </p>
     </div>
 </footer>
