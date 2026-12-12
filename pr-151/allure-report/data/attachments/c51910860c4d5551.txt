@@ -1,0 +1,1 @@
+INFO     instanovo.common.trainer:trainer.py:1616 Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes0

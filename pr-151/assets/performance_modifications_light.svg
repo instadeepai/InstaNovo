@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1192 476" width="1192" height="476" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif">
+<title>Peptide recall per modification on the modified-peptides test set, InstaNovo v1.0.0 to v1.3.0</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="12" y="22" font-size="16" font-weight="600" fill="#191919">Modified-peptides test set: peptide recall per modification, InstaNovo v1.0.0 to v1.3.0</text>
+<rect x="12.0" y="40.0" width="12" height="12" rx="2" fill="#f2a600"/>
+<text x="30.0" y="50.5" font-size="12.5" fill="#191919">v1.0.0</text>
+<rect x="244.8" y="40.0" width="12" height="12" rx="2" fill="#00b894"/>
+<text x="262.8" y="50.5" font-size="12.5" fill="#191919">v1.1.0</text>
+<rect x="244.8" y="60.0" width="12" height="12" rx="2" fill="#80dcca"/>
+<text x="262.8" y="70.5" font-size="12.5" fill="#191919">v1.1.0 + InstaNovo+</text>
+<rect x="477.6" y="40.0" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="495.6" y="50.5" font-size="12.5" fill="#191919">v1.2.0</text>
+<rect x="477.6" y="60.0" width="12" height="12" rx="2" fill="#fab898"/>
+<text x="495.6" y="70.5" font-size="12.5" fill="#191919">v1.2.0 + InstaNovo+</text>
+<rect x="710.4" y="40.0" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="728.4" y="50.5" font-size="12.5" fill="#191919">v1.3.0</text>
+<rect x="710.4" y="60.0" width="12" height="12" rx="2" fill="#92bef0"/>
+<text x="728.4" y="70.5" font-size="12.5" fill="#191919">v1.3.0 + InstaNovo+ alpha</text>
+<text x="64.0" y="106.0" font-size="13" font-weight="600" fill="#191919">Every version, on the 2,806 spectra all of them can predict</text>
+<text x="772.0" y="106.0" font-size="13" font-weight="600" fill="#191919">New in v1.3.0</text>
+<line x1="64.0" x2="1176.0" y1="358.0" y2="358.0" stroke="#9c9c9c" stroke-width="1"/>
+<text x="56.0" y="362.0" font-size="11.5" text-anchor="end" fill="#666666">0.00</text>
+<line x1="64.0" x2="1176.0" y1="298.0" y2="298.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="56.0" y="302.0" font-size="11.5" text-anchor="end" fill="#666666">0.25</text>
+<line x1="64.0" x2="1176.0" y1="238.0" y2="238.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="56.0" y="242.0" font-size="11.5" text-anchor="end" fill="#666666">0.50</text>
+<line x1="64.0" x2="1176.0" y1="178.0" y2="178.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="56.0" y="182.0" font-size="11.5" text-anchor="end" fill="#666666">0.75</text>
+<line x1="64.0" x2="1176.0" y1="118.0" y2="118.0" stroke="#e2e2e2" stroke-width="1"/>
+<text x="56.0" y="122.0" font-size="11.5" text-anchor="end" fill="#666666">1.00</text>
+<text transform="translate(14.0,238.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#666666">Peptide recall</text>
+<line x1="750.0" x2="750.0" y1="96.0" y2="408.0" stroke="#9c9c9c" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M64.00,358.00 V254.70 Q64.00,251.70 67.00,251.70 H72.00 Q75.00,251.70 75.00,254.70 V358.00 Z" fill="#f2a600"><title>Oxidation (M), v1.0.0: 0.443</title></path>
+<path d="M77.00,358.00 V234.65 Q77.00,231.65 80.00,231.65 H85.00 Q88.00,231.65 88.00,234.65 V358.00 Z" fill="#00b894"><title>Oxidation (M), v1.1.0: 0.526</title></path>
+<path d="M90.00,358.00 V233.98 Q90.00,230.98 93.00,230.98 H98.00 Q101.00,230.98 101.00,233.98 V358.00 Z" fill="#80dcca"><title>Oxidation (M), v1.1.0 + InstaNovo+: 0.529</title></path>
+<path d="M103.00,358.00 V222.62 Q103.00,219.62 106.00,219.62 H111.00 Q114.00,219.62 114.00,222.62 V358.00 Z" fill="#f47230"><title>Oxidation (M), v1.2.0: 0.577</title></path>
+<path d="M116.00,358.00 V223.28 Q116.00,220.28 119.00,220.28 H124.00 Q127.00,220.28 127.00,223.28 V358.00 Z" fill="#fab898"><title>Oxidation (M), v1.2.0 + InstaNovo+: 0.574</title></path>
+<path d="M129.00,358.00 V193.87 Q129.00,190.87 132.00,190.87 H137.00 Q140.00,190.87 140.00,193.87 V358.00 Z" fill="#257de0"><title>Oxidation (M), v1.3.0: 0.696</title></path>
+<path d="M142.00,358.00 V195.21 Q142.00,192.21 145.00,192.21 H150.00 Q153.00,192.21 153.00,195.21 V358.00 Z" fill="#92bef0"><title>Oxidation (M), v1.3.0 + InstaNovo+ alpha: 0.691</title></path>
+<text x="134.5" y="185.9" font-size="10.5" text-anchor="middle" fill="#191919">0.70</text>
+<text x="108.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Oxidation</text>
+<text x="108.5" y="390.0" font-size="12" text-anchor="middle" fill="#191919">M</text>
+<text x="108.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">359 spectra</text>
+<path d="M179.00,358.00 V242.79 Q179.00,239.79 182.00,239.79 H187.00 Q190.00,239.79 190.00,242.79 V358.00 Z" fill="#f2a600"><title>Phospho (S), v1.0.0: 0.493</title></path>
+<path d="M192.00,358.00 V233.48 Q192.00,230.48 195.00,230.48 H200.00 Q203.00,230.48 203.00,233.48 V358.00 Z" fill="#00b894"><title>Phospho (S), v1.1.0: 0.531</title></path>
+<path d="M205.00,358.00 V219.15 Q205.00,216.15 208.00,216.15 H213.00 Q216.00,216.15 216.00,219.15 V358.00 Z" fill="#80dcca"><title>Phospho (S), v1.1.0 + InstaNovo+: 0.591</title></path>
+<path d="M218.00,358.00 V225.60 Q218.00,222.60 221.00,222.60 H226.00 Q229.00,222.60 229.00,225.60 V358.00 Z" fill="#f47230"><title>Phospho (S), v1.2.0: 0.564</title></path>
+<path d="M231.00,358.00 V220.58 Q231.00,217.58 234.00,217.58 H239.00 Q242.00,217.58 242.00,220.58 V358.00 Z" fill="#fab898"><title>Phospho (S), v1.2.0 + InstaNovo+: 0.585</title></path>
+<path d="M244.00,358.00 V214.13 Q244.00,211.13 247.00,211.13 H252.00 Q255.00,211.13 255.00,214.13 V358.00 Z" fill="#257de0"><title>Phospho (S), v1.3.0: 0.612</title></path>
+<path d="M257.00,358.00 V211.99 Q257.00,208.99 260.00,208.99 H265.00 Q268.00,208.99 268.00,211.99 V358.00 Z" fill="#92bef0"><title>Phospho (S), v1.3.0 + InstaNovo+ alpha: 0.621</title></path>
+<text x="249.5" y="206.1" font-size="10.5" text-anchor="middle" fill="#191919">0.61</text>
+<text x="223.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Phospho</text>
+<text x="223.5" y="390.0" font-size="12" text-anchor="middle" fill="#191919">S</text>
+<text x="223.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">335 spectra</text>
+<path d="M294.00,358.00 V255.75 Q294.00,252.75 297.00,252.75 H302.00 Q305.00,252.75 305.00,255.75 V358.00 Z" fill="#f2a600"><title>Phospho (T), v1.0.0: 0.439</title></path>
+<path d="M307.00,358.00 V244.93 Q307.00,241.93 310.00,241.93 H315.00 Q318.00,241.93 318.00,244.93 V358.00 Z" fill="#00b894"><title>Phospho (T), v1.1.0: 0.484</title></path>
+<path d="M320.00,358.00 V239.03 Q320.00,236.03 323.00,236.03 H328.00 Q331.00,236.03 331.00,239.03 V358.00 Z" fill="#80dcca"><title>Phospho (T), v1.1.0 + InstaNovo+: 0.508</title></path>
+<path d="M333.00,358.00 V236.08 Q333.00,233.08 336.00,233.08 H341.00 Q344.00,233.08 344.00,236.08 V358.00 Z" fill="#f47230"><title>Phospho (T), v1.2.0: 0.520</title></path>
+<path d="M346.00,358.00 V236.08 Q346.00,233.08 349.00,233.08 H354.00 Q357.00,233.08 357.00,236.08 V358.00 Z" fill="#fab898"><title>Phospho (T), v1.2.0 + InstaNovo+: 0.520</title></path>
+<path d="M359.00,358.00 V227.23 Q359.00,224.23 362.00,224.23 H367.00 Q370.00,224.23 370.00,227.23 V358.00 Z" fill="#257de0"><title>Phospho (T), v1.3.0: 0.557</title></path>
+<path d="M372.00,358.00 V228.21 Q372.00,225.21 375.00,225.21 H380.00 Q383.00,225.21 383.00,228.21 V358.00 Z" fill="#92bef0"><title>Phospho (T), v1.3.0 + InstaNovo+ alpha: 0.553</title></path>
+<text x="364.5" y="219.2" font-size="10.5" text-anchor="middle" fill="#191919">0.56</text>
+<text x="338.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Phospho</text>
+<text x="338.5" y="390.0" font-size="12" text-anchor="middle" fill="#191919">T</text>
+<text x="338.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">244 spectra</text>
+<path d="M409.00,358.00 V298.87 Q409.00,295.87 412.00,295.87 H417.00 Q420.00,295.87 420.00,298.87 V358.00 Z" fill="#f2a600"><title>Phospho (Y), v1.0.0: 0.259</title></path>
+<path d="M422.00,358.00 V259.72 Q422.00,256.72 425.00,256.72 H430.00 Q433.00,256.72 433.00,259.72 V358.00 Z" fill="#00b894"><title>Phospho (Y), v1.1.0: 0.422</title></path>
+<path d="M435.00,358.00 V247.81 Q435.00,244.81 438.00,244.81 H443.00 Q446.00,244.81 446.00,247.81 V358.00 Z" fill="#80dcca"><title>Phospho (Y), v1.1.0 + InstaNovo+: 0.472</title></path>
+<path d="M448.00,358.00 V237.60 Q448.00,234.60 451.00,234.60 H456.00 Q459.00,234.60 459.00,237.60 V358.00 Z" fill="#f47230"><title>Phospho (Y), v1.2.0: 0.514</title></path>
+<path d="M461.00,358.00 V233.34 Q461.00,230.34 464.00,230.34 H469.00 Q472.00,230.34 472.00,233.34 V358.00 Z" fill="#fab898"><title>Phospho (Y), v1.2.0 + InstaNovo+: 0.532</title></path>
+<path d="M474.00,358.00 V189.94 Q474.00,186.94 477.00,186.94 H482.00 Q485.00,186.94 485.00,189.94 V358.00 Z" fill="#257de0"><title>Phospho (Y), v1.3.0: 0.713</title></path>
+<path d="M487.00,358.00 V189.94 Q487.00,186.94 490.00,186.94 H495.00 Q498.00,186.94 498.00,189.94 V358.00 Z" fill="#92bef0"><title>Phospho (Y), v1.3.0 + InstaNovo+ alpha: 0.713</title></path>
+<text x="479.5" y="181.9" font-size="10.5" text-anchor="middle" fill="#191919">0.71</text>
+<text x="453.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Phospho</text>
+<text x="453.5" y="390.0" font-size="12" text-anchor="middle" fill="#191919">Y</text>
+<text x="453.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">282 spectra</text>
+<path d="M524.00,358.00 V337.52 Q524.00,334.52 527.00,334.52 H532.00 Q535.00,334.52 535.00,337.52 V358.00 Z" fill="#f2a600"><title>Acetyl (N-term), v1.0.0: 0.098</title></path>
+<path d="M537.00,358.00 V233.17 Q537.00,230.17 540.00,230.17 H545.00 Q548.00,230.17 548.00,233.17 V358.00 Z" fill="#00b894"><title>Acetyl (N-term), v1.1.0: 0.533</title></path>
+<path d="M550.00,358.00 V234.91 Q550.00,231.91 553.00,231.91 H558.00 Q561.00,231.91 561.00,234.91 V358.00 Z" fill="#80dcca"><title>Acetyl (N-term), v1.1.0 + InstaNovo+: 0.525</title></path>
+<path d="M563.00,358.00 V219.26 Q563.00,216.26 566.00,216.26 H571.00 Q574.00,216.26 574.00,219.26 V358.00 Z" fill="#f47230"><title>Acetyl (N-term), v1.2.0: 0.591</title></path>
+<path d="M576.00,358.00 V227.09 Q576.00,224.09 579.00,224.09 H584.00 Q587.00,224.09 587.00,227.09 V358.00 Z" fill="#fab898"><title>Acetyl (N-term), v1.2.0 + InstaNovo+: 0.558</title></path>
+<path d="M589.00,358.00 V194.91 Q589.00,191.91 592.00,191.91 H597.00 Q600.00,191.91 600.00,194.91 V358.00 Z" fill="#257de0"><title>Acetyl (N-term), v1.3.0: 0.692</title></path>
+<path d="M602.00,358.00 V199.26 Q602.00,196.26 605.00,196.26 H610.00 Q613.00,196.26 613.00,199.26 V358.00 Z" fill="#92bef0"><title>Acetyl (N-term), v1.3.0 + InstaNovo+ alpha: 0.674</title></path>
+<text x="594.5" y="186.9" font-size="10.5" text-anchor="middle" fill="#191919">0.69</text>
+<text x="568.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Acetyl</text>
+<text x="568.5" y="390.0" font-size="12" text-anchor="middle" fill="#191919">N-term</text>
+<text x="568.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">276 spectra</text>
+<path d="M639.00,358.00 V267.69 Q639.00,264.69 642.00,264.69 H647.00 Q650.00,264.69 650.00,267.69 V358.00 Z" fill="#f2a600"><title>All, v1.0.0: 0.389</title></path>
+<path d="M652.00,358.00 V213.12 Q652.00,210.12 655.00,210.12 H660.00 Q663.00,210.12 663.00,213.12 V358.00 Z" fill="#00b894"><title>All, v1.1.0: 0.616</title></path>
+<path d="M665.00,358.00 V208.58 Q665.00,205.58 668.00,205.58 H673.00 Q676.00,205.58 676.00,208.58 V358.00 Z" fill="#80dcca"><title>All, v1.1.0 + InstaNovo+: 0.635</title></path>
+<path d="M678.00,358.00 V202.77 Q678.00,199.77 681.00,199.77 H686.00 Q689.00,199.77 689.00,202.77 V358.00 Z" fill="#f47230"><title>All, v1.2.0: 0.659</title></path>
+<path d="M691.00,358.00 V202.60 Q691.00,199.60 694.00,199.60 H699.00 Q702.00,199.60 702.00,202.60 V358.00 Z" fill="#fab898"><title>All, v1.2.0 + InstaNovo+: 0.660</title></path>
+<path d="M704.00,358.00 V188.23 Q704.00,185.23 707.00,185.23 H712.00 Q715.00,185.23 715.00,188.23 V358.00 Z" fill="#257de0"><title>All, v1.3.0: 0.720</title></path>
+<path d="M717.00,358.00 V188.48 Q717.00,185.48 720.00,185.48 H725.00 Q728.00,185.48 728.00,188.48 V358.00 Z" fill="#92bef0"><title>All, v1.3.0 + InstaNovo+ alpha: 0.719</title></path>
+<text x="709.5" y="180.2" font-size="10.5" text-anchor="middle" fill="#191919">0.72</text>
+<text x="683.5" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="600">All</text>
+<text x="683.5" y="405.0" font-size="11" text-anchor="middle" fill="#666666">2,806 spectra</text>
+<path d="M796.50,358.00 V195.71 Q796.50,192.71 799.50,192.71 H804.50 Q807.50,192.71 807.50,195.71 V358.00 Z" fill="#257de0"><title>TMT, v1.3.0: 0.689</title></path>
+<text x="802.0" y="187.7" font-size="10.5" text-anchor="middle" fill="#191919">0.69</text>
+<text x="802.0" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">TMT</text>
+<text x="802.0" y="390.0" font-size="12" text-anchor="middle" fill="#191919">K, N-term</text>
+<text x="802.0" y="405.0" font-size="11" text-anchor="middle" fill="#666666">922 spectra</text>
+<path d="M882.50,358.00 V191.22 Q882.50,188.22 885.50,188.22 H890.50 Q893.50,188.22 893.50,191.22 V358.00 Z" fill="#257de0"><title>TMTpro, v1.3.0: 0.707</title></path>
+<text x="888.0" y="183.2" font-size="10.5" text-anchor="middle" fill="#191919">0.71</text>
+<text x="888.0" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">TMTpro</text>
+<text x="888.0" y="390.0" font-size="12" text-anchor="middle" fill="#191919">K, N-term</text>
+<text x="888.0" y="405.0" font-size="11" text-anchor="middle" fill="#666666">581 spectra</text>
+<path d="M968.50,358.00 V245.56 Q968.50,242.56 971.50,242.56 H976.50 Q979.50,242.56 979.50,245.56 V358.00 Z" fill="#257de0"><title>SILAC, v1.3.0: 0.481</title></path>
+<text x="974.0" y="237.6" font-size="10.5" text-anchor="middle" fill="#191919">0.48</text>
+<text x="974.0" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">SILAC</text>
+<text x="974.0" y="390.0" font-size="12" text-anchor="middle" fill="#191919">heavy K, R</text>
+<text x="974.0" y="405.0" font-size="11" text-anchor="middle" fill="#666666">1,000 spectra</text>
+<path d="M1054.50,358.00 V189.46 Q1054.50,186.46 1057.50,186.46 H1062.50 Q1065.50,186.46 1065.50,189.46 V358.00 Z" fill="#257de0"><title>diGly, v1.3.0: 0.715</title></path>
+<text x="1060.0" y="181.5" font-size="10.5" text-anchor="middle" fill="#191919">0.71</text>
+<text x="1060.0" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">diGly</text>
+<text x="1060.0" y="390.0" font-size="12" text-anchor="middle" fill="#191919">K</text>
+<text x="1060.0" y="405.0" font-size="11" text-anchor="middle" fill="#666666">319 spectra</text>
+<path d="M1140.50,358.00 V209.55 Q1140.50,206.55 1143.50,206.55 H1148.50 Q1151.50,206.55 1151.50,209.55 V358.00 Z" fill="#257de0"><title>Succinyl, v1.3.0: 0.631</title></path>
+<text x="1146.0" y="201.6" font-size="10.5" text-anchor="middle" fill="#191919">0.63</text>
+<text x="1146.0" y="375.0" font-size="12" text-anchor="middle" fill="#191919" font-weight="400">Succinyl</text>
+<text x="1146.0" y="390.0" font-size="12" text-anchor="middle" fill="#191919">K</text>
+<text x="1146.0" y="405.0" font-size="11" text-anchor="middle" fill="#666666">290 spectra</text>
+<text x="12" y="434.0" font-size="11.5" fill="#666666">Left: the spectra of the test set whose peptides every version can spell. A spectrum counts towards every modification its peptide carries.</text>
+<text x="12" y="450.0" font-size="11.5" fill="#666666">v1.1.0 and v1.2.0 trained on the peptides of 371 of them, v1.3.0 on none. Right: older versions have no token for these modifications, v1.3.0 alone,</text>
+<text x="12" y="466.0" font-size="11.5" fill="#666666">on the full test set (19,928 spectra). The number above a bar is v1.3.0&#x27;s recall. All models decode with 5 beams, residues match within 20 ppm.</text>
+</svg>

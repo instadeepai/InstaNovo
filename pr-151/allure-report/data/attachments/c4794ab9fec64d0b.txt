@@ -1,0 +1,37 @@
+[12/12/26 10:05:03] INFO     Performance:                                                                                                                                      
+                    INFO       aa_er       0.12000                                                                                                                             
+                    INFO       aa_prec     0.55000                                                                                                                             
+                    INFO       aa_recall   0.66000                                                                                                                             
+                    INFO       pep_prec    0.88000                                                                                                                             
+                    INFO       pep_recall  0.77000                                                                                                                             
+                    INFO       pep_precision_recall_auc  0.34000                                                                                                               
+                    INFO       pep_precision_coverage_auc  0.18750                                                                                                             
+                    INFO       aa_precision_coverage_auc  0.12121                                                                                                              
+                    INFO       pep_prec_at_0.50_coverage  0.50000                                                                                                              
+                    INFO       pep_prec_at_0.90_coverage  nan                                                                                                                  
+                    INFO       no_prediction_rate  0.50000                                                                                                                     
+                    INFO       precursor_match_rate  0.50000                                                                                                                   
+                    INFO       pep_recall_top_1  0.25000                                                                                                                       
+                    INFO       pep_recall_top_3  0.75000                                                                                                                       
+                    INFO     Performance at 5.0% FDR:                                                                                                                          
+                    INFO       aa_prec     0.11000                                                                                                                             
+                    INFO       aa_recall   0.22000                                                                                                                             
+                    INFO       pep_prec    0.44000                                                                                                                             
+                    INFO       pep_recall  0.33000                                                                                                                             
+                    INFO       confidence  0.91000                                                                                                                             
+                    INFO     Performance with filtering at 20 ppm delta mass:                                                                                                  
+                    INFO       aa_prec     0.55000                                                                                                                             
+                    INFO       aa_recall   0.66000                                                                                                                             
+                    INFO       pep_prec    0.88000                                                                                                                             
+                    INFO       pep_recall  0.77000                                                                                                                             
+                    INFO     Rows filtered: 3 (75.00%)                                                                                                                         
+                    INFO     Metrics calculated on a small number of samples (1), interpret with care!                                                                         
+                    INFO     Performance with filtering confidence < 0.0001                                                                                                    
+                    INFO       aa_prec     0.55000                                                                                                                             
+                    INFO       aa_recall   0.66000                                                                                                                             
+                    INFO       pep_prec    0.88000                                                                                                                             
+                    INFO       pep_recall  0.77000                                                                                                                             
+                    INFO     Rows filtered: 2 (50.00%)                                                                                                                         
+                    INFO     Metrics calculated on a small number of samples (2), interpret with care!                                                                         
+                    INFO     Evaluating individual result files.                                                                                                               
+                    INFO       ece         0.45695                                                                                                                             

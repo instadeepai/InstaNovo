@@ -1,0 +1,1 @@
+[12/12/26 10:26:15] INFO     MPS is set to True, forcing fp32. Note that performance on MPS may differ to performance on CUDA.                                                 

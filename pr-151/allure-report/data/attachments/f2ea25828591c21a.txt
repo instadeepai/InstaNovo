@@ -1,0 +1,5 @@
+[12/12/26 09:43:56] INFO     MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-kki5z_1e/mlflow.db                                              
+                    INFO     MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-kki5z_1e/mlflow.db                                                                     
+[12/12/26 09:43:57] INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: test (ID: 3dd1c83e9f1944338995be651575c1d2)                                                                                   
+                    INFO     MLFlow run ended: 3dd1c83e9f1944338995be651575c1d2 (FINISHED)                                                                                     

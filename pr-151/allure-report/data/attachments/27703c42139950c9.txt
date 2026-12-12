@@ -1,0 +1,5 @@
+[12/12/26 10:07:41] INFO     3 targets scored, 0 skipped for tokens outside the vocabulary                                                                                     
+                    INFO     1 entries suppressed, written to /tmp/pytest-of-root/pytest-0/test_a_rare_residue_predicted_0/out.yaml; per-residue report:                       
+                             /tmp/pytest-of-root/pytest-0/test_a_rare_residue_predicted_0/eval_per_residue.csv                                                                 
+                    INFO     newly suppressed: none                                                                                                                            
+                    INFO     no longer suppressed: ['U']                                                                                                                       

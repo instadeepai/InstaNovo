@@ -1,0 +1,7 @@
+                    INFO     MLFlow tracking URI set to sqlite:///mlflow.db                                                                                                    
+                    INFO     MLFlow system metrics logging enabled                                                                                                             
+                    INFO     MLFlow run started: test_run (ID: rid)                                                                                                            
+                    WARNING  Could not log full model via mlflow.pytorch.log_model: RuntimeError('boom')                                                                       
+                    INFO     Falling back to logging state_dict as artifact                                                                                                    
+                    INFO     Model state_dict logged to MLFlow: model/model_state_dict.pt                                                                                      
+                    WARNING  Model registry 'my-model' requires a full model. State_dict logged as artifact instead.                                                           

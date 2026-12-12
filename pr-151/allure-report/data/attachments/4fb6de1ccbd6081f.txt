@@ -1,0 +1,2 @@
+[12/12/26 10:15:24] WARNING  Found profile-mode MS2 spectra (over 50% of points within 0.05 Da of the previous one); centroiding them. Centroiding at conversion (e.g.         
+                             msconvert --filter 'peakPicking vendor') may work better.                                                                                         

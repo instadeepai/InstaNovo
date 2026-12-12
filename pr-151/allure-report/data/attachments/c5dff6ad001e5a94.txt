@@ -1,0 +1,1 @@
+INFO     instanovo.utils.s3:s3.py:94 Uploading /tmp/tmpeyo29yjl/splits.csv to bucket/run/splits.csv
