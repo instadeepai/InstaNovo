@@ -961,7 +961,7 @@ class SpectrumDataFrame:
         # Remove old temp files. Both sides are made absolute first: commonpath raises
         # ValueError on a mix of absolute and relative paths, and _temp_directory is
         # always absolute because tempfile.mkdtemp() returns an absolute path, so a
-        # relative entry in _file_paths -- a relative train_path, say -- would end the
+        # relative entry in _file_paths (eg. a relative train_path) would end the
         # run here, after every shuffled shard has been written.
         temp_directory = os.path.abspath(str(self._temp_directory))
         for fp in self._file_paths:
