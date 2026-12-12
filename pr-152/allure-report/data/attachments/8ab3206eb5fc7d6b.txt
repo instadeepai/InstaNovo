@@ -1,5 +1,0 @@
-                    INFO     Saved registry (1 peptides) to /tmp/pytest-of-root/pytest-0/test_upload_reports_the_commit0/peptide_registry.parquet                              
-                    INFO     Uploading registry to InstaDeepAI/InstaNovo-data                                                                                                  
-                    INFO     Upload successful: commit abc123                                                                                                                  
-                    INFO     Check training against it with, in the dataset config:                                                                                            
-                             peptide_registry: hf://datasets/InstaDeepAI/InstaNovo-data@abc123/peptide_registry.parquet                                                        

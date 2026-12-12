@@ -1,4 +1,0 @@
-INFO     split_labelled_data:split_labelled_data.py:1248 Stratified 1 tokens: moved 6 backbones out of train ([('valid', 3), ('test', 3)])
-INFO     split_labelled_data:split_labelled_data.py:1248 Stratified 1 tokens: moved 6 backbones out of train ([('test', 3), ('valid', 3)])
-INFO     split_labelled_data:split_labelled_data.py:1248 Stratified 1 tokens: moved 6 backbones out of train ([('test', 3), ('valid', 3)])
-INFO     split_labelled_data:split_labelled_data.py:1248 Stratified 1 tokens: moved 6 backbones out of train ([('valid', 3), ('test', 3)])

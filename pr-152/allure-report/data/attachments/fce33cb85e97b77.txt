@@ -1,1 +1,0 @@
-                    INFO     Uploading /tmp/tmpe_jdew4e/model.ckpt to bucket/run/model.ckpt                                                                                    

@@ -1,2 +1,0 @@
-[12/12/26 11:30:47] WARNING  Checkpoint /tmp/pytest-of-root/pytest-0/test_a_non_strict_load_records0/instanovo_2_1.ckpt does not match the model (missing: ['aa_embed.weight', 
-                             'head.bias'], unexpected: ['old_head.weight']). Missing parameters keep their random initialisation.                                              

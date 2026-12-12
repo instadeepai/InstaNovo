@@ -1,0 +1,1 @@
+[12/12/26 12:26:55] INFO     Loaded accelerator state from /tmp/pytest-of-root/pytest-0/test_accelerator_state_resumes0                                                        

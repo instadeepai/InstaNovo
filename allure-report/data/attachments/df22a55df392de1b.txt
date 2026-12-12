@@ -1,0 +1,38 @@
+                    INFO     Saved registry (3 peptides) to /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/registry/peptide_registry.parquet                     
+                    INFO     Found 1 parquet files across 1 dir(s)                                                                                                             
+                    INFO     Loading registry from /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/registry/peptide_registry.parquet                              
+                    INFO     Loaded registry with 3 peptides                                                                                                                   
+                    INFO       train: 2 peptides                                                                                                                               
+                    INFO       test: 1 peptides                                                                                                                                
+                    INFO       valid: 0 peptides                                                                                                                               
+                    INFO     === UPDATE-SPLITS ===                                                                                                                             
+                    INFO     Collecting peptides: 1/1 (100.0%) elapsed=0:00:00 eta=0:00:00                                                                                     
+                    INFO     Found 130 unique peptides                                                                                                                         
+                    INFO     Labels link 2 pairs of backbones (deamidation, pyro-glu)                                                                                          
+                    INFO     Linked backbones moved train -> test: 1                                                                                                           
+                    INFO     New peptides: 127                                                                                                                                 
+                    INFO     Split proportions for this dataset (130 unique peptides):                                                                                         
+                    INFO       train: 104 (80.0%)  [target: 80.0%]                                                                                                             
+                    INFO       test: 13 (10.0%)  [target: 10.0%]                                                                                                               
+[12/12/26 12:32:02] INFO       valid: 13 (10.0%)  [target: 10.0%]                                                                                                              
+                    INFO     Added 127: train=103, test=11, valid=13                                                                                                           
+                    INFO     Saved registry (130 peptides) to /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/output/peptide_registry.parquet                     
+                    INFO     === SPLIT-ONLY ===                                                                                                                                
+                    INFO     Pre-split verification passed: all peptides are in the registry                                                                                   
+                    INFO     Splitting: 1/1 (100.0%) elapsed=0:00:00 eta=0:00:00                                                                                               
+                    INFO     Wrote 104 rows to /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/output/train_0.parquet                                             
+                    INFO     Wrote 13 rows to /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/output/test_0.parquet                                               
+                    INFO     Wrote 13 rows to /tmp/pytest-of-root/pytest-0/test_linking_labels_move_the_r0/output/valid_0.parquet                                              
+                    INFO     Final peptide distribution:                                                                                                                       
+                    INFO       train: 104 (80.0%)  [target: 80.0%]                                                                                                             
+                    INFO       test: 13 (10.0%)  [target: 10.0%]                                                                                                               
+                    INFO       valid: 13 (10.0%)  [target: 10.0%]                                                                                                              
+                    INFO     Final spectral distribution:                                                                                                                      
+                    INFO       train: 104 (80.0%)                                                                                                                              
+                    INFO       test: 13 (10.0%)                                                                                                                                
+                    INFO       valid: 13 (10.0%)                                                                                                                               
+                    INFO     Total input (pre-filter): 130                                                                                                                     
+                    INFO     Total output:             130                                                                                                                     
+                    INFO     Filtered:                 0                                                                                                                       
+                    INFO     Verification passed                                                                                                                               
+                    INFO     Processing complete                                                                                                                               

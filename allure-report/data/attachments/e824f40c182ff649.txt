@@ -1,2 +1,0 @@
-                    WARNING  Scan number column not found. Identifying spectra by their position in the file.                                                                  
-                    WARNING  Scan number column not found. Identifying spectra by their position in the file.                                                                  

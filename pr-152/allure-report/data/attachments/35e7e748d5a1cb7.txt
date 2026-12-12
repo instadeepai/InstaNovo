@@ -1,2 +1,0 @@
-INFO     data_pipeline:run.py:353 removal_list: running -m scripts.data_pipeline.build_removal_list --spec /tmp/pytest-of-root/pytest-0/test_only_checks_the_inputs_of0/build/removal_list/spec.yaml --output /tmp/pytest-of-root/pytest-0/test_only_checks_the_inputs_of0/build/removal_list
-INFO     data_pipeline:run.py:321 cap: not selected

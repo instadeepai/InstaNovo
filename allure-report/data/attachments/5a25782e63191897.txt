@@ -1,2 +1,0 @@
-                    INFO     Reading config from '/__w/InstaNovo/InstaNovo/instanovo/configs' with name 'instanovo'.                                                           
-[12/12/26 11:24:35] INFO     Reading config from '/__w/InstaNovo/InstaNovo/instanovo/configs/inference' with name 'v1.3.0'.                                                    

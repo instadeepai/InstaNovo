@@ -1,0 +1,3 @@
+[12/12/26 13:18:43] WARNING  No spectrum has a precursor charge. InstaNovo needs the charge of each precursor, which data-dependent acquisition (DDA) records. Data-independent
+                             acquisition (DIA) data has none and is not supported. See                                                                                         
+                             https://instadeepai.github.io/InstaNovo/how-to/using_custom_datasets/#what-each-spectrum-needs                                                    

@@ -1,0 +1,160 @@
+WARNING  instanovo.utils.device_handler:device_handler.py:260 CUDA is not available, setting force_cpu to True.
+INFO     instanovo.utils.device_handler:device_handler.py:297 Mixed precision: no
+INFO     instanovo.common.trainer:trainer.py:826 Python version: 3.13.18 (main, Nov 24 2026, 05:01:16) [GCC 14.2.0]
+INFO     instanovo.common.trainer:trainer.py:827 Torch version: 2.14.1+cpu
+INFO     instanovo.common.trainer:trainer.py:828 CUDA version: None
+INFO     instanovo.common.trainer:trainer.py:829 Training with 1 devices
+INFO     instanovo.common.trainer:trainer.py:830 Per-device batch size: 32
+INFO     instanovo.common.trainer:trainer.py:831 Gradient accumulation steps: 1
+INFO     instanovo.common.trainer:trainer.py:833 Effective batch size: 32
+INFO     instanovo.common.trainer:trainer.py:835 Using device: cpu
+INFO     instanovo.common.trainer:trainer.py:487 Seeded with 101
+INFO     instanovo.common.trainer:trainer.py:492 Config:
+seed: 101
+learning_rate: 0.001
+weight_decay: 0.0
+train_batch_size: 32
+grad_accumulation: 1
+gradient_clip_val: 10.0
+predict_batch_size: 128
+lr_scheduler: cosine
+compile_model: false
+compile_mode: null
+device: auto
+precision: fp16
+force_cpu: true
+mps: false
+timeout: 3600
+num_workers: 4
+dataloader_start_method: null
+pin_memory: false
+prefetch_factor: null
+use_shuffle_buffer: true
+shuffle_buffer_size: 100000
+shuffle_buffer_input_shards: 1
+num_sanity_val_steps: 10
+console_logging_steps: 50
+metrics_logging_steps: 500
+validate_before_training: false
+enable_verbose_logging: false
+enable_verbose_accelerate: true
+enable_verbose_s3: true
+mlflow_enabled: true
+mlflow_tracking_uri: ephemeral
+mlflow_experiment_name: null
+mlflow_workspace: instanovo
+mlflow_log_system_metrics: true
+mlflow_log_datasets: true
+mlflow_register_model: false
+mlflow_log_checkpoints: true
+mlflow_log_evaluations: true
+mlflow_eval_log_artifacts: true
+count_training_residues: true
+train_subset: 1.0
+valid_subset: 1.0
+validation_interval: 100000
+save_model: true
+checkpoint_interval: 480
+checkpoint_metric: null
+checkpoint_metric_mode: null
+ema_decay: null
+ema_update_interval: 1
+keep_model_every_interval: false
+save_accelerator_state: false
+keep_accelerator_every_interval: null
+resume_accelerator_state: null
+residue_conflict_resolution: name
+finetune: null
+run_name: instanovo_unit_test
+tags:
+  variant: default
+warmup_iters: 480
+n_beams: 1
+training_steps: 481
+model_save_folder_path: /tmp/pytest-of-root/pytest-0/test_mass_only_difference_load0/train_test
+resume_checkpoint_path: null
+model:
+  n_peaks: 11
+  min_mz: 1.0
+  max_mz: 1000.0
+  remove_precursor_tol_da: 2.0
+  max_charge: 3
+  precursor_tolerance_ppm: 50
+  isotope_error_range:
+  - 0
+  - 1
+  residue_ind_mass_threshold: 20
+  residue_ind_mass_units: ppm
+  residue_cum_mass_threshold: 0.5
+  residue_cum_mass_units: da
+  max_length: 6
+  dim_model: 320
+  n_head: 20
+  dim_feedforward: 1280
+  encoder_layers: 6
+  decoder_layers: 6
+  dropout: 0.0
+  use_flash_attention: false
+  peak_embedding_dtype: float64
+  min_intensity: 0.01
+dataset:
+  train_path: ./tests/instanovo_test_resources/example_data/train.mgf
+  valid_path: ./tests/instanovo_test_resources/example_data/valid.mgf
+  valid_subset_of_train: null
+  residue_remapping: {}
+residues:
+  residues:
+    A: 10.5
+    B: 20.75
+    C: 15.68
+    D: 18.25
+    E: 12.33
+
+INFO     instanovo.common.trainer:trainer.py:498 Vocab: {0: '[PAD]', 1: '[SOS]', 2: '[EOS]', 3: 'A', 4: 'B', 5: 'C', 6: 'D', 7: 'E'}
+INFO     instanovo.common.trainer:trainer.py:1112 Loading training dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/train.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmpql9mswdh/temp_c837bb347f1b417c8fc13626c17e1835.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1141 Loading validation dataset...
+INFO     instanovo.utils.data_handler:data_handler.py:679 Loading file 001 of 001: ./tests/instanovo_test_resources/example_data/valid.mgf
+INFO     instanovo.utils.data_handler:data_handler.py:877 Saving temporary file to /tmp/tmp7fuhfayt/temp_ae4992c5e3834acf8fc4b5f041b00ba9.parquet
+INFO     instanovo.utils.data_handler:data_handler.py:877 Verifying loaded data
+INFO     instanovo.common.trainer:trainer.py:1194 Counted training spectra for 5 residues.
+INFO     httpx2:_client.py:1085 HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/parquet/parquet.py "HTTP/1.1 404 Not Found"
+INFO     instanovo.common.trainer:trainer.py:1245 Checking for unknown residues in 17,437 rows.
+INFO     instanovo.common.trainer:trainer.py:1295 Checking charge values...
+INFO     instanovo.common.trainer:trainer.py:518 Data loaded from 15,500 training samples and 1,937 validation samples (unfiltered values)
+INFO     instanovo.common.trainer:trainer.py:526 Data loaders built
+INFO     instanovo.common.trainer:trainer.py:1421 Sample batch:
+INFO     instanovo.common.trainer:trainer.py:1430  - spectra: torch.float32, torch.Size([32, 10, 2])
+INFO     instanovo.common.trainer:trainer.py:1430  - precursors: torch.float32, torch.Size([32, 3])
+INFO     instanovo.common.trainer:trainer.py:1430  - spectra_mask: torch.bool, torch.Size([32, 10])
+INFO     instanovo.common.trainer:trainer.py:1430  - peptides: torch.int64, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:1430  - peptides_mask: torch.bool, torch.Size([32, 7])
+INFO     instanovo.common.trainer:trainer.py:531 Setting up model...
+INFO     instanovo.common.trainer:trainer.py:535 Model has 17,682,248 parameters
+INFO     instanovo.common.tracking:tracking.py:564 MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-qp_6sere/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-qp_6sere/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:593 MLFlow workspace set to instanovo
+INFO     mlflow.store.db.utils:utils.py:88 Creating initial MLflow database tables...
+INFO     mlflow.store.db.utils:utils.py:295 Updating database tables
+INFO     instanovo.common.tracking:tracking.py:608 MLFlow system metrics logging enabled
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:215 Skip logging GPU metrics. Set logger level to DEBUG for more details.
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:114 Started monitoring system metrics.
+INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: instanovo_unit_test_26_12_12_13_16 (ID: c8cd7aca3d0f409bba0b872b63a4797a)
+INFO     instanovo.common.trainer:trainer.py:1054 Logged training dataset 'train_example_data' to tracker (15,500 pre-filter samples)
+INFO     instanovo.common.trainer:trainer.py:1079 Logged validation dataset 'valid_example_data' to tracker (1,937 samples)
+INFO     instanovo.common.trainer:trainer.py:631 Training setup complete.
+INFO     instanovo.common.trainer:trainer.py:632  - Steps per validation: 100,000 
+INFO     instanovo.common.trainer:trainer.py:633  - Steps per checkpoint: 480 
+INFO     instanovo.common.trainer:trainer.py:634  - Total training steps: 481
+INFO     instanovo.common.trainer:trainer.py:635 Estimating steps per epoch based on unfiltered training set size:
+INFO     instanovo.common.trainer:trainer.py:636  - Estimated steps per epoch: 484
+INFO     instanovo.common.trainer:trainer.py:637  - Estimated total epochs: 1.0
+WARNING  instanovo.common.trainer:trainer.py:640 Total steps is less than estimated steps per epoch, this may result in less than one epoch during training
+INFO     instanovo.common.trainer:trainer.py:1644 Resuming model state from /tmp/pytest-of-root/pytest-0/test_mass_only_difference_load0/shifted.ckpt
+WARNING  instanovo.common.trainer:trainer.py:1678 Checkpoint residue masses differ slightly from the configured ones (checkpoint, config): {'A': (10.501, 10.5), 'B': (20.751, 20.75), 'C': (15.681, 15.68), 'D': (18.251, 18.25), 'E': (12.331, 12.33)}
+INFO     instanovo.common.trainer:trainer.py:1697 Loaded model state from /tmp/pytest-of-root/pytest-0/test_mass_only_difference_load0/shifted.ckpt
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:191 Stopping system metrics monitoring...
+INFO     mlflow.system_metrics.system_metrics_monitor:system_metrics_monitor.py:197 Successfully terminated system metrics monitoring!
+INFO     instanovo.common.tracking:tracking.py:1216 MLFlow run ended: c8cd7aca3d0f409bba0b872b63a4797a (FINISHED)

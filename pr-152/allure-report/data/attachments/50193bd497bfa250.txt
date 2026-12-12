@@ -1,7 +1,0 @@
-INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:///mlflow.db
-INFO     instanovo.common.tracking:tracking.py:608 MLFlow system metrics logging enabled
-INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: test_run (ID: rid)
-WARNING  instanovo.common.tracking:tracking.py:876 Could not log full model via mlflow.pytorch.log_model: RuntimeError('boom')
-INFO     instanovo.common.tracking:tracking.py:877 Falling back to logging state_dict as artifact
-INFO     instanovo.common.tracking:tracking.py:887 Model state_dict logged to MLFlow: model/model_state_dict.pt
-WARNING  instanovo.common.tracking:tracking.py:890 Model registry 'my-model' requires a full model. State_dict logged as artifact instead.

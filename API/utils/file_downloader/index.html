@@ -2041,6 +2041,66 @@
 
 </div>
 
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="instanovo.utils.file_downloader.CHUNK_SIZE" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">CHUNK_SIZE</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="instanovo.utils.file_downloader.STREAM_ERRORS" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">STREAM_ERRORS</span> <span class="o">=</span> <span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">ChunkedEncodingError</span><span class="p">,</span> <span class="n">requests</span><span class="o">.</span><span class="n">ConnectionError</span><span class="p">,</span> <span class="n">requests</span><span class="o">.</span><span class="n">Timeout</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="instanovo.utils.file_downloader.CONTENT_RANGE" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">CONTENT_RANGE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s1">'bytes (</span><span class="se">\\</span><span class="s1">d+)-</span><span class="se">\\</span><span class="s1">d+/(</span><span class="se">\\</span><span class="s1">d+|</span><span class="se">\\</span><span class="s1">*)'</span><span class="p">)</span></code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
 
 
 
@@ -2202,6 +2262,11 @@ at <code>path</code> for later calls to load from the cache.</p>
     </table>
         <p>Rate limiting (429), server errors (5xx), timeouts and dropped connections are retried
 with exponential backoff before giving up.</p>
+<p>A connection that drops partway through the file is picked up where it stopped. The
+bytes already written are kept and the rest is requested with a <code>Range</code> header. A
+server that answers with the whole file instead is read again from the start. The
+retry budget counts drops in a row without a new byte, so a slow connection that
+drops every few minutes still finishes.</p>
 
 
 <table>
@@ -2221,7 +2286,8 @@ with exponential backoff before giving up.</p>
             <td class="doc-raises-details">
               <div class="doc-md-description">
                 <p>If the server answers with an error status, sends a text or HTML
-page instead of the file, or the download is incomplete.</p>
+page instead of the file, changes the file's size between requests, or the
+download is incomplete.</p>
               </div>
             </td>
           </tr>

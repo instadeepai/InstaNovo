@@ -1,4 +1,0 @@
-INFO     split_labelled_data:split_labelled_data.py:490 Saved registry (1 peptides) to /tmp/pytest-of-root/pytest-0/test_failed_upload_raises0/peptide_registry.parquet
-INFO     split_labelled_data:split_labelled_data.py:497 Uploading registry to InstaDeepAI/InstaNovo-data
-ERROR    split_labelled_data:split_labelled_data.py:513 Upload failed: network down
-INFO     split_labelled_data:split_labelled_data.py:514 Local file preserved at /tmp/pytest-of-root/pytest-0/test_failed_upload_raises0/peptide_registry.parquet

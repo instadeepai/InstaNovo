@@ -1,0 +1,13 @@
+[12/12/26 12:32:24] WARNING  input s1 has no pin; found {'location': '/tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/flags/label_flags/S1.parquet', 'size': 1835,
+                             'sha256': 'a4aee2d39950e99bed49acb4a4a9c347fa86df3687b26dfd30979dba46eefe2c'}                                                                     
+                    WARNING  input s1 has no pin; found {'location': '/tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/flags/label_flags/S1.parquet', 'size': 1835,
+                             'sha256': 'a4aee2d39950e99bed49acb4a4a9c347fa86df3687b26dfd30979dba46eefe2c'}                                                                     
+                    INFO     removal_list: running -m scripts.data_pipeline.build_removal_list --spec                                                                          
+                             /tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/build/removal_list/spec.yaml --output                                                
+                             /tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/build/removal_list                                                                   
+                    INFO     cap: running -m scripts.data_pipeline.cap_per_precursor --train                                                                                   
+                             /tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/corpus/train_*.parquet --base                                                        
+                             /tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/build/removal_list/exclude_train_rows.parquet --cap 2 --stratify experiment_name     
+                             --residues /__w/InstaNovo/InstaNovo/instanovo/configs/residues/v1.3.0.yaml --remapping                                                            
+                             /__w/InstaNovo/InstaNovo/instanovo/configs/inference/residue_remapping/v1.3.0.yaml --output                                                       
+                             /tmp/pytest-of-root/pytest-0/test_require_pins_stops_on_an_0/build/cap                                                                            

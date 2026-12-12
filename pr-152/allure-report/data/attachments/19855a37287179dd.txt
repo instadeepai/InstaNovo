@@ -1,2 +1,0 @@
-[12/12/26 11:22:11] INFO     Loading file 001 of 002: tests/instanovo_test_resources/example_data/example.mgf                                                                  
-                    INFO     Loading file 002 of 002: tests/instanovo_test_resources/example_data/example.mzML                                                                 

@@ -1,4 +1,0 @@
-[12/12/26 11:38:01] WARNING  /tmp/pytest-of-root/pytest-0/test_read_excluded_rows_merges0/removal.parquet doesn't record the training files it was built on, so it can't be    
-                             checked against them.                                                                                                                             
-                    WARNING  /tmp/pytest-of-root/pytest-0/test_read_excluded_rows_merges0/cap.parquet doesn't record the training files it was built on, so it can't be checked
-                             against them.                                                                                                                                     

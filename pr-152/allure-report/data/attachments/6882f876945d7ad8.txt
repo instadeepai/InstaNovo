@@ -1,4 +1,0 @@
-[12/12/26 11:11:45] INFO     Freezing model parameters                                                                                                                         
-                    INFO     Frozen 10 parameters in 5 layers                                                                                                                  
-                    INFO     Unfreezing parameters: ['head.*']                                                                                                                 
-                    INFO     Unfrozen 4 parameters in 2 layers                                                                                                                 

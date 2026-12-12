@@ -1,4 +1,0 @@
-[12/12/26 11:08:14] WARNING  /tmp/pytest-of-root/pytest-0/test_a_renamed_file_is_read_by0/renamed.mzML is named as mzml but holds mzxml (root element <mzXML>); reading it as  
-                             mzxml.                                                                                                                                            
-                    WARNING  /tmp/pytest-of-root/pytest-0/test_a_renamed_file_is_read_by0/renamed.mzML is named as mzml but holds mzxml (root element <mzXML>); reading it as  
-                             mzxml.                                                                                                                                            

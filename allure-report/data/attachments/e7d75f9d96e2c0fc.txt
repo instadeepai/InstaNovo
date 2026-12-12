@@ -1,0 +1,2 @@
+                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
+[12/12/26 12:35:15] INFO     Cached model model-v1 at /tmp/pytest-of-root/pytest-0/test_a_drop_after_the_last_byt0/model.ckpt                                                  

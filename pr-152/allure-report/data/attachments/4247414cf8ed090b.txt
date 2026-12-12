@@ -1,2 +1,0 @@
-[12/12/26 11:41:56] WARNING  /tmp/pytest-of-root/pytest-0/test_a_list_that_records_no_fi0/removal.parquet doesn't record the training files it was built on, so it can't be    
-                             checked against them.                                                                                                                             
