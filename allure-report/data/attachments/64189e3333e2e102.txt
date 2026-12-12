@@ -1,0 +1,8 @@
+[12/12/26 11:14:50] INFO     removal_list: would run -m scripts.data_pipeline.build_removal_list --spec                                                                        
+                             /tmp/pytest-of-root/pytest-0/test_dry_run_runs_nothing0/build/removal_list/spec.yaml --output                                                     
+                             /tmp/pytest-of-root/pytest-0/test_dry_run_runs_nothing0/build/removal_list                                                                        
+                    INFO     cap: would run -m scripts.data_pipeline.cap_per_precursor --train /tmp/pytest-of-root/pytest-0/test_dry_run_runs_nothing0/corpus/train_*.parquet  
+                             --base /tmp/pytest-of-root/pytest-0/test_dry_run_runs_nothing0/build/removal_list/exclude_train_rows.parquet --cap 2 --stratify experiment_name   
+                             --residues /__w/InstaNovo/InstaNovo/instanovo/configs/residues/v1.3.0.yaml --remapping                                                            
+                             /__w/InstaNovo/InstaNovo/instanovo/configs/inference/residue_remapping/v1.3.0.yaml --output                                                       
+                             /tmp/pytest-of-root/pytest-0/test_dry_run_runs_nothing0/build/cap                                                                                 

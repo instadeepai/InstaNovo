@@ -1,0 +1,4 @@
+INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-vj9v3ch3/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:593 MLFlow workspace set to instanovo
+INFO     instanovo.common.tracking:tracking.py:608 MLFlow system metrics logging enabled
+INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: my_run (ID: test-run-id)

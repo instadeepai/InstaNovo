@@ -1,1 +1,0 @@
-                    INFO     Downloading bucket/source.txt to /tmp/tmppw11s7k8/source.txt                                                                                      

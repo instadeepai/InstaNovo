@@ -2724,7 +2724,7 @@ source tracking. Falls back to <code>log_dataset</code> on failure.</p>
 
 
 <h4 id="instanovo.common.tracking.MLFlowTracker.log_evaluation_dataset" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">log_evaluation_dataset</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">predictions</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'evaluation'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
+            <code class="highlight language-python"><span class="n">log_evaluation_dataset</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">predictions</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'evaluation'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span></code>
 
 </h4>
 
@@ -2734,6 +2734,7 @@ source tracking. Falls back to <code>log_dataset</code> on failure.</p>
         <p>Log an evaluation dataset with predictions for MLFlow evaluate integration.</p>
 <p>Creates an EvaluationDataset that can be used with mlflow.models.evaluate().</p>
 <p>See: https://mlflow.org/docs/latest/ml/dataset/#integration-with-mlflow-evaluate</p>
+<p>MLflow datasets are built from pandas, so <code>data</code> is converted here.</p>
 
 
 <table>
@@ -2755,7 +2756,7 @@ source tracking. Falls back to <code>log_dataset</code> on failure.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><span title="pandas.DataFrame">DataFrame</span></code>
+                      <code><span title="polars.DataFrame">DataFrame</span></code>
                   </span>
               </p>
             </td>
@@ -2950,7 +2951,7 @@ to create an explicit tensor-based signature)</p>
 
 
 <h4 id="instanovo.common.tracking.MLFlowTracker.log_mlflow_evaluation" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">log_mlflow_evaluation</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">targets_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'target'</span><span class="p">,</span> <span class="n">predictions_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'prediction'</span><span class="p">,</span> <span class="n">confidence_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s1">'confidence'</span><span class="p">,</span> <span class="n">delta_mass_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'delta_mass_ppm'</span><span class="p">,</span> <span class="n">peptide_metrics</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">log_artifacts</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code>
+            <code class="highlight language-python"><span class="n">log_mlflow_evaluation</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">targets_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'target'</span><span class="p">,</span> <span class="n">predictions_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'prediction'</span><span class="p">,</span> <span class="n">confidence_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s1">'confidence'</span><span class="p">,</span> <span class="n">delta_mass_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'delta_mass_ppm'</span><span class="p">,</span> <span class="n">peptide_metrics</span><span class="p">:</span> <span class="n">Any</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">log_artifacts</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span></code>
 
 </h4>
 
@@ -2959,9 +2960,11 @@ to create an explicit tensor-based signature)</p>
 
         <p>Log an MLflow EvaluationDataset and a bundle of diagnostic artifacts.</p>
 <p>Specifically: registers <code>data</code> as an <code>mlflow.data</code> dataset for
-lineage, then calls <code>mlflow.models.evaluate</code> to produce diagnostic
-artifacts (confidence histogram, peptide PR curve, top-error CSV,
-delta-mass distribution).</p>
+lineage, then builds and logs diagnostic artifacts (confidence
+histogram, peptide PR curve, top-error CSV, delta-mass distribution).</p>
+<p><code>data</code> is a polars frame. Its target and prediction columns may hold
+strings or token lists, each is joined into one string. Only the
+dataset registration converts it to pandas, as MLflow requires.</p>
 <p>This function does NOT log scalar metrics. The trainer logs validation
 metrics directly under <code>eval/...</code> and the predictor under
 <code>predict/...</code>, emitting a parallel <code>mlflow_eval.&lt;context&gt;.peptide_*</code>

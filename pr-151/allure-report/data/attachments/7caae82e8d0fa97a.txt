@@ -1,1 +1,0 @@
-                    INFO     Uploading /tmp/tmpeyo29yjl/splits.csv to bucket/run/splits.csv                                                                                    

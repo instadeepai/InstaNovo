@@ -1371,7 +1371,7 @@
   <a href="#performance-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Performance Metrics
+        Performance metrics
       
     </span>
   </a>
@@ -1391,17 +1391,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#nine-species-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Nine-species dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#biological-validation-datasets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1412,8 +1401,107 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#nine-species-v2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nine-species v2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-spectra-that-no-model-trained-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test spectra that no model trained on
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lcfm-by-fragmentation-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LCFM by fragmentation type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modified-peptides-by-modification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modified peptides by modification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recall-per-residue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recall per residue
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#training-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refinement-with-instanovo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refinement with InstaNovo+
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence identity
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2019,119 +2107,859 @@
 
 
 <h1 id="explanation-instanovo-performance">Explanation: InstaNovo Performance</h1>
-<p>This document provides an overview of InstaNovo's performance on various benchmark datasets.</p>
-<h2 id="performance-metrics">Performance Metrics</h2>
-<p>We evaluate the performance of InstaNovo using <strong>peptide accuracy</strong>. This metric measures the percentage of correctly predicted peptide sequences at full coverage (i.e., without any confidence filtering).</p>
+<p>This page compares the released InstaNovo checkpoints, v1.0.0 to v1.3.0, on the same benchmark spectra.
+Every model was run with the same settings and scored with the same code.</p>
+<h2 id="performance-metrics">Performance metrics</h2>
+<p>The tables report <strong>peptide recall</strong>: the fraction of all spectra whose predicted peptide matches the
+labelled peptide. No confidence filter is applied, so every spectrum counts. A prediction matches when it
+has as many residues as the label and every residue matches. Residues are compared by mass, within
+20 ppm. Isoleucine (I) and leucine (L) have the same mass, so they count as the same residue.
+<a href="../../reference/metrics/#peptide-level-metrics">Peptide-level metrics</a> gives the exact definition.</p>
+<p>The labels come from database search, so they are a good reference but not the truth. Some labels are
+wrong, and some spectra fit more than one peptide (see
+<a href="../../reference/metrics/#labels-are-a-proxy-not-ground-truth">Labels are a proxy, not ground truth</a>).</p>
+<p>One table also reports <strong>recall at a false discovery rate (FDR)</strong>. It keeps only the predictions above a
+confidence threshold, set where 99% (1% FDR) or 95% (5% FDR) of the kept predictions are correct. It then
+counts the correct predictions kept, as a fraction of all spectra. It measures how well a model's
+confidence separates right predictions from wrong ones.</p>
+<p>All models decode with beam search, five beams, without knapsack search.</p>
 <h2 id="benchmarks">Benchmarks</h2>
-<p>We have benchmarked InstaNovo v1.1 and InstaNovo+ v1.1 against our previous models. For all results, InstaNovo decoding was performed with knapsack beam search decoding, and InstaNovo+ was used for refinement.</p>
-<h3 id="nine-species-dataset">Nine-species dataset</h3>
-<p>This dataset contains spectra from nine different species. The models were evaluated in a zero-shot setting (i.e., without any fine-tuning on the test species).</p>
-<table>
-<thead>
-<tr>
-<th>Dataset</th>
-<th>InstaNovo v0.1</th>
-<th>InstaNovo+ v0.1</th>
-<th>InstaNovo v1.1</th>
-<th>InstaNovo+ v1.1</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bacillus</td>
-<td>0.624</td>
-<td>0.674</td>
-<td>0.652</td>
-<td><strong>0.684</strong></td>
-</tr>
-<tr>
-<td>Mouse</td>
-<td>0.466</td>
-<td>0.490</td>
-<td>0.524</td>
-<td><strong>0.542</strong></td>
-</tr>
-<tr>
-<td>Yeast</td>
-<td>0.559</td>
-<td>0.624</td>
-<td>0.618</td>
-<td><strong>0.645</strong></td>
-</tr>
-</tbody>
-</table>
+<p>Each table has seven columns:</p>
+<ul>
+<li><strong>v1.0.0, v1.1.0, v1.2.0 and v1.3.0</strong> are the InstaNovo transformer checkpoints on their own. For
+  v1.3.0 this is the default checkpoint, <code>instanovo-v1.3.0</code> (seed 102).</li>
+<li><strong>+ InstaNovo+</strong> columns add refinement by InstaNovo+, the diffusion model. InstaNovo+ takes the
+  transformer's prediction and revises it. In some cases the transformer's prediction is kept, for
+  example when the revised peptide does not fit the precursor mass and the transformer's does. v1.1.0 and
+  v1.2.0 are refined with InstaNovo+ v1.1.0. v1.3.0 is refined with InstaNovo+ v1.3.0 alpha, a preliminary
+  checkpoint (see <a href="../../reference/models/#instanovo-diffusion-checkpoints">Models</a>).</li>
+</ul>
+<p>The best value in each row is in bold, compared to three decimals.</p>
+<p>The chart shows peptide recall on the biological validation datasets, one colour per release and a paler
+shade of it with InstaNovo+ refinement. Hatched bars mark the models that trained on many of a dataset's
+peptides, with the share printed under the dataset's name (see <a href="#training-overlap">Training overlap</a>).</p>
+<p><img alt="Peptide recall per biological validation dataset for InstaNovo v1.0.0 to v1.3.0, with and without InstaNovo+ refinement" src="../../assets/performance_versions_light.svg#only-light" />
+<img alt="Peptide recall per biological validation dataset for InstaNovo v1.0.0 to v1.3.0, with and without InstaNovo+ refinement" src="../../assets/performance_versions_dark.svg#only-dark" /></p>
 <h3 id="biological-validation-datasets">Biological validation datasets</h3>
-<p>We also evaluated the models on a variety of challenging biological datasets.</p>
+<p>Eight datasets from different kinds of experiment. No model trained on any of them as a dataset, but
+v1.1.0 and v1.2.0 trained on many of their peptides (see <a href="#training-overlap">Training overlap</a>).</p>
 <table>
 <thead>
 <tr>
 <th>Dataset</th>
-<th>InstaNovo v0.1</th>
-<th>InstaNovo+ v0.1</th>
-<th>InstaNovo v1.1</th>
-<th>InstaNovo+ v1.1</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>HeLa degradome</td>
-<td>0.695</td>
-<td>0.719</td>
-<td>0.813</td>
-<td><strong>0.821</strong></td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">0.825</td>
+<td style="text-align: right;">0.832</td>
+<td style="text-align: right;"><strong>0.872</strong></td>
+<td style="text-align: right;">0.867</td>
+<td style="text-align: right;">0.836</td>
+<td style="text-align: right;">0.836</td>
 </tr>
 <tr>
 <td>HeLa single-shot</td>
-<td>0.503</td>
-<td>0.517</td>
-<td>0.642</td>
-<td><strong>0.647</strong></td>
+<td style="text-align: right;">0.592</td>
+<td style="text-align: right;">0.648</td>
+<td style="text-align: right;">0.655</td>
+<td style="text-align: right;"><strong>0.725</strong></td>
+<td style="text-align: right;">0.709</td>
+<td style="text-align: right;">0.674</td>
+<td style="text-align: right;">0.673</td>
 </tr>
 <tr>
 <td>Herceptin</td>
-<td>0.494</td>
-<td>0.562</td>
-<td>0.710</td>
-<td><strong>0.720</strong></td>
+<td style="text-align: right;">0.618</td>
+<td style="text-align: right;">0.728</td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">0.781</td>
+<td style="text-align: right;">0.769</td>
+<td style="text-align: right;"><strong>0.811</strong></td>
+<td style="text-align: right;"><strong>0.811</strong></td>
 </tr>
 <tr>
 <td>Immunopeptidomics</td>
-<td>0.581</td>
-<td>0.697</td>
-<td>0.707</td>
-<td><strong>0.748</strong></td>
+<td style="text-align: right;">0.747</td>
+<td style="text-align: right;">0.732</td>
+<td style="text-align: right;">0.779</td>
+<td style="text-align: right;"><strong>0.837</strong></td>
+<td style="text-align: right;">0.834</td>
+<td style="text-align: right;">0.822</td>
+<td style="text-align: right;">0.822</td>
 </tr>
 <tr>
 <td><em>Candidatus</em> "Scalindua brodae"</td>
-<td>0.724</td>
-<td>0.736</td>
-<td>0.748</td>
-<td><strong>0.762</strong></td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;">0.769</td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">0.776</td>
+<td style="text-align: right;"><strong>0.779</strong></td>
 </tr>
 <tr>
 <td>Snake venoms</td>
-<td>0.196</td>
-<td>0.198</td>
-<td>0.221</td>
-<td><strong>0.238</strong></td>
+<td style="text-align: right;">0.202</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.254</td>
+<td style="text-align: right;">0.274</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">0.297</td>
+<td style="text-align: right;"><strong>0.301</strong></td>
 </tr>
 <tr>
 <td>Nanobodies</td>
-<td>0.447</td>
-<td>0.464</td>
-<td>0.492</td>
-<td><strong>0.508</strong></td>
+<td style="text-align: right;">0.476</td>
+<td style="text-align: right;">0.493</td>
+<td style="text-align: right;">0.510</td>
+<td style="text-align: right;">0.519</td>
+<td style="text-align: right;">0.530</td>
+<td style="text-align: right;">0.543</td>
+<td style="text-align: right;"><strong>0.547</strong></td>
 </tr>
 <tr>
 <td>Wound fluids</td>
-<td>0.225</td>
-<td>0.229</td>
-<td>0.354</td>
-<td><strong>0.364</strong></td>
+<td style="text-align: right;">0.307</td>
+<td style="text-align: right;">0.376</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;"><strong>0.529</strong></td>
+<td style="text-align: right;">0.495</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.400</td>
 </tr>
 </tbody>
 </table>
-<p>As the results show, InstaNovo+ v1.1 consistently outperforms the previous models across all datasets.</p>
+<p>v1.2.0 scores highest on HeLa degradome, HeLa single-shot, immunopeptidomics and wound fluids. It trained
+on 65–75% of the peptides in these four datasets, and v1.3.0 on none of them (see
+<a href="#training-overlap">Training overlap</a>). On the other four datasets v1.3.0 scores highest, with or without
+refinement.</p>
+<h3 id="nine-species-v2">Nine-species v2</h3>
+<p>The reprocessed nine-species benchmark that ProteoBench uses. It shares almost no peptides with any
+model's training data (see <a href="../../reference/models/#nine-species-v2">Nine-species v2</a>).
+<a href="../../how-to/predicting/#benchmarking-on-nine-species-v2">Benchmarking on nine-species v2</a> shows how to
+run it yourself.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>B. subtilis</em></td>
+<td style="text-align: right;">0.646</td>
+<td style="text-align: right;">0.710</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;"><strong>0.751</strong></td>
+</tr>
+<tr>
+<td>Clam bacteria</td>
+<td style="text-align: right;">0.483</td>
+<td style="text-align: right;">0.519</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;">0.574</td>
+<td style="text-align: right;">0.580</td>
+<td style="text-align: right;"><strong>0.586</strong></td>
+</tr>
+<tr>
+<td>Honeybee</td>
+<td style="text-align: right;">0.580</td>
+<td style="text-align: right;">0.624</td>
+<td style="text-align: right;">0.642</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.673</td>
+<td style="text-align: right;"><strong>0.676</strong></td>
+</tr>
+<tr>
+<td>Human</td>
+<td style="text-align: right;">0.612</td>
+<td style="text-align: right;">0.673</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;"><strong>0.730</strong></td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.706</td>
+</tr>
+<tr>
+<td><em>M. mazei</em></td>
+<td style="text-align: right;">0.670</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.739</td>
+<td style="text-align: right;">0.747</td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;"><strong>0.751</strong></td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td style="text-align: right;">0.486</td>
+<td style="text-align: right;">0.549</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;"><strong>0.614</strong></td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.600</td>
+<td style="text-align: right;">0.601</td>
+</tr>
+<tr>
+<td>Rice bean</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.783</td>
+<td style="text-align: right;">0.788</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.812</td>
+<td style="text-align: right;"><strong>0.814</strong></td>
+</tr>
+<tr>
+<td>Tomato</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">0.760</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">0.777</td>
+<td style="text-align: right;">0.784</td>
+<td style="text-align: right;">0.791</td>
+<td style="text-align: right;"><strong>0.793</strong></td>
+</tr>
+<tr>
+<td>Yeast</td>
+<td style="text-align: right;">0.709</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;">0.771</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">0.782</td>
+<td style="text-align: right;">0.785</td>
+<td style="text-align: right;"><strong>0.790</strong></td>
+</tr>
+</tbody>
+</table>
+<p>v1.3.0 with refinement scores highest on seven of the nine species. On human it is 2.2 points behind v1.2.0, and on
+mouse 1.4 points behind. Neither model trained on these peptides, so these are real regressions, not an
+effect of training overlap.</p>
+<h3 id="test-sets">Test sets</h3>
+<p>The test sets of the v1.3.0 <a href="../../reference/models/#data-splits">data splits</a>. They hold only the spectra
+whose labels v1.2.0's 30 residues can spell, so every model can get them right: 523,569 spectra in all.</p>
+<ul>
+<li><strong>ProteomeTools (ACPT), CompOmics PRIDE, InstaNovo-P (phospho), Massive-KB and LCFM</strong> are the test
+  splits of the five training sources. LCFM is the broadest, least stringently filtered of the three
+  labelled tiers of the foundation-model corpus (see
+  <a href="../../reference/models/#confidence-tiers-lcfm-mcfm-hcfm">Confidence tiers</a>).</li>
+<li><strong>Modified peptides</strong> holds spectra of modified peptides.</li>
+<li><strong>Moved backbones</strong> holds the spectra of modified peptides that were moved out of the training data, so
+  that rare modifications can be evaluated.</li>
+<li><strong>Calibration standards</strong> holds synthetic peptides that are spiked into many runs to calibrate retention
+  time. They are not in the v1.3.0 training data.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProteomeTools (ACPT)</td>
+<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.773</td>
+<td style="text-align: right;">0.792</td>
+<td style="text-align: right;">0.797</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;"><strong>0.801</strong></td>
+</tr>
+<tr>
+<td>CompOmics PRIDE</td>
+<td style="text-align: right;">0.785</td>
+<td style="text-align: right;">0.835</td>
+<td style="text-align: right;">0.845</td>
+<td style="text-align: right;"><strong>0.876</strong></td>
+<td style="text-align: right;">0.873</td>
+<td style="text-align: right;">0.863</td>
+<td style="text-align: right;">0.865</td>
+</tr>
+<tr>
+<td>InstaNovo-P (phospho)</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.618</td>
+<td style="text-align: right;">0.658</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.685</td>
+<td style="text-align: right;">0.698</td>
+<td style="text-align: right;"><strong>0.705</strong></td>
+</tr>
+<tr>
+<td>Massive-KB</td>
+<td style="text-align: right;">0.695</td>
+<td style="text-align: right;">0.850</td>
+<td style="text-align: right;">0.864</td>
+<td style="text-align: right;"><strong>0.889</strong></td>
+<td style="text-align: right;"><strong>0.889</strong></td>
+<td style="text-align: right;">0.881</td>
+<td style="text-align: right;">0.882</td>
+</tr>
+<tr>
+<td>LCFM</td>
+<td style="text-align: right;">0.500</td>
+<td style="text-align: right;">0.556</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;">0.616</td>
+<td style="text-align: right;">0.606</td>
+<td style="text-align: right;"><strong>0.738</strong></td>
+<td style="text-align: right;">0.734</td>
+</tr>
+<tr>
+<td>Modified peptides</td>
+<td style="text-align: right;">0.389</td>
+<td style="text-align: right;">0.616</td>
+<td style="text-align: right;">0.635</td>
+<td style="text-align: right;">0.659</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;"><strong>0.720</strong></td>
+<td style="text-align: right;">0.719</td>
+</tr>
+<tr>
+<td>Moved backbones</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">0.726</td>
+<td style="text-align: right;">0.735</td>
+<td style="text-align: right;">0.791</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;">0.789</td>
+<td style="text-align: right;"><strong>0.792</strong></td>
+</tr>
+<tr>
+<td>Calibration standards</td>
+<td style="text-align: right;">0.879</td>
+<td style="text-align: right;">0.868</td>
+<td style="text-align: right;">0.890</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;"><strong>0.919</strong></td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.769</td>
+</tr>
+<tr>
+<td>All eight, pooled</td>
+<td style="text-align: right;">0.657</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.747</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">0.777</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;"><strong>0.796</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The pooled row counts every spectrum once, so the larger sets weigh more.</p>
+<p>v1.3.0 gains most over v1.2.0 on LCFM (12 points), modified peptides (6 points) and phosphopeptides
+(3 points). It is behind v1.2.0 on CompOmics PRIDE (1.3 points) and Massive-KB (0.8 points). Neither model
+trained on these test peptides, so these gaps are real. On calibration standards v1.3.0 is 15 points
+behind. v1.2.0 trained on most of these peptides, and v1.3.0 on none of them.</p>
+<h3 id="test-spectra-that-no-model-trained-on">Test spectra that no model trained on</h3>
+<p>v1.1.0 and v1.2.0 trained on the peptides of 75,759 of the 523,569 test spectra (14%). These spectra are in
+LCFM (33,664), moved backbones (27,977), calibration standards (13,747) and modified peptides (371). v1.3.0
+trained on none of the test peptides. v1.0.0's training sources are all among v1.1.0's.</p>
+<p>The table below scores only the other 447,810 spectra, whose peptides none of these models trained on.
+It is the fairest comparison of the releases on these test sets.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Peptide recall</th>
+<th style="text-align: right;">Recall at 1% FDR</th>
+<th style="text-align: right;">Recall at 5% FDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.0.0</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.397</td>
+</tr>
+<tr>
+<td>v1.1.0</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.192</td>
+<td style="text-align: right;">0.584</td>
+</tr>
+<tr>
+<td>v1.1.0 + InstaNovo+</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">0.522</td>
+</tr>
+<tr>
+<td>v1.2.0</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;"><strong>0.315</strong></td>
+<td style="text-align: right;">0.653</td>
+</tr>
+<tr>
+<td>v1.2.0 + InstaNovo+</td>
+<td style="text-align: right;">0.782</td>
+<td style="text-align: right;">0.295</td>
+<td style="text-align: right;">0.577</td>
+</tr>
+<tr>
+<td>v1.3.0</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;">0.274</td>
+<td style="text-align: right;"><strong>0.677</strong></td>
+</tr>
+<tr>
+<td>v1.3.0 + InstaNovo+ alpha</td>
+<td style="text-align: right;"><strong>0.801</strong></td>
+<td style="text-align: right;">0.275</td>
+<td style="text-align: right;">0.651</td>
+</tr>
+</tbody>
+</table>
+<p>On these spectra v1.3.0 recalls 2.1 points more peptides than v1.2.0. At 5% FDR it keeps 2.4 points more.
+At 1% FDR it keeps 4.0 points fewer: at that strict threshold its confidence separates right from wrong
+predictions less well than v1.2.0's. With refinement, the FDR columns rank predictions by the transformer's
+confidence in the reported peptide.</p>
+<p>Only 699 spectra of moved backbones and 1,523 of calibration standards are in this subset. That is too few
+to compare the models on those two sets alone.</p>
+<h3 id="lcfm-by-fragmentation-type">LCFM by fragmentation type</h3>
+<p>Each LCFM test spectrum records how its precursor was fragmented: CID, ETD or HCD. The LCFM search labels HCD
+spectra as either HCD or HCID, and 9,635 spectra have no label. The other test sets are almost all HCD.</p>
+<p><img alt="LCFM peptide recall per fragmentation type for InstaNovo v1.0.0 to v1.3.0" src="../../assets/performance_fragmentation_light.svg#only-light" />
+<img alt="LCFM peptide recall per fragmentation type for InstaNovo v1.0.0 to v1.3.0" src="../../assets/performance_fragmentation_dark.svg#only-dark" /></p>
+<p>v1.3.0 is the first release trained on LCFM. Most of its lead over v1.2.0 on this set comes from CID and ETD
+spectra, which the earlier releases rarely sequence. On CID spectra v1.3.0 recalls 0.589 of the peptides and
+v1.2.0 0.085. On ETD spectra it is 0.788 against 0.212, but there are only 283 of them. On HCD spectra v1.3.0
+leads by 3 points (labelled HCD) and 13 points (labelled HCID).</p>
+<p>v1.1.0 and v1.2.0 trained on the peptides of 33,664 of the 86,481 LCFM spectra. Leaving those out gives the
+same picture. On the other 52,817 spectra v1.3.0 recalls 0.590 of the CID peptides against v1.2.0's 0.082,
+0.772 of the ETD peptides against 0.186, and 0.731 of all peptides against 0.589.</p>
+<h3 id="modified-peptides-by-modification">Modified peptides by modification</h3>
+<p>The chart breaks the modified-peptides test set down by modification. On the left are the 2,806 spectra whose
+peptides every release can spell, so all seven models are compared. A spectrum counts towards every
+modification its peptide carries. On the right are modifications that only v1.3.0 has residues for, scored
+with the default settings on the full modified-peptides test set of 19,928 spectra, where v1.3.0 recalls 0.578
+of the peptides.</p>
+<p><img alt="Peptide recall per modification on the modified-peptides test set for InstaNovo v1.0.0 to v1.3.0, and for modifications only v1.3.0 can predict" src="../../assets/performance_modifications_light.svg#only-light" />
+<img alt="Peptide recall per modification on the modified-peptides test set for InstaNovo v1.0.0 to v1.3.0, and for modifications only v1.3.0 can predict" src="../../assets/performance_modifications_dark.svg#only-dark" /></p>
+<p>v1.3.0 recalls more of every modification the older releases can predict. It gains most on phosphorylated
+tyrosine (0.713 against v1.2.0's 0.514), oxidised methionine (0.696 against 0.577) and N-terminal acetylation
+(0.692 against 0.591). Of the new modifications, it recalls 0.69 of the TMT-labelled peptides, 0.71 of the
+TMTpro-labelled ones, 0.71 of those with a diGly remnant and 0.63 of the succinylated ones. Heavy SILAC labels
+are the hardest, at 0.48.</p>
+<h3 id="recall-per-residue">Recall per residue</h3>
+<p>The chart shows how often v1.3.0 predicts each residue correctly, against how many training spectra carry it.
+It scores the default checkpoint with five beams on every test spectrum whose label v1.3.0 can spell: 558,391
+spectra. No residue is suppressed here, so the residues of the default
+<a href="../../reference/modifications/#suppressed-residues">suppression list</a> are scored too, drawn in orange.</p>
+<p><img alt="Recall of each residue against the number of training spectra that carry it, for InstaNovo v1.3.0" src="../../assets/performance_residues_light.svg#only-light" />
+<img alt="Recall of each residue against the number of training spectra that carry it, for InstaNovo v1.3.0" src="../../assets/performance_residues_dark.svg#only-dark" /></p>
+<p>Residues with more training data are recalled more often: the rank correlation over modified residues is 0.74.
+The labelling reagents TMT, TMTpro, iTRAQ and SILAC are recalled at 0.89 to 0.95. The largest misses are not
+about the amount of data. Deamidation adds 0.984 Da, almost the mass difference between two isotopes, and v1.3.0
+recalls 0.12 of deamidated glutamines and 0.49 of deamidated asparagines. Unmodified cysteine (0.43) and
+di- and trimethylated lysine (0.32 each) are also well below the trend. Trimethylation and acetylation of
+lysine differ by 0.036 Da.</p>
+<h2 id="training-overlap">Training overlap</h2>
+<p>The training data of v1.1.0 and v1.2.0 was split without regard to these benchmarks. It holds many
+peptides of four of the biological datasets. The v1.3.0 training data holds none of them.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">Peptides</th>
+<th style="text-align: right;">Also in the v1.1.0 and v1.2.0 training data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HeLa single-shot</td>
+<td style="text-align: right;">15,515</td>
+<td style="text-align: right;">11,689 (75.3%)</td>
+</tr>
+<tr>
+<td>Immunopeptidomics</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">314 (73.7%)</td>
+</tr>
+<tr>
+<td>HeLa degradome</td>
+<td style="text-align: right;">40,224</td>
+<td style="text-align: right;">26,363 (65.5%)</td>
+</tr>
+<tr>
+<td>Wound fluids</td>
+<td style="text-align: right;">2,264</td>
+<td style="text-align: right;">1,471 (65.0%)</td>
+</tr>
+<tr>
+<td>Herceptin</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">33 (26.4%)</td>
+</tr>
+<tr>
+<td>Each of the other three biological datasets</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">1.3% or less</td>
+</tr>
+<tr>
+<td>Nine-species v2, all nine species</td>
+<td style="text-align: right;">133,232</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>These four datasets are where v1.2.0 scores higher than v1.3.0 on the biological data. On them v1.2.0
+partly recognises peptides it was trained on. Its lead there does not show that it sequences new peptides
+better. The calibration standards are the same case among the test sets.</p>
+<p>On data that neither model trained on, v1.2.0 is still ahead on four sets: nine-species human and mouse,
+CompOmics PRIDE and Massive-KB.</p>
+<p><a href="../../reference/models/#110-and-120-the-training-corpus-overlaps-the-test-sets">Models</a> gives the overlap
+for every benchmark set, and
+<a href="../../assets/benchmark_overlap_v1.2.0_v1.3.0.csv"><code>benchmark_overlap_v1.2.0_v1.3.0.csv</code></a> has the counts.</p>
+<h2 id="refinement-with-instanovo">Refinement with InstaNovo+</h2>
+<p>InstaNovo+ refinement raises the recall of v1.1.0 on every set, by up to 4.7 points on
+immunopeptidomics. For v1.2.0 it raises recall on seven of the nine species and lowers it on five of the
+eight biological datasets. For v1.3.0 it changes recall by less than one point on every set.</p>
+<h2 id="sequence-identity">Sequence identity</h2>
+<p>Peptide recall compares residues by mass. A residue with the same mass as the labelled one therefore
+counts as correct, for example deamidated N in place of D. The
+<a href="../../reference/metrics/#sequence-identity">sequence identity</a> metric is stricter. A residue counts only
+when it is the labelled residue with the labelled modification. I and L still count as one residue.</p>
+<p>The tables below report peptide recall under that rule, so each value is at most the peptide recall
+above. The largest drops are on moved backbones and modified peptides. There, many predictions have the
+right residue masses but not the labelled residue or modification. v1.2.0 trained on the peptides of most
+moved-backbone spectra. v1.3.0 trained on none of them.</p>
+<details class="note">
+<summary>Peptide recall by sequence identity, I and L as one</summary>
+<p><strong>Biological validation datasets</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HeLa degradome</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">0.822</td>
+<td style="text-align: right;">0.828</td>
+<td style="text-align: right;"><strong>0.870</strong></td>
+<td style="text-align: right;">0.863</td>
+<td style="text-align: right;">0.834</td>
+<td style="text-align: right;">0.836</td>
+</tr>
+<tr>
+<td>HeLa single-shot</td>
+<td style="text-align: right;">0.592</td>
+<td style="text-align: right;">0.647</td>
+<td style="text-align: right;">0.653</td>
+<td style="text-align: right;"><strong>0.723</strong></td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">0.673</td>
+<td style="text-align: right;">0.673</td>
+</tr>
+<tr>
+<td>Herceptin</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">0.725</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.781</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;"><strong>0.811</strong></td>
+<td style="text-align: right;">0.802</td>
+</tr>
+<tr>
+<td>Immunopeptidomics</td>
+<td style="text-align: right;">0.747</td>
+<td style="text-align: right;">0.725</td>
+<td style="text-align: right;">0.776</td>
+<td style="text-align: right;"><strong>0.836</strong></td>
+<td style="text-align: right;">0.831</td>
+<td style="text-align: right;">0.822</td>
+<td style="text-align: right;">0.822</td>
+</tr>
+<tr>
+<td><em>Candidatus</em> "Scalindua brodae"</td>
+<td style="text-align: right;">0.719</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.762</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.767</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;"><strong>0.779</strong></td>
+</tr>
+<tr>
+<td>Snake venoms</td>
+<td style="text-align: right;">0.202</td>
+<td style="text-align: right;">0.230</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.272</td>
+<td style="text-align: right;">0.278</td>
+<td style="text-align: right;">0.296</td>
+<td style="text-align: right;"><strong>0.299</strong></td>
+</tr>
+<tr>
+<td>Nanobodies</td>
+<td style="text-align: right;">0.473</td>
+<td style="text-align: right;">0.486</td>
+<td style="text-align: right;">0.505</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.526</td>
+<td style="text-align: right;">0.541</td>
+<td style="text-align: right;"><strong>0.545</strong></td>
+</tr>
+<tr>
+<td>Wound fluids</td>
+<td style="text-align: right;">0.306</td>
+<td style="text-align: right;">0.375</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;"><strong>0.528</strong></td>
+<td style="text-align: right;">0.492</td>
+<td style="text-align: right;">0.403</td>
+<td style="text-align: right;">0.399</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nine-species v2</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>B. subtilis</em></td>
+<td style="text-align: right;">0.623</td>
+<td style="text-align: right;">0.690</td>
+<td style="text-align: right;">0.712</td>
+<td style="text-align: right;">0.715</td>
+<td style="text-align: right;">0.728</td>
+<td style="text-align: right;">0.733</td>
+<td style="text-align: right;"><strong>0.737</strong></td>
+</tr>
+<tr>
+<td>Clam bacteria</td>
+<td style="text-align: right;">0.463</td>
+<td style="text-align: right;">0.502</td>
+<td style="text-align: right;">0.531</td>
+<td style="text-align: right;">0.538</td>
+<td style="text-align: right;">0.555</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;"><strong>0.572</strong></td>
+</tr>
+<tr>
+<td>Honeybee</td>
+<td style="text-align: right;">0.575</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">0.636</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;"><strong>0.671</strong></td>
+</tr>
+<tr>
+<td>Human</td>
+<td style="text-align: right;">0.597</td>
+<td style="text-align: right;">0.663</td>
+<td style="text-align: right;">0.670</td>
+<td style="text-align: right;"><strong>0.721</strong></td>
+<td style="text-align: right;">0.710</td>
+<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">0.696</td>
+</tr>
+<tr>
+<td><em>M. mazei</em></td>
+<td style="text-align: right;">0.638</td>
+<td style="text-align: right;">0.678</td>
+<td style="text-align: right;">0.700</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">0.717</td>
+<td style="text-align: right;">0.723</td>
+<td style="text-align: right;"><strong>0.725</strong></td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">0.535</td>
+<td style="text-align: right;">0.546</td>
+<td style="text-align: right;"><strong>0.602</strong></td>
+<td style="text-align: right;">0.596</td>
+<td style="text-align: right;">0.587</td>
+<td style="text-align: right;">0.587</td>
+</tr>
+<tr>
+<td>Rice bean</td>
+<td style="text-align: right;">0.674</td>
+<td style="text-align: right;">0.729</td>
+<td style="text-align: right;">0.756</td>
+<td style="text-align: right;">0.759</td>
+<td style="text-align: right;">0.773</td>
+<td style="text-align: right;">0.788</td>
+<td style="text-align: right;"><strong>0.790</strong></td>
+</tr>
+<tr>
+<td>Tomato</td>
+<td style="text-align: right;">0.708</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;">0.764</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;"><strong>0.776</strong></td>
+</tr>
+<tr>
+<td>Yeast</td>
+<td style="text-align: right;">0.694</td>
+<td style="text-align: right;">0.737</td>
+<td style="text-align: right;">0.761</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.772</td>
+<td style="text-align: right;">0.777</td>
+<td style="text-align: right;"><strong>0.783</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Test sets</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th style="text-align: right;">v1.0.0</th>
+<th style="text-align: right;">v1.1.0</th>
+<th style="text-align: right;">v1.1.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.2.0</th>
+<th style="text-align: right;">v1.2.0 + InstaNovo+</th>
+<th style="text-align: right;">v1.3.0</th>
+<th style="text-align: right;">v1.3.0 + InstaNovo+ alpha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProteomeTools (ACPT)</td>
+<td style="text-align: right;">0.693</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.773</td>
+<td style="text-align: right;">0.792</td>
+<td style="text-align: right;">0.797</td>
+<td style="text-align: right;">0.799</td>
+<td style="text-align: right;"><strong>0.801</strong></td>
+</tr>
+<tr>
+<td>CompOmics PRIDE</td>
+<td style="text-align: right;">0.764</td>
+<td style="text-align: right;">0.819</td>
+<td style="text-align: right;">0.826</td>
+<td style="text-align: right;"><strong>0.863</strong></td>
+<td style="text-align: right;">0.855</td>
+<td style="text-align: right;">0.844</td>
+<td style="text-align: right;">0.843</td>
+</tr>
+<tr>
+<td>InstaNovo-P (phospho)</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.618</td>
+<td style="text-align: right;">0.658</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.685</td>
+<td style="text-align: right;">0.698</td>
+<td style="text-align: right;"><strong>0.705</strong></td>
+</tr>
+<tr>
+<td>Massive-KB</td>
+<td style="text-align: right;">0.621</td>
+<td style="text-align: right;">0.805</td>
+<td style="text-align: right;">0.819</td>
+<td style="text-align: right;"><strong>0.852</strong></td>
+<td style="text-align: right;">0.844</td>
+<td style="text-align: right;">0.838</td>
+<td style="text-align: right;">0.832</td>
+</tr>
+<tr>
+<td>LCFM</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">0.553</td>
+<td style="text-align: right;">0.561</td>
+<td style="text-align: right;">0.614</td>
+<td style="text-align: right;">0.602</td>
+<td style="text-align: right;"><strong>0.737</strong></td>
+<td style="text-align: right;">0.734</td>
+</tr>
+<tr>
+<td>Modified peptides</td>
+<td style="text-align: right;">0.292</td>
+<td style="text-align: right;">0.560</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.599</td>
+<td style="text-align: right;"><strong>0.658</strong></td>
+<td style="text-align: right;">0.645</td>
+</tr>
+<tr>
+<td>Moved backbones</td>
+<td style="text-align: right;">0.494</td>
+<td style="text-align: right;">0.609</td>
+<td style="text-align: right;">0.658</td>
+<td style="text-align: right;"><strong>0.734</strong></td>
+<td style="text-align: right;">0.712</td>
+<td style="text-align: right;">0.627</td>
+<td style="text-align: right;">0.628</td>
+</tr>
+<tr>
+<td>Calibration standards</td>
+<td style="text-align: right;">0.879</td>
+<td style="text-align: right;">0.868</td>
+<td style="text-align: right;">0.890</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;"><strong>0.919</strong></td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.769</td>
+</tr>
+</tbody>
+</table>
+</details>
 
 
 

@@ -2085,6 +2085,45 @@ is compiled for any GPU of capability XY or above.</p>
 <div class="doc doc-object doc-function">
 
 
+<h3 id="instanovo.utils.device_handler.unsupported_gpu" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">unsupported_gpu</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The name, compute capability and the build's architectures when PyTorch has no kernels for the GPU, else None.</p>
+<p>Call it only when <code>torch.cuda.is_available()</code>.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="instanovo.utils.device_handler.cuda_usable" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">cuda_usable</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Whether PyTorch can run on the NVIDIA GPU: CUDA is available and the build has kernels for the GPU.</p>
+<p><code>torch.cuda.is_available()</code> is also true for a GPU the build has no kernels for, such as a Blackwell GPU
+under a CUDA 12.6 build. The first kernel launched on it fails with "no kernel image is available".</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h3 id="instanovo.utils.device_handler.cuda_problem" class="doc doc-heading">
             <code class="highlight language-python"><span class="n">cuda_problem</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></code>
 
@@ -2112,6 +2151,7 @@ is compiled for any GPU of capability XY or above.</p>
     <div class="doc doc-contents ">
 
         <p>Check device capabilities.</p>
+<p>CUDA counts as available only when the PyTorch build has kernels for the GPU, see <code>cuda_usable</code>.</p>
 
 
 <table>

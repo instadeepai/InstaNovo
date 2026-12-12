@@ -1,0 +1,5 @@
+INFO     instanovo.common.tracking:tracking.py:564 MLFlow tracking URI set to ephemeral local store: sqlite:////tmp/instanovo-mlflow-avatblux/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:////tmp/instanovo-mlflow-avatblux/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:608 MLFlow system metrics logging enabled
+INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: test (ID: rid)
+INFO     instanovo.common.tracking:tracking.py:1216 MLFlow run ended: rid (FINISHED)

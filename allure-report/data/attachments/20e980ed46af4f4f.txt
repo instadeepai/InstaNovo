@@ -1,0 +1,5 @@
+                    INFO     Applied MLflow env defaults for: MLFLOW_ENABLE_ASYNC_LOGGING, MLFLOW_HTTP_REQUEST_MAX_RETRIES, MLFLOW_HTTP_REQUEST_TIMEOUT,                       
+                             MLFLOW_HTTP_REQUEST_BACKOFF_FACTOR                                                                                                                
+                    INFO     MLFlow tracking URI set to sqlite:////tmp/pytest-of-root/pytest-0/test_log_started_manifest0/mlflow.db                                            
+[12/12/26 11:08:34] INFO     MLFlow run started: run (ID: 57639bc194a54fb5a4072a1584b640f9)                                                                                    
+[12/12/26 11:08:35] INFO     MLFlow run ended: 57639bc194a54fb5a4072a1584b640f9 (FINISHED)                                                                                     

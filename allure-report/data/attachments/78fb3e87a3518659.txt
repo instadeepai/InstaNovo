@@ -1,4 +1,0 @@
-[12/12/26 09:10:40] INFO     Stratified 1 tokens: moved 6 backbones out of train ([('valid', 3), ('test', 3)])                                                                 
-                    INFO     Stratified 1 tokens: moved 6 backbones out of train ([('valid', 3), ('test', 3)])                                                                 
-                    INFO     Stratified 1 tokens: moved 6 backbones out of train ([('test', 3), ('valid', 3)])                                                                 
-                    INFO     Stratified 1 tokens: moved 6 backbones out of train ([('test', 3), ('valid', 3)])                                                                 

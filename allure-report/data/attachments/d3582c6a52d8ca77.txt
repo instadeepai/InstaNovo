@@ -1,0 +1,1 @@
+[12/12/26 11:08:55] INFO     Saved accelerator state to /tmp/pytest-of-root/pytest-0/test_save_accelerator_state_lo0/accelerator_state/latest                                  

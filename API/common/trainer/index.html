@@ -4807,6 +4807,27 @@ other spectra.</p>
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h3 id="instanovo.common.trainer.peptide_frame" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">peptide_frame</span><span class="p">(</span><span class="n">targets</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">],</span> <span class="n">predictions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pl</span><span class="o">.</span><span class="n">DataFrame</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Return targets and predictions as the frame <code>MLFlowTracker.log_mlflow_evaluation</code> takes.</p>
+<p>A sequence is a string or a list of residues, and one column can hold both. The columns
+hold Python objects, so each value is kept as given. <code>log_mlflow_evaluation</code> joins each
+into a string.</p>
+
+
+    </div>
+
+</div>
+
 
 
   </div>

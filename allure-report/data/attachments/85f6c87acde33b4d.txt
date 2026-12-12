@@ -1,8 +1,0 @@
-INFO     instanovo.common.tracking:tracking.py:561 MLFlow tracking URI set to https://mlflow.example.com
-WARNING  instanovo.common.tracking:tracking.py:1240 Remote MLFlow server detected (https://mlflow.example.com) but no authentication configured. Set MLFLOW_TRACKING_USERNAME and MLFLOW_TRACKING_PASSWORD, or MLFLOW_TRACKING_TOKEN in your environment or .env file. See: https://mlflow.org/docs/latest/auth/index.html
-INFO     instanovo.common.tracking:tracking.py:581 MLFlow workspace set to instanovo
-ERROR    instanovo.common.tracking:tracking.py:588 MLFlow set_workspace/set_experiment failed: Exception: 401 Authentication required
-ERROR    instanovo.common.tracking:tracking.py:1256 MLFlow authentication failed for https://mlflow.example.com. Please set one of the following in your environment or .env file:
-  - MLFLOW_TRACKING_USERNAME and MLFLOW_TRACKING_PASSWORD (for basic auth)
-  - MLFLOW_TRACKING_TOKEN (for token-based auth)
-See: https://mlflow.org/docs/latest/auth/index.html

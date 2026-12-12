@@ -1,3 +1,0 @@
-WARNING  instanovo.utils.data_handler:data_handler.py:1526 Unknown type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet unsupported: Boolean
-WARNING  instanovo.utils.data_handler:data_handler.py:1513 Unknown list inner type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet list_unsupported: Boolean
-WARNING  instanovo.utils.data_handler:data_handler.py:1524 Unknown array inner type for /tmp/pytest-of-root/pytest-0/test_unified_schema_maps_polar0/a.parquet array_unsupported: Boolean

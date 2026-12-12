@@ -1,0 +1,1 @@
+[12/12/26 11:24:33] INFO     Uploading source.txt to bucket/target.txt                                                                                                         

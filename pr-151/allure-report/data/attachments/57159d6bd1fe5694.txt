@@ -1,1 +1,0 @@
-Schema({'scan_number': Int64, 'experiment_name': String, 'mz_array': MzArray, 'intensity_array': IntensityArray, 'precursor_mz': PrecursorMz, 'precursor_charge': PrecursorCharge})

@@ -1,4 +1,0 @@
-[12/12/26 10:26:03] INFO     Model model-v9 already cached at /tmp/pytest-of-root/pytest-0/test_a_cache_the_server_gives_0/model-v9.ckpt                                       
-                    INFO     Loading model model-v9 (remote)                                                                                                                   
-                    ERROR    Failed to load cached model model-v9 from /tmp/pytest-of-root/pytest-0/test_a_cache_the_server_gives_0/model-v9.ckpt. The server gives no size to 
-                             show that it is incomplete. It is kept, delete it to download it again.                                                                           

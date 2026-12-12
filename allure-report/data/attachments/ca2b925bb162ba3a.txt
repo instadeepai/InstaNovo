@@ -1,0 +1,10 @@
+INFO     instanovo.common.tracking:tracking.py:151 Applied MLflow env defaults for: MLFLOW_ENABLE_ASYNC_LOGGING, MLFLOW_HTTP_REQUEST_MAX_RETRIES, MLFLOW_HTTP_REQUEST_TIMEOUT, MLFLOW_HTTP_REQUEST_BACKOFF_FACTOR
+INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:////tmp/pytest-of-root/pytest-0/test_a_new_tracker_ends_the_ac0/mlflow.db
+INFO     mlflow.store.db.utils:utils.py:88 Creating initial MLflow database tables...
+INFO     mlflow.store.db.utils:utils.py:295 Updating database tables
+INFO     mlflow.tracking.fluent:fluent.py:210 Experiment with name 'experiment' does not exist. Creating a new experiment.
+INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: run (ID: cd2d7452a8984739b87e3c9387cc0c78)
+WARNING  instanovo.common.tracking:tracking.py:551 Ending existing active MLFlow run before starting a new one: cd2d7452a8984739b87e3c9387cc0c78
+INFO     instanovo.common.tracking:tracking.py:573 MLFlow tracking URI set to sqlite:////tmp/pytest-of-root/pytest-0/test_a_new_tracker_ends_the_ac0/mlflow.db
+INFO     instanovo.common.tracking:tracking.py:637 MLFlow run started: run (ID: 78300801b8334872a57c36d96090d31e)
+INFO     instanovo.common.tracking:tracking.py:1216 MLFlow run ended: 78300801b8334872a57c36d96090d31e (FINISHED)

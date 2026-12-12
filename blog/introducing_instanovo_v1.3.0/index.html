@@ -1571,6 +1571,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#every-release-on-our-biological-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every release on our biological datasets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#three-models-in-one" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2177,6 +2188,16 @@ never predicts them. The list comes from the model's recall of each residue on h
 <a href="../../reference/modifications/#suppressed-residues">you can change it or turn it off</a>.
 Selenocysteine is suppressed too. To predict it anyway, add <code>suppression=none</code> to the
 <code>instanovo predict</code> command, or set your own list.</p>
+<p>On the modified peptides of our test sets, v1.3.0 recalls more of every modification older releases can
+predict, and it predicts many new ones. Of the TMT- and TMTpro-labelled peptides it recalls 0.69 and 0.71, of
+those with a diGly remnant 0.71, and of the succinylated ones 0.63. Heavy SILAC labels are the hardest, at 0.48.</p>
+<p><img alt="Peptide recall per modification on the modified-peptides test set for InstaNovo v1.0.0 to v1.3.0, and for modifications only v1.3.0 can predict" src="../../assets/performance_modifications_light.svg#only-light" />
+<img alt="Peptide recall per modification on the modified-peptides test set for InstaNovo v1.0.0 to v1.3.0, and for modifications only v1.3.0 can predict" src="../../assets/performance_modifications_dark.svg#only-dark" /></p>
+<p>The more training spectra carry a residue, the more often v1.3.0 gets it right, with clear exceptions.
+Deamidation adds 0.984 Da, almost the mass difference between two isotopes, so v1.3.0 recalls only 0.12 of
+deamidated glutamines despite 300,000 training spectra. The residues in orange are the ones suppressed by default.</p>
+<p><img alt="Recall of each residue against the number of training spectra that carry it, for InstaNovo v1.3.0" src="../../assets/performance_residues_light.svg#only-light" />
+<img alt="Recall of each residue against the number of training spectra that carry it, for InstaNovo v1.3.0" src="../../assets/performance_residues_dark.svg#only-dark" /></p>
 <h2 id="training-data">Training data</h2>
 <p>v1.3.0 trains on the four sources of v1.2.0 and one new source. The four are
 <a href="https://www.proteometools.org/">ProteomeTools</a>, <a href="https://massive.ucsd.edu/ProteoSAFe/static/massive-kb-libraries.jsp">MassIVE-KB</a>,
@@ -2311,6 +2332,11 @@ recall 0.79 of it.</p>
 <p>v1.3.0 gains most where its vocabulary and data are new: 12 points on the reprocessed PRIDE projects,
 which v1.2.0 never trained on, 6 points on modifications and 3 points on phosphorylation. Counting every
 test spectrum v1.3.0 can spell, its recall is 0.783.</p>
+<p>On the reprocessed PRIDE projects, LCFM in the chart, most of v1.3.0's lead comes from spectra fragmented by
+CID or ETD, which earlier releases rarely sequence. On CID spectra v1.3.0 recalls 0.589 of the peptides and
+v1.2.0 0.085. On HCD spectra the lead is 3 to 13 points.</p>
+<p><img alt="LCFM peptide recall per fragmentation type for InstaNovo v1.0.0 to v1.3.0" src="../../assets/performance_fragmentation_light.svg#only-light" />
+<img alt="LCFM peptide recall per fragmentation type for InstaNovo v1.0.0 to v1.3.0" src="../../assets/performance_fragmentation_dark.svg#only-dark" /></p>
 <h3 id="proteobench-nine-species">ProteoBench nine-species</h3>
 <p>ProteoBench's nine-species benchmark, in its
 <a href="https://proteobench.cubimed.rub.de/denovo_DDA_HCD">de novo module (DDA-HCD)</a>, is a public test that neither
@@ -2338,6 +2364,12 @@ model trained on. With ten beams:</p>
 </table>
 <p><a href="../../how-to/predicting/#benchmarking-on-nine-species-v2">Benchmarking on nine-species v2</a> shows how to run
 it yourself.</p>
+<h3 id="every-release-on-our-biological-datasets">Every release on our biological datasets</h3>
+<p>The <a href="../../explanation/performance/">performance page</a> scores every release on eight biological validation
+datasets. v1.3.0 is best on four of them. v1.2.0 is best on the other four, and it trained on 65% to 75% of
+their peptides, hatched in the chart. v1.3.0 trained on none of them.</p>
+<p><img alt="Peptide recall per biological validation dataset for InstaNovo v1.0.0 to v1.3.0, with and without InstaNovo+ refinement" src="../../assets/performance_versions_light.svg#only-light" />
+<img alt="Peptide recall per biological validation dataset for InstaNovo v1.0.0 to v1.3.0, with and without InstaNovo+ refinement" src="../../assets/performance_versions_dark.svg#only-dark" /></p>
 <h3 id="three-models-in-one">Three models in one</h3>
 <p>We <a href="../../how-to/training/#the-three-v130-transformer-runs">trained the v1.3.0 recipe three times</a>, with seeds
 101, 102 and 103. The runs differ only in their seed, which sets their starting weights, their dropout and the

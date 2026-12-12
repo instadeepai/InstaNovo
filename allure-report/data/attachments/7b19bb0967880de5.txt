@@ -1,0 +1,2 @@
+[12/12/26 11:35:28] INFO     Loading data from /tmp/pytest-of-root/pytest-0/test_load_dataset_suggests_den0/unlabelled.parquet                                                 
+                    WARNING  Scan number column not found. Identifying spectra by their position in the file.                                                                  

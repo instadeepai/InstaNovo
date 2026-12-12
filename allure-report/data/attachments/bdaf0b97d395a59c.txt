@@ -1,4 +1,0 @@
-                    INFO     Applied MLflow env defaults for: MLFLOW_ENABLE_ASYNC_LOGGING                                                                                      
-                    INFO     MLFlow tracking URI set to sqlite:////tmp/pytest-of-root/pytest-0/test_metrics_params_and_tags_r0/mlflow.db                                       
-[12/12/26 09:49:15] INFO     MLFlow run started: run (ID: 48fbcf36317c4520b77a652badded213)                                                                                    
-[12/12/26 09:49:16] INFO     MLFlow run ended: 48fbcf36317c4520b77a652badded213 (FINISHED)                                                                                     

@@ -1,6 +1,0 @@
-[12/12/26 09:10:41] INFO     Saved registry (3 peptides) to /tmp/pytest-of-root/pytest-0/test_registry_round_trips_in_t0/registry/peptide_registry.parquet                     
-                    INFO     Loading registry from /tmp/pytest-of-root/pytest-0/test_registry_round_trips_in_t0/registry/peptide_registry.parquet                              
-                    INFO     Loaded registry with 3 peptides                                                                                                                   
-                    INFO       train: 1 peptides                                                                                                                               
-                    INFO       test: 1 peptides                                                                                                                                
-                    INFO       valid: 1 peptides                                                                                                                               

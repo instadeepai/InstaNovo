@@ -1,6 +1,0 @@
-                    INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
-                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 2s                                                                                 
-                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 4s                                                                                 
-                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 8s                                                                                 
-                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 16s                                                                                
-                    WARNING  Downloading model model-v1 failed (reset by peer); retrying in 32s                                                                                

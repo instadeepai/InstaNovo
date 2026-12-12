@@ -1,1 +1,0 @@
-[12/12/26 09:46:08] INFO     Downloading model model-v1 from https://example.com/model.ckpt                                                                                    
